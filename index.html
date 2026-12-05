@@ -218,6 +218,87 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--acc);bac
 .dev a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
 html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis li::before{content:counter(m,bengali)}
 /* load page */
+
+
+.sc-box{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sc-sug{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.sc-sug::-webkit-scrollbar{display:none}
+.sc-sug:empty{display:none}
+.sc-sug button{flex:none;min-height:34px;font-size:13px;padding:0 12px;border-radius:99px;border:1px dashed var(--acc);background:transparent;color:var(--ink);font-weight:500}
+.sc-lbl{font-size:12px;color:var(--mut);padding:8px 14px 4px}
+@media(max-width:600px){
+ .sc-box .sc-msgs{padding:12px;gap:10px;min-height:260px;max-height:calc(100svh - 250px)}
+ .sc-box .sc-m{gap:6px}.sc-box .sc-m .av{width:26px;height:26px;border-radius:8px}
+ .sc-box .sc-b{max-width:90%;padding:10px 12px;font-size:14.5px}.sc-box .sc-b.wide{max-width:calc(100% - 32px)}
+ .sc-box .sc-b h3{font-size:15.5px}.sc-box .sc-kv b{font-size:16px}.sc-box .sc-kv{gap:6px}.sc-box .sc-kv div{padding:8px 9px}
+ .sc-box .sc-row{flex-wrap:wrap;font-size:13.5px}.sc-box .sc-row b{margin-left:auto}
+ .sc-box .sc-chips{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sc-box .sc-chips::-webkit-scrollbar{display:none}.sc-box .sc-chips button{flex:none}
+ .sc-box .sc-in{padding:10px 12px;position:sticky;bottom:0;background:var(--card);z-index:2}.sc-box .sc-in input{font-size:16px}
+ .sc-box .sc-bar{padding:10px 12px}.sc-box .sc-sug{padding:0 12px 8px}
+ .bk-tabs{display:flex;width:100%}.bk-tabs button{flex:1 1 0;white-space:normal;line-height:1.2;font-size:13px;padding:6px 8px;min-height:44px}
+}
+
+.sc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.sc-bar select{width:auto;min-height:40px}.sc-bar input{width:110px;min-height:40px}
+.sc-msgs{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:340px;max-height:min(64vh,640px);overflow-y:auto;scroll-behavior:smooth;background:var(--card2)}
+.sc-m{display:flex;gap:10px;align-items:flex-end;max-width:100%}
+.sc-m.u{justify-content:flex-end}
+.sc-m .av{width:34px;height:34px;border-radius:10px;flex:none}
+.sc-b{overflow-wrap:anywhere;max-width:min(560px,86%);padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;background:var(--card);border:1px solid var(--line)}
+.sc-m.u .sc-b{background:var(--acc);color:#fff;border-color:var(--acc);border-bottom-right-radius:6px}
+.sc-m.b .sc-b{border-bottom-left-radius:6px}
+.sc-b.wide{max-width:min(620px,100%);width:100%}
+.sc-b h3{font-size:17px;margin:2px 0 8px}
+.sc-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.sc-kv div{background:var(--card2);border-radius:12px;padding:9px 11px}
+.sc-kv span{display:block;font-size:12.5px;color:var(--mut)}
+.sc-kv b{font-size:19px;line-height:1.2}
+.sc-pan{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 4px}
+.sc-pan i{width:14px;height:24px;border-radius:2px;background:linear-gradient(160deg,#3b6fd8,#173a86);border:1px solid #0c2457;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.sc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.sc-row b{text-align:right}
+.sc-save{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(47,179,107,.12);border:1px solid rgba(47,179,107,.4)}
+.sc-note{font-size:12.5px;color:var(--mut);margin-top:8px}
+.sc-b details{margin-top:6px;font-size:13.5px}.sc-b summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.sc-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}
+.sc-chips button{min-height:36px;font-size:13.5px;padding:0 12px;border-radius:99px;background:var(--card2)}
+.sc-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.sc-in input{flex:1}.sc-in button{flex:none;width:52px;font-size:18px;padding:0}
+.sc-typing{display:inline-flex;gap:4px}.sc-typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:scb 1s infinite}.sc-typing i:nth-child(2){animation-delay:.15s}.sc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes scb{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.sc-b .bk-vis{gap:18px;padding:4px 0 26px;flex-wrap:nowrap}.sc-b .bk-mcb{width:78px;height:150px;border-width:2px}.sc-b .bk-mcb .bk-lb{font-size:20px;top:8px;left:7px;right:7px}.sc-b .bk-mcb .bk-tg{left:21px;width:36px;height:40px;top:58px}.sc-b .bk-mcb .bk-on{font-size:12px;bottom:8px}.sc-b .bk-xs{width:92px}.sc-b .bk-xs b{font-size:18px;bottom:-26px}
+.bk-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+@media(max-width:860px){.bk-grid{grid-template-columns:minmax(0,1fr)}.bk-res{order:-1}}
+#vBrk label{display:block;font-weight:600;font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.bk-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,.7fr) 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bk-row .bk-x{min-height:44px;border:0;background:transparent;color:var(--mut);font-size:22px;padding:0}
+.bk-row .bk-x:hover{color:#e0142b}
+@media(max-width:520px){.bk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.bk-row .bk-nm{grid-column:1/-1}}
+.bk-add{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.bk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+#vBrk .bk-chk{display:flex;gap:10px;align-items:center;font-weight:500;color:var(--ink);font-size:15px;margin-top:14px}
+.bk-chk input{width:22px;min-height:22px;accent-color:#e0142b}
+.bk-note{font-size:13px;color:var(--mut);margin-top:10px}
+.bk-vis{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0 16px}
+.bk-mcb{width:120px;height:236px;border-radius:14px;background:linear-gradient(#fafafa,#e6e8eb);border:3px solid #3d434c;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.18);color:#15181d}
+.bk-mcb .bk-lb{position:absolute;top:12px;left:10px;right:10px;background:#dfe3e8;border-radius:6px;text-align:center;font-weight:800;font-size:30px}
+.bk-mcb .bk-tg{position:absolute;left:34px;width:52px;height:60px;border-radius:8px;background:#15181d;top:96px}
+.bk-mcb .bk-on{position:absolute;bottom:12px;width:100%;text-align:center;font-weight:700;font-size:15px;color:#1f9d55}
+.bk-xs{width:clamp(110px,24vw,150px);aspect-ratio:1;border-radius:50%;background:#26292e;display:grid;place-items:center;position:relative}
+.bk-xs i{display:block;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2a46a,#c2652c)}
+.bk-xs b{position:absolute;bottom:-34px;font-weight:800;font-size:22px;color:var(--ink);white-space:nowrap}
+.bk-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.bk-kv div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.bk-kv span{display:block;font-size:13px;color:var(--mut)}
+.bk-kv strong{font-weight:800;font-size:clamp(19px,3vw,24px);white-space:nowrap}
+.bk-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:14px;margin:8px 6px 0 0}
+.bk-ok{background:#dff3e7;color:#11663a}.bk-warn{background:#ffe8e8;color:#a5161c}.bk-inf{background:#fff3c4;color:#6b5200}
+.bk-short{margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);font-size:15px}
+#vBrk details{margin-top:14px}#vBrk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#vBrk ol.bk-st{margin:6px 0 0;padding-left:1.3em;font-size:15px}#vBrk ol.bk-st li{margin:4px 0}
+.bk-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.bk-refs a{display:block;text-decoration:none;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bk-refs a strong{display:block;font-size:17px}.bk-refs a span{font-size:14px;color:var(--mut)}
+.bk-refs a:hover{border-color:var(--acc)}
 .calink{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none;padding:2px 4px}.calink:hover{text-decoration:underline}
 .tile .w{font-weight:700;color:var(--acc);font-size:13px}
 .lchead{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -277,6 +358,8 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
       <a href="#" data-nav="home" data-t="navHome"></a>
       <a href="#rates" data-nav="rates" data-t="navRates"></a>
       <a href="#calc" data-nav="calc" data-t="navCalc"></a>
+      <a href="#solar" data-nav="solar" data-t="navSol"></a>
+      <a href="#brk" data-nav="brk" data-t="navBrk"></a>
       <a href="#load" data-nav="load" data-t="navLoad"></a>
       <a href="#uses" data-nav="uses" data-t="navUses"></a>
       <a href="#about" data-nav="about" data-t="navAbout"></a>
@@ -304,6 +387,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
       <div class="seg mode" role="group"><button id="mAvg" data-t="mAvg"></button><button id="mRead" data-t="mRead"></button></div>
       <div id="avgBox" class="fld"><label for="avg" id="avgLbl"></label><input type="number" id="avg" min="0" inputmode="decimal"><div class="seg" role="group"><button id="tU" data-t="inU"></button><button id="tT" data-t="inTk"></button></div></div>
       <a href="#calc" data-nav="calc" class="calink" id="calLink"><span data-t="calLink"></span> →</a>
+      <a href="#solar" data-nav="solar" class="calink" id="solLink"><span data-t="solLink"></span> →</a>
       <form id="readBox" class="rb">
         <div class="rbrow"><span class="rbt" data-t="rStartL"></span><input type="date" id="rS" aria-label="Start date"><input type="number" id="r0" inputmode="decimal" step="any" aria-label="Start reading"><span></span></div>
         <div class="rbrow"><span class="rbt" data-t="rLastL"></span><input type="date" id="fD" required aria-label="Latest reading date"><input type="number" id="fR" inputmode="decimal" step="any" required aria-label="Latest reading"><button class="pri" data-t="add"></button></div>
@@ -366,6 +450,80 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
     <div class="card sec" id="lcRes"></div>
   </div>
   <div class="foot"><div class="wrap lcfoot" id="lcFoot"></div></div>
+</div>
+
+<!-- ================= SOLAR CHAT ================= -->
+<div id="vSol" hidden>
+  <section class="phero"><div class="wrap"><h1 data-t="solT"></h1><p data-t="solSub"></p></div></section>
+  <div class="wrap pbody">
+    <div class="card sc-box">
+      <div class="sc-bar"><span id="scPL"></span><select id="scPW" aria-label="panel watt"></select><input id="scPWc" type="number" min="50" max="1000" step="5" inputmode="numeric" hidden><span class="sc-note" id="scPInfo" style="margin:0"></span></div>
+      <div class="sc-msgs" id="scMsgs" aria-live="polite"></div>
+      <div class="sc-chips" id="scChips"></div>
+      <div class="sc-sug" id="scSug"></div>
+      <div class="sc-in" id="scForm"><input id="scText" type="text" inputmode="text" autocomplete="off" enterkeyhint="send" aria-label="message"><button type="button" class="pri" id="scSend" aria-label="send">➤</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BREAKER & CABLE ================= -->
+<div id="vBrk" hidden>
+  <section class="phero"><div class="wrap"><h1 data-t="bkT"></h1><p data-t="bkSub"></p><p class="xs" data-t="bkEn" style="margin-top:6px;color:#ffd2bf"></p>
+    <div class="seg bk-tabs" role="tablist" style="margin-top:18px"><button role="tab" aria-pressed="true" data-bp="bkP1">সার্কিট ব্রেকার</button><button role="tab" aria-pressed="false" data-bp="bkP2">মেইন ব্রেকার ও সার্ভিস তার</button></div></div></section>
+  <div class="wrap pbody">
+    <div class="card sc-box" style="margin-bottom:16px">
+      <div class="sc-bar">💬 জিজ্ঞেস করুন — যন্ত্রের নাম লিখলেই ব্রেকার ও তার বলে দেব</div>
+      <div class="sc-msgs" id="bkcMsgs" aria-live="polite" style="min-height:220px;max-height:min(56vh,560px)"></div>
+      <div class="sc-chips" id="bkcChips"></div>
+      <div class="sc-sug" id="bkcSug"></div>
+      <div class="sc-in"><input id="bkcText" type="text" autocomplete="off" enterkeyhint="send" aria-label="প্রশ্ন লিখুন" placeholder="যেমন: এসি ১.৫ টন, ১৫ মিটার"><button type="button" class="pri" id="bkcSend" aria-label="পাঠান">➤</button></div>
+    </div>
+    <section id="bkP1" class="bk-grid">
+      <div class="card">
+        <h2>এক সার্কিটে কী কী চলবে?</h2>
+        <div id="bkRows"></div>
+        <div class="bk-add"><select id="bkPreset" aria-label="যন্ত্র বাছুন" style="flex:1 1 220px"></select><button class="pri" id="bkAdd">+ যোগ করুন</button></div>
+        <div class="bk-opts">
+          <div><label for="bkLen1">তারের দৈর্ঘ্য (মিটার)</label><input id="bkLen1" type="number" min="1" value="15" inputmode="decimal"></div>
+          <div><label for="bkTmp1">ঘরের তাপমাত্রা</label><select id="bkTmp1"><option value="30">৩০°C</option><option value="35">৩৫°C</option><option value="40" selected>৪০°C (গরমকাল)</option><option value="45">৪৫°C</option></select></div>
+          <div><label for="bkMet1">তার কীভাবে যাবে</label><select id="bkMet1"><option value="B1">দেয়ালের পাইপে (কনসিল)</option><option value="C">দেয়ালে ক্লিপ করা</option></select></div>
+        </div>
+        <label class="bk-chk"><input type="checkbox" id="bkWet"> বাথরুম, রান্নাঘর বা ভেজা জায়গা</label>
+        <p class="bk-note">ওয়াট যন্ত্রের স্টিকার থেকে বসান। এসির ক্ষেত্রে "Max" বা সর্বোচ্চ ইনপুট ওয়াট দিন।</p>
+      </div>
+      <div class="bk-res" id="bkR1"></div>
+    </section>
+    <section id="bkP2" class="bk-grid" hidden>
+      <div class="card">
+        <h2>পুরো বাসার হিসাব</h2>
+        <div class="bk-opts" style="margin-top:0">
+          <div><label for="bkKw">মোট সংযুক্ত লোড (কিলোওয়াট)</label><input id="bkKw" type="number" min="0.1" step="0.1" value="8" inputmode="decimal"></div>
+          <div><label for="bkDf">একসাথে কতটা চলে (ডিমান্ড)</label><select id="bkDf"><option value="1">১০০% (সব একসাথে)</option><option value="0.8">৮০%</option><option value="0.7" selected>৭০% (সাধারণ বাসা)</option><option value="0.6">৬০%</option></select></div>
+          <div><label for="bkPh">সংযোগ</label><select id="bkPh"><option value="1">সিঙ্গেল ফেজ ২৩০V</option><option value="3">তিন ফেজ ৪০০V</option></select></div>
+          <div><label for="bkPf">পাওয়ার ফ্যাক্টর</label><select id="bkPf"><option value="1">১.০</option><option value="0.9" selected>০.৯ (এসি-ফ্যান মেশানো)</option><option value="0.8">০.৮ (মোটর বেশি)</option></select></div>
+          <div><label for="bkLen2">মিটার থেকে ডিবি বক্স (মিটার)</label><input id="bkLen2" type="number" min="1" value="20" inputmode="decimal"></div>
+          <div><label for="bkMet2">তার কীভাবে যাবে</label><select id="bkMet2"><option value="B1">দেয়ালের পাইপে</option><option value="C">দেয়ালে ক্লিপ করা</option><option value="E">খোলা বাতাসে (ঝুলন্ত)</option></select></div>
+          <div><label for="bkTmp2">তাপমাত্রা</label><select id="bkTmp2"><option value="35">৩৫°C</option><option value="40" selected>৪০°C</option><option value="45">৪৫°C</option></select></div>
+          <div><label for="bkVd">সর্বোচ্চ ভোল্টেজ ড্রপ</label><select id="bkVd"><option value="2">২%</option><option value="3" selected>৩%</option><option value="4">৪%</option></select></div>
+        </div>
+        <div class="bk-add" style="margin-top:16px"><button id="bkFromC">সার্কিট ট্যাবের মোট লোড বসান</button><button id="bkFromH">"লোড অনুযায়ী হিসাব" থেকে বসান</button></div>
+        <p class="bk-note">সার্ভিস তার এখানে মানে মিটার থেকে বাসার ডিবি বক্স পর্যন্ত তার। খুঁটি থেকে মিটার পর্যন্ত তার বিতরণ সংস্থা (DPDC/DESCO/REB ইত্যাদি) ঠিক করে।</p>
+      </div>
+      <div class="bk-res" id="bkR2"></div>
+    </section>
+    <section class="card sec">
+      <h2>কোন নিয়ম থেকে কোন হিসাব</h2>
+      <div class="bk-refs">
+        <a href="https://webstore.iec.ch/publication/21972" target="_blank" rel="noopener"><strong>IEC 60898-1</strong><span>এমসিবির স্ট্যান্ডার্ড সাইজ (৬, ১০, ১৬, ২০, ২৫, ৩২, ৪০, ৫০, ৬৩ A) ও B/C কার্ভ</span></a>
+        <a href="https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing" target="_blank" rel="noopener"><strong>IEC 60364-5-52</strong><span>তারের কারেন্ট বহন ক্ষমতা ও তাপমাত্রা সংশোধন (৪০°C এ ০.৮৭)</span></a>
+        <a href="https://webstore.iec.ch/en/publication/28432" target="_blank" rel="noopener"><strong>IEC 60364-4-43</strong><span>ব্রেকারের রেটিং তারের ক্ষমতার চেয়ে বেশি হবে না</span></a>
+        <a href="https://iaeimagazine.org/features/overcurrent-protection-and-the-nec/" target="_blank" rel="noopener"><strong>IEEE 1015 / NEC 210.20(A)</strong><span>৩ ঘণ্টার বেশি চলা লোডে ব্রেকার ১২৫%</span></a>
+        <a href="https://law.resource.org/pub/bd/bnbc.2012/gov.bd.bnbc.2012.08.01.pdf" target="_blank" rel="noopener"><strong>BNBC পার্ট ৮, ধারা ১.৩.১২.২</strong><span>৫A-১.৫, ১০A-২.৫, ১৫A-৪, ২০A-৬ বর্গমিমি ন্যূনতম তার</span></a>
+        <a href="https://se.com/vn/en/home/renovation/people-protection.jsp" target="_blank" rel="noopener"><strong>IEC 60364-7-701</strong><span>বাথরুমের সার্কিটে ৩০ mA আরসিডি/আরসিসিবি</span></a>
+      </div>
+      <p class="bk-note" style="font-size:14px;margin-top:14px">এই ক্যালকুলেটর প্রাথমিক হিসাবের জন্য। তামার PVC তার, ২টি বা ৩টি লোডেড কন্ডাক্টর ধরে হিসাব করা। একাধিক তার একসাথে বান্ডিল থাকলে বা অনেক লম্বা লাইনে এক সাইজ বড় তার নিন। চূড়ান্ত কাজের আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।</p>
+    </section>
+  </div>
 </div>
 
 <!-- ================= EXTRA LOAD ================= -->
@@ -433,7 +591,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 const COUNTER_NS="bidyuterhisab-istiakbappi",COUNTER_KEY="visits"; // free Abacus counter (abacus.jasoncameron.dev) — works on the live site
 
 const T={
-bn:{brand:"বিদ্যুতের হিসাব",brandSub:"বিল আসার আগেই জানুন",navHome:"হিসাব",navRates:"স্ল্যাব রেট",navLoad:"অতিরিক্ত লোড",navUses:"কী কাজে লাগে",navAbout:"ভিশন ও মিশন",navCalc:"লোড অনুযায়ী হিসাব",lcT:"লোড অনুযায়ী হিসাব করুন",lcSub:"বাসার প্রতিটি যন্ত্র একটি একটি করে যোগ করুন — পাশে ওয়াট দেখাবে, মোট কত ওয়াট হলো দেখাবে, আর নিচে দেখাবে মাসে কত বিল আসবে (BERC স্ল্যাব অনুযায়ী)।",lcPick:"যন্ত্রে চাপ দিয়ে যোগ করুন",lcPickSub:"বারবার চাপ দিলে সংখ্যা বাড়বে। ওয়াট ও ঘণ্টা পরে বদলাতে পারবেন।",lcList:"আপনার বাসার লোড",lcClearB:"সব মুছুন",lcEmpty:"এখনো কোনো যন্ত্র যোগ হয়নি। উপরের তালিকা থেকে যোগ করুন, অথবা",lcSampleB:"সাধারণ একটি বাসা দিয়ে শুরু করুন",lcWatt:"ওয়াট (প্রতিটি)",lcHrs:"দিনে কত ঘণ্টা",lcRow:"= {w} ওয়াট",lcRowU:"দিনে {u} ইউনিট",lcDuty:"গড়ে ~{p}% সময় পুরো লোডে চলে",lcTotL:"মোট লোড",lcTotV:"{w} ওয়াট ({k} kW)",lcTotN:"{n}টি যন্ত্র",lcWarn:"মোট লোড {a} kW — আপনার অনুমোদিত লোড {b} kW-এর বেশি। সব একসাথে চালালে লোড বাড়ানোর আবেদন লাগতে পারে।",lcResT:"মাসে কত বিল আসবে",lcDays:"মাসে দিন",lcUnits:"মাসে প্রায় {u} ইউনিট",lcSlab:"আপনি পড়বেন: {s}",lcAvg:"গড়ে প্রতি ইউনিট {a} · পরের ইউনিট {n}",lcShare:"কোন যন্ত্রে কত খরচ",lcShareR:"{u} ইউনিট · ≈ {b}",lcUse:"এই হিসাব দিয়ে মাসের পূর্বাভাস দেখুন →",lcFoot:"মোট {w} ওয়াট · মাসে {u} ইউনিট",lcFootB:"বিল {b}",lcFootNone:"যন্ত্র যোগ করলে এখানে মাসের বিল দেখাবে",calLink:"ইউনিট জানেন না? বাসার লোড যোগ করে হিসাব করুন",
+bn:{brand:"বিদ্যুতের হিসাব",brandSub:"বিল আসার আগেই জানুন",navHome:"হিসাব",navRates:"স্ল্যাব রেট",navLoad:"অতিরিক্ত লোড",navUses:"কী কাজে লাগে",navAbout:"ভিশন ও মিশন",navCalc:"লোড অনুযায়ী হিসাব",navBrk:"ব্রেকার ও তার",navSol:"সোলার প্যানেল",solT:"কয়টা সোলার প্যানেল লাগবে?",solSub:"মাসিক ইউনিট, বিলের টাকা বা লোড লিখুন — যেকোনো সাইজের প্যানেল ধরে পুরো ডিজাইন বলে দেব: কয়টা প্যানেল, কত জায়গা, কোন ইনভার্টার, বিল কত কমবে।",solLink:"সোলারে কয়টা প্যানেল লাগবে? জিজ্ঞেস করুন",bkT:"কত লোডে কত ব্রেকার, কত মোটা তার",bkSub:"যন্ত্রের ওয়াট দিন, বাকিটা হিসাব হয়ে যাবে। IEC 60898-1, IEC 60364, IEEE/NEC ১২৫% নিয়ম আর BNBC পার্ট ৮ মেনে।",bkEn:"",lcT:"লোড অনুযায়ী হিসাব করুন",lcSub:"বাসার প্রতিটি যন্ত্র একটি একটি করে যোগ করুন — পাশে ওয়াট দেখাবে, মোট কত ওয়াট হলো দেখাবে, আর নিচে দেখাবে মাসে কত বিল আসবে (BERC স্ল্যাব অনুযায়ী)।",lcPick:"যন্ত্রে চাপ দিয়ে যোগ করুন",lcPickSub:"বারবার চাপ দিলে সংখ্যা বাড়বে। ওয়াট ও ঘণ্টা পরে বদলাতে পারবেন।",lcList:"আপনার বাসার লোড",lcClearB:"সব মুছুন",lcEmpty:"এখনো কোনো যন্ত্র যোগ হয়নি। উপরের তালিকা থেকে যোগ করুন, অথবা",lcSampleB:"সাধারণ একটি বাসা দিয়ে শুরু করুন",lcWatt:"ওয়াট (প্রতিটি)",lcHrs:"দিনে কত ঘণ্টা",lcRow:"= {w} ওয়াট",lcRowU:"দিনে {u} ইউনিট",lcDuty:"গড়ে ~{p}% সময় পুরো লোডে চলে",lcTotL:"মোট লোড",lcTotV:"{w} ওয়াট ({k} kW)",lcTotN:"{n}টি যন্ত্র",lcWarn:"মোট লোড {a} kW — আপনার অনুমোদিত লোড {b} kW-এর বেশি। সব একসাথে চালালে লোড বাড়ানোর আবেদন লাগতে পারে।",lcResT:"মাসে কত বিল আসবে",lcDays:"মাসে দিন",lcUnits:"মাসে প্রায় {u} ইউনিট",lcSlab:"আপনি পড়বেন: {s}",lcAvg:"গড়ে প্রতি ইউনিট {a} · পরের ইউনিট {n}",lcShare:"কোন যন্ত্রে কত খরচ",lcShareR:"{u} ইউনিট · ≈ {b}",lcUse:"এই হিসাব দিয়ে মাসের পূর্বাভাস দেখুন →",lcFoot:"মোট {w} ওয়াট · মাসে {u} ইউনিট",lcFootB:"বিল {b}",lcFootNone:"যন্ত্র যোগ করলে এখানে মাসের বিল দেখাবে",calLink:"ইউনিট জানেন না? বাসার লোড যোগ করে হিসাব করুন",
 tgtL:"লক্ষ্য",tgtOpt:"{u} ইউনিট",hLbl:"পার হলে স্ল্যাবের কারণে অতিরিক্ত বিল (ভ্যাটসহ)",calcShow:"হিসাব দেখুন ▾",calcHide:"হিসাব লুকান ▴",
 hSub:"{u}-এর উপরের {n} ইউনিট {s}-এর রেটে ({r}) কাটলে লাগত {x}; স্ল্যাব অনুযায়ী লাগছে {y}।",hBelow:"মাস শেষে {u} ইউনিটের মধ্যেই থাকবেন — স্ল্যাবের কারণে অতিরিক্ত নেই।",hEmpty:"গড় বিল লিখুন অথবা মিটার রিডিং দিন",lcdUsed:"মোট ব্যবহার",lcdEnd:"মাস শেষে মোট",tgtBud:"বিল বাজেট (টাকা)",hLblTk:"টাকা (≈ {u} ইউনিট) — বাজেটের চেয়ে বেশি বিল (ভ্যাটসহ)",hBelowTk:"বাজেটের মধ্যে আছেন — হাতে আছে {x}।",cBud:"বাজেট",
 pbCut:"লক্ষ্য {L} মধ্যে থাকতে {d} থেকে যে লোড কম চালাবেন:",pbRow:"দিনে {x} কম",pbBase:"দিনে {u} ইউনিট কম",pbPassed:"এ মাসে লক্ষ্য {L} পার হয়ে গেছে। পরের মাসে ({d} থেকে) লক্ষ্যে থাকতে:",pbOverT:"এই চক্র শেষ। পরের মাসে ({d} থেকে) লক্ষ্যে থাকতে:",pbNextOk:"পরের মাসে একই অভ্যাসে লক্ষ্যের মধ্যেই থাকবেন।",pbMore:"চাইলে {n} দিনে আরও {x} চালাতে পারবেন।",pbFull:"পুরো পরিকল্পনা",pbNoLoad:"কোন যন্ত্র কতক্ষণ কম চালাবেন দেখতে “অতিরিক্ত লোড” পাতায় বাসার যন্ত্রগুলো যোগ করুন।",
@@ -483,7 +641,7 @@ whyT:"কেন এই উদ্যোগ",why:"জুন ২০২৬-এ BERC 
 prT:"আমাদের নীতি",pr1t:"স্বচ্ছতা",pr1:"প্রতিটি টাকার হিসাব ধাপে ধাপে দেখা যায়।",pr2t:"গোপনীয়তা",pr2:"আপনার রিডিং শুধু আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।",pr3t:"সবার জন্য",pr3:"বাংলা ও ইংরেজি, মোবাইলে সহজ।",pr4t:"নির্ভুলতা",pr4:"BERC-এর সর্বশেষ রেট; রেট বদলালে সেটিংসে নিজেই ঠিক করা যায়।",
 devT:"ডেভেলপার",mailMe:"ইমেইল করুন",fTag:"BERC স্ল্যাব অনুযায়ী বিদ্যুৎ বিলের আগাম হিসাব — বাংলা ও ইংরেজিতে।",fDev:"Developed by",fVis:"মোট ভিজিটর",
 fNote:"এটি একটি পূর্বাভাস; চূড়ান্ত অঙ্ক আপনার বিদ্যুৎ বিলে। রেট: BERC আবাসিক LT-A, জুন ২০২৬। আপনার ডেটা শুধু এই ব্রাউজারে থাকে। © ২০২৬ বিদ্যুতের হিসাব"},
-en:{brand:"Bidyuter Hisab",brandSub:"Know your bill before it comes",navHome:"Calculator",navRates:"Slab rates",navLoad:"Extra load",navUses:"How it helps",navAbout:"Vision & mission",navCalc:"Bill by load",lcT:"Calculate your bill from your loads",lcSub:"Add each appliance in your home one by one — its watts show beside it, the total watts add up, and below you see the monthly bill (BERC slab-wise).",lcPick:"Tap an appliance to add it",lcPickSub:"Tap again to add more. You can change watts and hours afterwards.",lcList:"Your home's loads",lcClearB:"Clear all",lcEmpty:"No appliances yet. Add from the list above, or",lcSampleB:"start with a typical home",lcWatt:"Watts (each)",lcHrs:"Hours a day",lcRow:"= {w} W",lcRowU:"{u} units a day",lcDuty:"runs at full load ~{p}% of the time",lcTotL:"Total load",lcTotV:"{w} W ({k} kW)",lcTotN:"{n} appliances",lcWarn:"Total load {a} kW is above your sanctioned load of {b} kW. Running everything at once may need a load increase application.",lcResT:"Your monthly bill",lcDays:"Days in month",lcUnits:"About {u} units a month",lcSlab:"You fall in: {s}",lcAvg:"Average {a} per unit · next unit {n}",lcShare:"Cost by appliance",lcShareR:"{u} units · ≈ {b}",lcUse:"Use this to forecast my month →",lcFoot:"Total {w} W · {u} units a month",lcFootB:"Bill {b}",lcFootNone:"Add appliances to see the monthly bill here",calLink:"Don't know your units? Add your home's loads",
+en:{brand:"Bidyuter Hisab",brandSub:"Know your bill before it comes",navHome:"Calculator",navRates:"Slab rates",navLoad:"Extra load",navUses:"How it helps",navAbout:"Vision & mission",navCalc:"Bill by load",navBrk:"Breaker & cable",navSol:"Solar panels",solT:"How many solar panels do you need?",solSub:"Type your monthly units, bill amount or load — I'll size the whole system for any panel size: panel count, roof area, inverter and bill savings.",solLink:"How many solar panels? Ask here",bkT:"Which breaker and cable for your load",bkSub:"Enter appliance watts and get the MCB rating and copper cable size, per IEC 60898-1, IEC 60364, the IEEE/NEC 125% rule and BNBC Part 8.",bkEn:"This calculator is in Bangla.",lcT:"Calculate your bill from your loads",lcSub:"Add each appliance in your home one by one — its watts show beside it, the total watts add up, and below you see the monthly bill (BERC slab-wise).",lcPick:"Tap an appliance to add it",lcPickSub:"Tap again to add more. You can change watts and hours afterwards.",lcList:"Your home's loads",lcClearB:"Clear all",lcEmpty:"No appliances yet. Add from the list above, or",lcSampleB:"start with a typical home",lcWatt:"Watts (each)",lcHrs:"Hours a day",lcRow:"= {w} W",lcRowU:"{u} units a day",lcDuty:"runs at full load ~{p}% of the time",lcTotL:"Total load",lcTotV:"{w} W ({k} kW)",lcTotN:"{n} appliances",lcWarn:"Total load {a} kW is above your sanctioned load of {b} kW. Running everything at once may need a load increase application.",lcResT:"Your monthly bill",lcDays:"Days in month",lcUnits:"About {u} units a month",lcSlab:"You fall in: {s}",lcAvg:"Average {a} per unit · next unit {n}",lcShare:"Cost by appliance",lcShareR:"{u} units · ≈ {b}",lcUse:"Use this to forecast my month →",lcFoot:"Total {w} W · {u} units a month",lcFootB:"Bill {b}",lcFootNone:"Add appliances to see the monthly bill here",calLink:"Don't know your units? Add your home's loads",
 tgtL:"Target",tgtOpt:"{u} units",hLbl:"— extra bill above it because of slabs (incl. VAT)",calcShow:"Show calculation ▾",calcHide:"Hide ▴",
 hSub:"The {n} units above {u} would cost {x} at the {s} rate ({r}); slab-wise they cost {y}.",hBelow:"You'll stay within {u} units this month — no extra because of slabs.",hEmpty:"Enter an average bill or meter readings",lcdUsed:"Total used",lcdEnd:"Month-end total",tgtBud:"Bill budget (Tk)",hLblTk:"Tk (≈ {u} units) — bill above budget (incl. VAT)",hBelowTk:"Within budget — {x} to spare.",cBud:"Budget",
 pbCut:"To stay within {L}, from {d} run these less:",pbRow:"{x} less a day",pbBase:"{u} units less a day",pbPassed:"Target {L} is already crossed this month. To stay on target next month (from {d}):",pbOverT:"This cycle is over. To stay on target next month (from {d}):",pbNextOk:"With the same habits you'll stay on target next month.",pbMore:"You could run the {n} {x} more a day.",pbFull:"Full plan",pbNoLoad:"To see which appliance to run less, add your home's appliances on the Extra load page.",
@@ -560,7 +718,7 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const diff=(a,b)=>Math.round((b-a)/864e5);
 const now=new Date(),todayS=F(now),curM=todayS.slice(0,7),T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DEF=()=>({lang:"bn",month:curM,mode:"avg",avgT:"u",avg:300,r0:null,rStart:curM+"-01",readings:[],apps:[],appFrom:todayS,kw:2,dem:42,rent:40,vat:5,life:true,rl:4.63,rs:[5.26,8.5,9.1,9.62,15.01,17.35],hOpen:false,target:300,tgtMode:"slab",budget:0,planFrom:null,planOff:["fridge"],calView:"fc",house:[],hDays:30});
+const DEF=()=>({lang:"bn",month:curM,mode:"avg",avgT:"u",avg:300,r0:null,rStart:curM+"-01",readings:[],apps:[],appFrom:todayS,kw:2,dem:42,rent:40,vat:5,life:true,rl:4.63,rs:[5.26,8.5,9.1,9.62,15.01,17.35],hOpen:false,target:300,tgtMode:"slab",budget:0,planFrom:null,planOff:["fridge"],calView:"fc",house:[],hDays:30,solPW:630});
 let S=DEF();
 try{const j=JSON.parse(localStorage.getItem("slabwatch.v2")||"null");if(j&&j.rs)S=Object.assign(DEF(),j)}catch(e){}
 const save=()=>{try{localStorage.setItem("slabwatch.v2",JSON.stringify(S))}catch(e){}};
@@ -716,18 +874,18 @@ function setBig(x){const el=$("#hBig"),to=Math.round(x),from=bigV==null?0:bigV,t
 
 // ===== render =====
 let view="home",sel=null,F_=null,PL_=null,draft=null,exU=350,VIS=null;
-const VIEWS=["home","rates","calc","load","uses","about"];
+const VIEWS=["home","rates","calc","solar","brk","load","uses","about"];
 function render(){
   if(!TGTS().includes(S.target))S.target=300;
   document.documentElement.lang=S.lang;
   $("#lbn").setAttribute("aria-pressed",S.lang==="bn");$("#len").setAttribute("aria-pressed",S.lang==="en");
   $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$$("[data-th]").forEach(el=>el.innerHTML=t(el.dataset.th));
   $$(".nav a").forEach(a=>{if(a.dataset.nav===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
+  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vSol").hidden=view!=="solar";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
   $("#visits").textContent=VIS==null?"—":nf(VIS);
   document.title=(S.lang==="bn"?"বিদ্যুতের হিসাব — বিল আসার আগেই জানুন":"Bidyuter Hisab — Know your bill before it comes");
   save();
-  if(view==="home")renderHome();else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc")renderCalc();else if(view==="uses")renderUses();
+  if(view==="home")renderHome();else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc")renderCalc();else if(view==="brk")bkRender();else if(view==="solar")solRender();else if(view==="uses")renderUses();
 }
 function renderHome(){
   $("#mAvg").setAttribute("aria-pressed",S.mode==="avg");$("#mRead").setAttribute("aria-pressed",S.mode==="read");
@@ -941,6 +1099,277 @@ function preview(){const D=draft,f=forecast(D.apps,D.appFrom,300),exK=D.apps.fil
 function renderUses(){$("#useCards").innerHTML=USEC.map(([k,c,ic])=>`<div class="card uc"><span class="ico" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><h3>${t(k+"t")}</h3><p class="sm mut">${t(k)}</p></div>`).join("")}
 
 
+
+
+// ===== shared: suggest questions while typing =====
+function chatNorm(x){return String(x).toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[?।,.!]/g,' ').replace(/\s+/g,' ').trim()}
+function chatMatch(v,bank){v=chatNorm(v);if(!v)return[];const ws=v.split(' ').filter(w=>w.length>=2);
+ return bank.map(q=>{const n=chatNorm(q);let sc=n.includes(v)?10:0;ws.forEach(w=>{if(n.includes(w))sc+=w.length>=3?2:1});return[sc,q]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1])}
+function chatSugUI(box,input,bank,onPick){const r=box;input.addEventListener('input',()=>{const m=chatMatch(input.value,bank);r.innerHTML=m.map(q=>`<button type="button">${q}</button>`).join('')});
+ r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r.innerHTML='';onPick(b.textContent)})}
+// ===== solar sizing chat (630 W panels) =====
+const PSH=4,PR=.8,PSIZES=[330,450,550,580,600,630,650,700];
+const pW=()=>Math.max(50,Math.min(1000,+S.solPW||630)),pDay=()=>pW()*PSH*PR/1000;
+const pEff=w=>w>=600?.233:w>=550?.225:w>=500?.215:w>=400?.208:.20,pM2=()=>pW()===630?2.70:pW()/(1000*pEff(pW())); // 630 W = 2382×1134 mm
+let solLastU=null,solLastLead=null;
+const INV=[1,1.5,2,3,3.6,4,5,6,8,10,12,15,17,20,25,30,36,40,50,60,80,100,125,150];
+let solReady=false,solPend=null;
+const L=(b,e)=>S.lang==="bn"?b:e;
+const n0=v=>nf(Math.round(v)),n1=v=>nf(v,1);
+function solAv(){const i=document.querySelector('.brand img.logo,.brand img');return i?i.src:''}
+function solMsg(html,who,wide){const m=$("#scMsgs"),d=document.createElement('div');d.className='sc-m '+(who||'b');
+ d.innerHTML=(who==='u'?'':`<img class="av" src="${solAv()}" alt="">`)+`<div class="sc-b${wide?' wide':''}">${html}</div>`;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+function solChips(list){$("#scChips").innerHTML=list.map(([l,v])=>`<button type="button" data-sc="${v}">${l}</button>`).join('')}
+const SQ_BN=['মাসে ৩০০ ইউনিটে কয়টা প্যানেল লাগবে?','বিল ৪০০০ টাকা হলে কয়টা প্যানেল?','২০০০ ওয়াট লোড ৬ ঘণ্টা চললে?','৫৮০ ওয়াট প্যানেল নিলে কয়টা?','রাতে চালাতে ব্যাটারি কত লাগবে?','ছাদে কত জায়গা লাগবে?','কোন ইনভার্টার লাগবে?','নেট মিটারিং কী?','হিসাবটা কীভাবে হলো?','লোডশেডিংয়ে কি সোলার চলবে?','প্যানেল কোন দিকে বসাবো?','সোলারের দাম কত?','গরমের মাসে বিল বেশি হলে?'];
+const SQ_EN=['How many panels for 300 units a month?','How many panels if my bill is 4000 taka?','2000 W load running 6 hours?','How many with 580 W panels?','How much battery for night use?','How much roof area?','Which inverter do I need?','What is net metering?','How was this calculated?','Will solar work during loadshedding?','Which direction should panels face?','How much does solar cost?','What if summer bills are higher?'];
+const SQ=()=>S.lang==="bn"?SQ_BN:SQ_EN;
+function solDefaultChips(){solChips([[L('মাসে ৩০০ ইউনিট','300 units/month'),'300 unit'],[L('বিল ৩,০০০ টাকা','Bill 3,000 taka'),'3000 taka'],[L('লোড দিয়ে হিসাব','Size by load'),'#load'],[L('বাসার লোড থেকে','From my home loads'),'#house'],...[2,4,5,7].map(i=>[SQ()[i],SQ()[i]])])}
+function solRender(){if(solReady)return;solReady=true;
+ solMsg(L(`আসসালামু আলাইকুম! আমি আপনার সোলার হিসাবের সহকারী। ☀<br>আপনার <b>মাসিক ইউনিট</b> লিখুন (যেমন: <i>৩০০ ইউনিট</i>), অথবা <b>বিলের টাকা</b> (যেমন: <i>৩০০০ টাকা</i>), অথবা <b>লোড</b> (যেমন: <i>২০০০ ওয়াট ৬ ঘণ্টা</i>)। উপরে প্যানেলের ওয়াট বদলাতে পারবেন (ডিফল্ট ৬৩০ ওয়াট)।`,
+  `Hello! I'm your solar sizing assistant. ☀<br>Type your <b>monthly units</b> (e.g. <i>300 units</i>), your <b>bill</b> (e.g. <i>3000 taka</i>), or a <b>load</b> (e.g. <i>2000 W for 6 hours</i>). You can change the panel wattage above (default 630 W).`));
+ solPWUI();
+ chatSugUI($("#scSug"),$("#scText"),SQ(),q=>{$("#scText").value='';solAsk(q)});
+ $("#scPW").addEventListener('change',e=>{if(e.target.value==='c'){$("#scPWc").hidden=false;$("#scPWc").value=pW();$("#scPWc").focus();return}solSetPW(+e.target.value)});
+ $("#scPWc").addEventListener('change',e=>solSetPW(+e.target.value));
+ solDefaultChips();
+ const send=()=>{const v=$("#scText").value.trim();if(!v)return;$("#scText").value='';$("#scSug").innerHTML='';solAsk(v)};
+ $("#scSend").addEventListener('click',send);
+ $("#scText").addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
+ $("#scChips").addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.sc;
+  if(v==='#load'){solMsg(L('লোড দিয়ে হিসাব','Size by load'),'u');solReply(()=>{solPend={need:'w'};solMsg(L('মোট কত ওয়াট লোড চলে? (যেমন: ১৫০০ ওয়াট বা ১.৫ কিলোওয়াট)','How many watts in total? (e.g. 1500 W or 1.5 kW)'));solChips([['500 W','500 W'],['1000 W','1000 W'],['2000 W','2000 W'],['3 kW','3 kW']])});return}
+  if(v==='#house'){solMsg(L('বাসার লোড থেকে','From my home loads'),'u');solReply(()=>{if(!S.house.length){solMsg(L('এখনো "লোড অনুযায়ী হিসাব" পাতায় কোনো যন্ত্র যোগ করেননি। <a href="#calc" data-nav="calc">এখানে যন্ত্রগুলো যোগ করুন</a>, তারপর ফিরে এসে আবার চাপুন।','You haven\'t added any appliances on the "Bill by load" page yet. <a href="#calc" data-nav="calc">Add them here</a>, then come back.'));return}
+   const{U}=calcTotals();solDesign(U,L(`"লোড অনুযায়ী হিসাব" থেকে: মাসে প্রায় ${n0(U)} ইউনিট`,`From "Bill by load": about ${n0(U)} units a month`))});return}
+  solAsk(v)})}
+function solPWUI(){const w=pW(),opts=PSIZES.includes(w)?PSIZES:[...PSIZES,w].sort((a,b)=>a-b);
+ $("#scPL").textContent=L('প্যানেল:','Panel:');
+ $("#scPW").innerHTML=opts.map(v=>`<option value="${v}"${v===w?' selected':''}>${dig(v)} W</option>`).join('')+`<option value="c">${L('অন্য সাইজ…','Other size…')}</option>`;
+ $("#scPWc").hidden=true;$("#scPInfo").textContent=L(`একটা প্যানেল দিনে ~${n0(pDay()*1000)} Wh`,`one panel ≈ ${n0(pDay()*1000)} Wh/day`)}
+function solSetPW(w,quiet){w=Math.round(+w);if(!(w>=50&&w<=1000)){solMsg(L('প্যানেলের ওয়াট ৫০ থেকে ১০০০-এর মধ্যে দিন।','Panel wattage must be between 50 and 1000.'));return}
+ S.solPW=w;save();solPWUI();
+ if(!quiet)solReply(()=>{solMsg(L(`ঠিক আছে, এখন থেকে ${dig(w)} ওয়াট প্যানেল ধরে হিসাব করব।`,`OK, sizing with ${w} W panels from now on.`));if(solLastU)solDesign(solLastU,solLastLead)})}
+function solReply(fn){const t=solMsg('<span class="sc-typing"><i></i><i></i><i></i></span>');setTimeout(()=>{t.remove();fn()},450)}
+function solParse(raw){let s=String(raw).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().replace(/(\d),(?=\d)/g,'$1');
+ const nums=(s.match(/\d+(\.\d+)?/g)||[]).map(Number);
+ const has=re=>re.test(s);
+ const isPanel=has(/প্যানেল|প্যানেল|panel|plate|প্লেট/),isTk=has(/টাকা|taka|taker|tk|৳|bdt/),isUnit=has(/ইউনিট|unit|k\.?wh|কিলোওয়াট-?ঘণ্টা/),isKW=has(/kw\b|কিলোওয়াট|kilo ?watt/)&&!isUnit,isW=has(/\bw\b|watt|ওয়াট|ওয়াট|ওয়াট|\d\s*w\b/)&&!isUnit,isH=has(/ঘণ্টা|ঘন্টা|ghonta|ghanta|hour|hr|\d\s*h\b/);
+ const range=nums.length>=2&&has(/\d\s*(-|–|—|\/|to|থেকে)\s*\d/);
+ return{nums,isPanel,isTk,isUnit,isKW,isW,isH,range}}
+function solAsk(text,quiet){if(!solReady)solRender();if(!quiet||true)solMsg(text.replace(/</g,'&lt;'),'u');
+ const q=solParse(text);
+ solReply(()=>{
+  if(solFaq(text,q))return;
+  if(q.isPanel&&q.nums.length&&!q.isUnit&&!q.isTk){const w=q.nums.find(v=>v>=50&&v<=1000);if(w){solPend=null;$("#scText").blur();return solSetPW(w)}}
+  if(!q.nums.length){solMsg(L('একটা সংখ্যা লিখুন — যেমন "মাসে ৩০০ ইউনিট", "৩০০০ টাকা" বা "২০০০ ওয়াট ৬ ঘণ্টা"।','Please include a number — e.g. "300 units a month", "3000 taka" or "2000 W 6 hours".'));return}
+  // load flow
+  if(q.isKW||q.isW||(solPend&&solPend.need==='w'&&!q.isUnit&&!q.isTk&&!q.isH)){
+   const w=q.isKW?q.nums[0]*1000:q.nums[0];
+   if(q.isH&&q.nums.length>=2){const h=Math.min(24,q.nums[1]);solPend=null;return solDesign(w*h*30/1000,L(`${n0(w)} ওয়াট × দিনে ${n1(h)} ঘণ্টা × ৩০ দিন = মাসে প্রায় ${n0(w*h*30/1000)} ইউনিট`,`${n0(w)} W × ${n1(h)} h/day × 30 days ≈ ${n0(w*h*30/1000)} units a month`))}
+   solPend={need:'h',w};solMsg(L(`${n0(w)} ওয়াট লোড। দিনে গড়ে কত ঘণ্টা চলে?`,`${n0(w)} W load. How many hours a day on average?`));
+   solChips([['4 '+L('ঘণ্টা','h'),'4 h'],['6 '+L('ঘণ্টা','h'),'6 h'],['8 '+L('ঘণ্টা','h'),'8 h'],['12 '+L('ঘণ্টা','h'),'12 h'],['24 '+L('ঘণ্টা','h'),'24 h']]);return}
+  if(solPend&&solPend.need==='h'&&!q.isUnit&&!q.isTk){const h=Math.min(24,q.nums[0]),w=solPend.w;solPend=null;
+   return solDesign(w*h*30/1000,L(`${n0(w)} ওয়াট × দিনে ${n1(h)} ঘণ্টা × ৩০ দিন = মাসে প্রায় ${n0(w*h*30/1000)} ইউনিট`,`${n0(w)} W × ${n1(h)} h/day × 30 days ≈ ${n0(w*h*30/1000)} units a month`))}
+  solPend=null;
+  const v=q.range?Math.max(...q.nums.slice(0,2)):q.nums[0];
+  if(q.isTk){const U=invertBill(v);return solDesign(U,L(`বিল ${tk(v)} — আবাসিক রেট আর আপনার অনুমোদিত লোড (${nf(S.kw,1)} kW) ধরে মাসে প্রায় ${n0(U)} ইউনিট${q.range?' (বেশি বিলের মাস ধরে)':''}`,`Bill ${tk(v)} — at residential rates with your sanctioned load (${nf(S.kw,1)} kW), about ${n0(U)} units a month${q.range?' (using the higher month)':''}`),true)}
+  if(v>20000){solMsg(L(`মাসে ${n0(v)} ইউনিট অনেক বেশি — এটা কি টাকার অংক? টাকা হলে "${n0(v)} টাকা" লিখুন।`,`${n0(v)} units a month is very high — is that a taka amount? If so, type "${n0(v)} taka".`));return}
+  solDesign(v,q.range?L(`মাসে ${n0(Math.min(...q.nums.slice(0,2)))}–${n0(v)} ইউনিট — বেশি ব্যবহারের মাস (${n0(v)}) ধরে হিসাব`,`${n0(Math.min(...q.nums.slice(0,2)))}–${n0(v)} units a month — sized for the higher month (${n0(v)})`):null)})}
+function solFaq(text,q){const n=chatNorm(text),has=re=>re.test(n),PWv=pW(),U=solLastU;
+ const needU=()=>{solMsg(L('আগে আপনার মাসিক ইউনিট বা বিলের টাকা লিখুন, তারপর এটা হিসাব করে দেব।','First tell me your monthly units or bill, then I can work this out.'));solDefaultChips();return true};
+ if(has(/গরম|summer/)&&!q.nums.length){if(!U)return needU();solDesign(Math.round(U*1.3),L(`গরমে বিল প্রায় ৩০% বেশি ধরে: মাসে ${n0(U*1.3)} ইউনিট`,`Assuming summer use ~30% higher: ${n0(U*1.3)} units a month`));return true}
+ if(q.nums.length&&(q.isUnit||q.isTk||q.isW||q.isKW))return false;
+ if(has(/ব্যাটারি|battery|রাতে|night/)){if(!U)return needU();const day=U/30,bat=Math.ceil(day*0.4/0.85*2)/2,ess=Math.ceil((0.075*3+0.012*6+0.15+0.01)*8/0.85*2)/2;
+  solMsg(L(`<h3>ব্যাটারির হিসাব (মাসে ${n0(U)} ইউনিট)</h3><div class="sc-row"><span>দিনে মোট</span><b>${n1(day)} ইউনিট</b></div><div class="sc-row"><span>রাতে প্রায় ৪০%</span><b>${n1(day*0.4)} ইউনিট</b></div><div class="sc-row"><span>LiFePO4 (৮৫% ব্যবহারযোগ্য)</span><b>~${n1(bat)} kWh</b></div><div class="sc-row"><span>শুধু ৩ ফ্যান, ৬ লাইট, ফ্রিজ, রাউটার ৮ ঘণ্টা</span><b>~${n1(ess)} kWh</b></div><p class="sc-note">ব্যাটারির জন্য হাইব্রিড ইনভার্টার লাগবে। পুরো বাসা (এসি সহ) ব্যাটারিতে চালালে খরচ অনেক বাড়ে, তাই দরকারি লোড আলাদা করে ব্যাকআপে রাখা ভালো।</p>`,
+   `<h3>Battery sizing (${n0(U)} units a month)</h3><div class="sc-row"><span>Daily use</span><b>${n1(day)} units</b></div><div class="sc-row"><span>Night ~40%</span><b>${n1(day*0.4)} units</b></div><div class="sc-row"><span>LiFePO4 (85% usable)</span><b>~${n1(bat)} kWh</b></div><div class="sc-row"><span>Only 3 fans, 6 lights, fridge, router for 8 h</span><b>~${n1(ess)} kWh</b></div><p class="sc-note">A battery needs a hybrid inverter. Running the whole home (with AC) on battery is expensive; back up essential loads only.</p>`),'b',true);return true}
+ if(has(/লোডশেডিং|লোড শেডিং|load ?shed|বিদ্যুৎ চলে|কারেন্ট চলে|outage/)){solMsg(L('অন-গ্রিড ইনভার্টার নিরাপত্তার জন্য লোডশেডিংয়ে নিজে থেকেই বন্ধ হয়ে যায়, তখন সোলার থাকলেও বাসা চলে না। লোডশেডিংয়ে চালাতে চাইলে <b>হাইব্রিড ইনভার্টার আর ব্যাটারি</b> লাগবে — দিনে প্যানেল সরাসরি চালাবে, রাতে ব্যাটারি।','An on-grid inverter shuts itself off during an outage for safety, so the home goes dark even with solar. To run during loadshedding you need a <b>hybrid inverter with a battery</b>.'));return true}
+ if(has(/জায়গা|জায়গা|জায়গা|ছাদ|area|roof|বর্গফুট|sq ?ft|কত বড়/)){const FT=pM2()*10.764;
+  if(!U){solMsg(L(`একটা ${dig(PWv)} ওয়াট প্যানেলের মাপ প্রায় ${n1(pM2())} m² (${n0(FT)} বর্গফুট)। ফাঁক আর হাঁটার জায়গাসহ প্রতি প্যানেলে ${n0(FT*1.1)}–${n0(FT*1.3)} বর্গফুট ধরুন। আপনার ইউনিট লিখলে মোট জায়গা বলে দেব।`,`One ${PWv} W panel is about ${n1(pM2())} m² (${n0(FT)} sq ft). Allow ${n0(FT*1.1)}–${n0(FT*1.3)} sq ft per panel with spacing. Tell me your units for the total.`));return true}
+  const nn=Math.max(1,Math.ceil(U/30/pDay()-0.03));solMsg(L(`মাসে ${n0(U)} ইউনিটের জন্য ${dig(nn)}টি ${dig(PWv)} ওয়াট প্যানেল। শুধু প্যানেল ~${n0(nn*FT)} বর্গফুট; ফাঁক, হাঁটার পথ আর ছায়া এড়াতে মোট <b>${n0(nn*FT*1.1)}–${n0(nn*FT*1.3)} বর্গফুট</b> ছায়ামুক্ত ছাদ লাগবে। পানির ট্যাংক, সিঁড়িঘরের ছায়া বাদ দিয়ে মাপুন।`,`For ${n0(U)} units you need ${nn} × ${PWv} W panels. Panels alone ~${n0(nn*FT)} sq ft; with spacing and walkways about <b>${n0(nn*FT*1.1)}–${n0(nn*FT*1.3)} sq ft</b> of shade-free roof.`));return true}
+ if(has(/ইনভার্টার|inverter/)){if(!U)return needU();const nn=Math.max(1,Math.ceil(U/30/pDay()-0.03)),kwp=nn*PWv/1000,inv=INV.find(v=>v>=kwp*0.9-1e-9)||Math.ceil(kwp);
+  solMsg(L(`আপনার ${nf(kwp,2)} kWp সিস্টেমে প্রায় <b>${nf(inv,1)} kW</b> ইনভার্টার।<br>• <b>অন-গ্রিড</b>: দাম কম, নেট মিটারিং করা যায়, কিন্তু লোডশেডিংয়ে বন্ধ থাকে।<br>• <b>হাইব্রিড</b>: ব্যাটারি লাগানো যায়, লোডশেডিংয়েও চলে, দাম বেশি।<br>• <b>অফ-গ্রিড</b>: গ্রিড ছাড়া, পুরোটা ব্যাটারির উপর।`,`For your ${nf(kwp,2)} kWp system, about a <b>${nf(inv,1)} kW</b> inverter.<br>• <b>On-grid</b>: cheapest, allows net metering, off during outages.<br>• <b>Hybrid</b>: takes a battery, works in outages, costs more.<br>• <b>Off-grid</b>: no grid, all on battery.`));return true}
+ if(has(/নেট ?মিটার|net ?meter/)){solMsg(L('নেট মিটারিংয়ে দিনে সোলারের বাড়তি বিদ্যুৎ গ্রিডে যায়, আর রাতে গ্রিড থেকে নেন। মিটার দুই দিকের হিসাব রাখে, বিল আসে শুধু পার্থক্যের উপর। এর জন্য আপনার বিতরণ সংস্থার (DPDC/DESCO/REB ইত্যাদি) অনুমোদন আর দ্বিমুখী মিটার লাগে।','With net metering, surplus solar power goes to the grid by day and you draw from the grid at night. A bidirectional meter records both and you pay only for the difference. It needs approval from your distribution company and a bidirectional meter.'));return true}
+ if(has(/কীভাবে|কিভাবে|কেন|how|why|formula|সূত্র|হিসাবটা/)){solMsg(L(`হিসাবটা তিন ধাপে:<br>১. মাসিক ইউনিট ÷ ৩০ = দিনে কত ইউনিট লাগে (× ১০০০ = ওয়াট-ঘণ্টা)<br>২. একটা প্যানেল দিনে দেয় = ${dig(PWv)} W × ৪ ঘণ্টা পূর্ণ রোদ × ০.৮ (২০% লস) = ${n0(pDay()*1000)} Wh<br>৩. দিনের দরকার ÷ একটা প্যানেলের উৎপাদন = কয়টা প্যানেল (উপরের দিকে রাউন্ড)<br>বাংলাদেশে দিনে গড়ে প্রায় ৪ ঘণ্টা পূর্ণ শক্তির রোদ ধরা হয়।`,`Three steps:<br>1. Monthly units ÷ 30 = daily need (× 1000 = Wh)<br>2. One panel per day = ${PWv} W × 4 peak-sun hours × 0.8 (20% losses) = ${n0(pDay()*1000)} Wh<br>3. Daily need ÷ one panel's output = panels (rounded up)`));return true}
+ if(has(/দিক|দিকে|direction|tilt|হেলানো|কোণ|angle/)){solMsg(L('বাংলাদেশে প্যানেল <b>দক্ষিণমুখী</b> করে, প্রায় <b>২৩°</b> হেলিয়ে (ঢাকার অক্ষাংশের কাছাকাছি) বসালে সারা বছর সবচেয়ে বেশি বিদ্যুৎ পাওয়া যায়। সকাল ৯টা থেকে বিকেল ৪টা পর্যন্ত যেন কোনো ছায়া না পড়ে।','In Bangladesh, face panels <b>south</b>, tilted about <b>23°</b> (near Dhaka\'s latitude), for the best year-round output. Keep them shade-free from 9 am to 4 pm.'));return true}
+ if(has(/দাম|খরচ|price|cost|budget|বাজেট/)){solMsg(L('দাম নির্ভর করে প্যানেলের ব্র্যান্ড, ইনভার্টারের ধরন (অন-গ্রিড/হাইব্রিড), ব্যাটারি, স্ট্রাকচার আর ছাদের ধরনের উপর, আর বাজারদর বদলায়। আপনার ইউনিট আর ছাদের মাপ নিয়ে বিস্তারিত কোটেশনের জন্য লিখুন: sustainableenergysolutionbd@gmail.com','Price depends on panel brand, inverter type, battery, structure and roof, and market prices change. For a detailed quote with your units and roof size: sustainableenergysolutionbd@gmail.com'));return true}
+ return false}
+function solDesign(U,lead,fromTk){
+ if(!(U>0)){solMsg(L('ইউনিট শূন্যের বেশি হতে হবে।','Units must be above zero.'));return}
+ solLastU=U;solLastLead=lead;const PW=pW(),PDAY=pDay(),M2=pM2(),FT=M2*10.764;const day=U/30,x=day/PDAY,n=Math.max(1,Math.ceil(x-0.03)),kwp=n*PW/1000,gd=n*PDAY,gm=gd*30;
+ const inv=INV.find(v=>v>=kwp*0.9-1e-9)||Math.ceil(kwp);
+ const a1=n*FT,aLo=n*FT*1.1,aHi=n*FT*1.3,m2=n*M2;
+ const before=bill(U),after=bill(Math.max(0,U-gm)),saveAmt=before-after,surplus=Math.max(0,gm-U);
+ const bat=Math.ceil(day*0.4/0.85*2)/2;
+ const pan=Array.from({length:Math.min(n,80)},()=>'<i></i>').join('')+(n>80?` <b>+${dig(n-80)}</b>`:'');
+ solMsg(`${lead?`<div class="sc-note" style="margin:0 0 6px">${lead}</div>`:''}
+ <h3>${L(`মাসে ${n0(U)} ইউনিটের সোলার ডিজাইন (${dig(PW)} ওয়াট প্যানেল)`,`Solar design for ${n0(U)} units a month (${PW} W panels)`)}</h3>
+ <div class="sc-pan" aria-hidden="true">${pan}</div>
+ <div class="sc-kv"><div><span>${L('প্যানেল','Panels')} (${dig(PW)} W)</span><b>${dig(n)}${L('টি',' panels')}</b></div><div><span>${L('সিস্টেম সাইজ','System size')}</span><b>${nf(kwp,2)} kWp</b></div>
+ <div><span>${L('ছাদের জায়গা','Roof area')}</span><b>${n0(aLo)}–${n0(aHi)} ${L('বর্গফুট','sq ft')}</b></div><div><span>${L('ইনভার্টার','Inverter')}</span><b>${nf(inv,1)} kW</b></div></div>
+ <div class="sc-row"><span>${L('দিনে দরকার','Needed per day')}</span><b>${n1(day)} ${L('ইউনিট','units')} (${n0(day*1000)} Wh)</b></div>
+ <div class="sc-row"><span>${L('একটা প্যানেল দিনে দেয়','One panel per day')}</span><b>${dig(PW)} × ${dig(4)} × ${L('০.৮','0.8')} = ${n0(PDAY*1000)} Wh</b></div>
+ <div class="sc-row"><span>${L('হিসাব','Count')}</span><b>${n0(day*1000)} ÷ ${n0(PDAY*1000)} = ${nf(x,2)} → ${dig(n)}${L('টি','')}</b></div>
+ <div class="sc-row"><span>${L('সিস্টেমের উৎপাদন','System output')}</span><b>${L('দিনে','')} ~${n1(gd)} · ${L('মাসে','month')} ~${n0(gm)} ${L('ইউনিট','units')}</b></div>
+ <div class="sc-row"><span>${L('প্যানেলের মাপ','Panel size')}</span><b>${PW===630?L('প্রায় ৭.৮ × ৩.৭ ফুট (২৩৮২ × ১১৩৪ মিমি)','about 7.8 × 3.7 ft (2382 × 1134 mm)'):L(`প্রায় ${n1(M2)} m² (${n0(FT)} বর্গফুট), আনুমানিক`,`about ${n1(M2)} m² (${n0(FT)} sq ft), estimated`)}</b></div>
+ <div class="sc-row"><span>${L('শুধু প্যানেলের জায়গা','Panels only')}</span><b>~${n0(a1)} ${L('বর্গফুট','sq ft')} (${n1(m2)} m²)</b></div>
+ <div class="sc-row"><span>${L('ওজন','Weight')}</span><b>~${n0(n*M2*12.2)} ${L('কেজি (শুধু প্যানেল)','kg (panels only)')}</b></div>
+ <div class="sc-row"><span>${L('বসানোর দিক','Orientation')}</span><b>${L('দক্ষিণমুখী, প্রায় ২৩° হেলানো','facing south, tilted ~23°')}</b></div>
+ <div class="sc-save">${L(`বিল আগে <b>${tk(before)}</b> → সোলারের পর প্রায় <b>${tk(after)}</b><br>মাসে প্রায় <b>${tk(saveAmt)}</b> সাশ্রয়`,`Bill now <b>${tk(before)}</b> → with solar about <b>${tk(after)}</b><br>saves about <b>${tk(saveAmt)}</b> a month`)}${surplus>1?L(`<br>বাড়তি প্রায় ${n0(surplus)} ইউনিট নেট মিটারিংয়ে গ্রিডে দেওয়া যাবে।`,`<br>About ${n0(surplus)} spare units can go to the grid under net metering.`):''}</div>
+ <details><summary>${L('রাতে বা লোডশেডিংয়ে চালাতে চাইলে (ব্যাটারি)','For night or loadshedding (battery)')}</summary>
+ ${L(`সোলার শুধু দিনে বিদ্যুৎ দেয়। রাতের ব্যবহার প্রায় ৪০% ধরলে হাইব্রিড ইনভার্টারের সাথে প্রায় <b>${n1(bat)} kWh</b> লিথিয়াম (LiFePO4) ব্যাটারি লাগবে। শুধু ফ্যান-লাইট-ফ্রিজ ব্যাকআপে রাখলে আরও ছোট ব্যাটারিতে হবে। অন-গ্রিড ইনভার্টার লোডশেডিংয়ে নিরাপত্তার জন্য বন্ধ হয়ে যায়।`,
+ `Solar only produces in daytime. Assuming ~40% of use is at night, a hybrid inverter needs about <b>${n1(bat)} kWh</b> of LiFePO4 battery. Backing up only fans, lights and fridge needs less. An on-grid inverter shuts off during outages for safety.`)}</details>
+ <p class="sc-note">${L('প্রাথমিক হিসাব: দিনে গড়ে ৪ ঘণ্টা পূর্ণ রোদ আর ২০% লস ধরা। ৬৩০ ওয়াট ছাড়া অন্য প্যানেলের মাপ আনুমানিক (ওয়াট অনুযায়ী ২০–২৩% দক্ষতা ধরে)। আসল উৎপাদন ছাদের ছায়া, প্যানেলের মান আর মৌসুমের উপর নির্ভর করে। বিস্তারিত ডিজাইনের জন্য: sustainableenergysolutionbd@gmail.com','Rough estimate: 4 peak-sun hours a day and 20% losses. Sizes for panels other than 630 W are estimated (20–23% efficiency by wattage). Real output depends on shade, panel quality and season. For a detailed design: sustainableenergysolutionbd@gmail.com')}</p>`,'b',true);
+ solChips([[SQ()[4],SQ()[4]],[SQ()[5],SQ()[5]],[L('গরমের মাস ধরে (+৩০%)','Summer month (+30%)'),`${Math.round(U*1.3)} unit`],[SQ()[3],SQ()[3]],[SQ()[6],SQ()[6]],[SQ()[7],SQ()[7]],[SQ()[8],SQ()[8]]])}
+// ===== breaker & cable calculator (SESBD) =====
+let bkReady=false;
+function bkRender(){if(bkReady)return;bkReady=true;
+const BN=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const f1=x=>BN((Math.round(x*10)/10).toFixed(1));
+const PRE=[['এলইডি বাতি',10,.9,0,1],['টিউব লাইট',20,.9,0,1],['সিলিং ফ্যান',75,.9,0,1],['টিভি',120,.95,0,0],['কম্পিউটার',250,.95,0,0],
+ ['ফ্রিজ',250,.8,1,1],['ইস্ত্রি',1000,1,0,0],['রাইস কুকার',700,1,0,0],['মাইক্রোওয়েভ (ইনপুট)',1500,.95,0,0],
+ ['ইন্ডাকশন চুলা',2000,.98,0,0],['গিজার',2000,1,0,1],['ওয়াশিং মেশিন',500,.8,1,0],
+ ['পানির পাম্প ০.৫ HP (ইনপুট)',550,.8,1,1],['পানির পাম্প ১ HP (ইনপুট)',1000,.8,1,1],
+ ['এসি ১ টন (সর্বোচ্চ)',1300,.9,1,1],['এসি ১.৫ টন (সর্বোচ্চ)',1900,.9,1,1],['এসি ২ টন (সর্বোচ্চ)',2500,.9,1,1],['অন্য যন্ত্র',500,1,0,0]];
+const MCB=[6,10,16,20,25,32,40,50,63,80,100,125],SZ=[1.5,2.5,4,6,10,16,25,35,50,70,95];
+const IZ={B1:{2:[17.5,24,32,41,57,76,101,125,151,192,232],3:[15.5,21,28,36,50,68,89,110,134,171,207]},
+ C:{2:[19.5,27,36,46,63,85,112,138,168,213,258],3:[17.5,24,32,41,57,76,96,119,144,184,223]},
+ E:{2:[22,30,40,51,70,94,119,148,180,232,282],3:[18.5,25,34,43,60,80,101,126,153,196,238]}};
+const KT={25:1.06,30:1,35:.94,40:.87,45:.79},RHO=0.0225;
+const bnbcMin=In=>In<=6?1.5:In<=10?2.5:In<=16?4:In<=20?6:0;
+const g=id=>document.getElementById(id),root=g('vBrk');
+let rows=null;try{rows=JSON.parse(localStorage.getItem('sesbd_rows')||'null')}catch(e){}
+if(!rows)rows=[{p:15,w:1900,q:1}];
+const sel=g('bkPreset');sel.innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]} — ${BN(p[1])} W</option>`).join('');sel.value=10;
+function pickCable(In,Ib,met,n,kt,len,vdMax,V,three){for(let i=0;i<SZ.length;i++){const A=SZ[i],iz=IZ[met][n][i]*kt;
+ if(A<bnbcMin(In)||iz<In)continue;const vp=(three?Math.sqrt(3):2)*len*Ib*RHO/A/V*100;if(vp>vdMax)continue;return{A,iz,vp}}return null}
+function vis(In,curve,A){const d=Math.min(1,.35+A/30);return `<div class="bk-vis"><div class="bk-mcb" aria-label="ব্রেকার ${In} অ্যাম্পিয়ার"><div class="bk-lb">${curve}${In}</div><div class="bk-tg"></div><div class="bk-on">ON</div></div>
+ <div class="bk-xs" aria-label="তার ${A} বর্গমিমি"><i style="width:${Math.round(d*70)}%;aspect-ratio:1"></i><b>${BN(A)} rm</b></div></div>`}
+function renderRows(){g('bkRows').innerHTML=rows.map((r,i)=>`<div class="bk-row">
+ <div class="bk-nm"><label for="bkN${i}">যন্ত্র</label><select id="bkN${i}" data-bi="${i}" data-bk="p">${PRE.map((p,j)=>`<option value="${j}"${j==r.p?' selected':''}>${p[0]}</option>`).join('')}</select></div>
+ <div><label for="bkW${i}">ওয়াট (প্রতিটি)</label><input id="bkW${i}" data-bi="${i}" data-bk="w" type="number" min="1" value="${r.w}" inputmode="numeric"></div>
+ <div><label for="bkQ${i}">কয়টি</label><input id="bkQ${i}" data-bi="${i}" data-bk="q" type="number" min="1" value="${r.q}" inputmode="numeric"></div>
+ <button class="bk-x" data-bdel="${i}" aria-label="মুছুন">×</button></div>`).join('')||'<p class="bk-note">কোনো যন্ত্র নেই। নিচের তালিকা থেকে যোগ করুন।</p>'}
+function calc1(){try{localStorage.setItem('sesbd_rows',JSON.stringify(rows))}catch(e){}
+ const V=230,len=+g('bkLen1').value||1,kt=KT[g('bkTmp1').value],met=g('bkMet1').value,wet=g('bkWet').checked;
+ let ibC=0,ibN=0,W=0,motor=false,kwx=0;
+ rows.forEach(r=>{const p=PRE[r.p],w=(+r.w||0)*(+r.q||1),ib=w/(V*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true;kwx+=w/1000*(p[3]?7:6)});
+ if(!W){g('bkR1').innerHTML='<div class="card"><h2>যন্ত্র যোগ করুন</h2></div>';return}
+ const Ib=ibC+ibN,Id=ibN+1.25*ibC,In=MCB.find(m=>m>=Id-1e-9)||null;
+ if(!In){g('bkR1').innerHTML='<div class="card"><h2>লোড অনেক বেশি</h2><p>একটি সার্কিটে এত লোড দেওয়া যাবে না, কয়েকটি সার্কিটে ভাগ করুন।</p></div>';return}
+ const curve=motor?'C':'B',cb=pickCable(In,Ib,met,2,kt,len,3,V,false),big=In>20,kq=MCB.find(m=>m>=kwx-1e-9);
+ g('bkR1').innerHTML=`<div class="card"><h2>আপনার সার্কিটের জন্য</h2>${cb?vis(In,curve,cb.A):''}
+  <div class="bk-kv"><div><span>ব্রেকার</span><strong>${BN(In)} A ${curve}-টাইপ</strong></div><div><span>ন্যূনতম তার</span><strong>${cb?BN(cb.A)+' rm':'—'}</strong></div>
+  <div><span>মোট লোড</span><strong>${BN(W)} W</strong></div><div><span>চলতি কারেন্ট</span><strong>${f1(Ib)} A</strong></div></div>
+  <div>${wet?'<span class="bk-tag bk-warn">সাথে ৩০ mA আরসিসিবি লাগবে</span>':''}${motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${big?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}${cb?`<span class="bk-tag bk-ok">ভোল্টেজ ড্রপ ${f1(cb.vp)}%</span>`:'<span class="bk-tag bk-warn">দৈর্ঘ্য অনেক বেশি, সার্কিট ভাগ করুন বা বড় তার নিন</span>'}</div>
+  <div class="bk-short">সহজ নিয়মে: কিলোওয়াট × ${motor?'৭ (মোটর আছে)':'৬'} ≈ ${f1(kwx)} A${kq?`, তার ঠিক ওপরের সাইজ ${BN(kq)} A`:''}।</div>
+  <details><summary>কীভাবে হিসাব হলো</summary><ol class="bk-st"><li>কারেন্ট = ওয়াট ÷ (২৩০ × পাওয়ার ফ্যাক্টর) = ${f1(Ib)} A</li><li>৩ ঘণ্টার বেশি চলা লোডে ×১.২৫ (IEEE/NEC) = ${f1(Id)} A</li><li>IEC 60898-1 এর ঠিক ওপরের সাইজ = ${BN(In)} A</li>
+  <li>BNBC অনুযায়ী ন্যূনতম তার ${bnbcMin(In)?BN(bnbcMin(In)):'—'} বর্গমিমি; IEC তাপমাত্রা সংশোধন ×${BN(kt)}${cb?`, তারের ক্ষমতা ${f1(cb.iz)} A ≥ ${BN(In)} A`:''}</li><li>${BN(len)} মিটার দৈর্ঘ্যে ভোল্টেজ ড্রপ ৩% এর মধ্যে রাখা হয়েছে</li></ol></details></div>`}
+function calc2(){const kw=+g('bkKw').value||0,df=+g('bkDf').value,ph=+g('bkPh').value,pf=+g('bkPf').value,len=+g('bkLen2').value||1,met=g('bkMet2').value,kt=KT[g('bkTmp2').value],vd=+g('bkVd').value;
+ try{localStorage.setItem('sesbd_main',JSON.stringify({kw,df,ph,pf,len,met,t:g('bkTmp2').value,vd}))}catch(e){}
+ const P=kw*1000*df,three=ph===3,Ib=three?P/(Math.sqrt(3)*400*pf):P/(230*pf),Id=Ib*1.25,In=MCB.find(m=>m>=Id-1e-9);
+ if(!kw||!In){g('bkR2').innerHTML=`<div class="card"><h2>${kw?'লোড অনেক বেশি — তিন ফেজ বা আলাদা সাপ্লাই লাগবে':'লোড দিন'}</h2></div>`;return}
+ const cb=pickCable(In,Ib,met,three?3:2,kt,len,vd,three?400:230,three),rcc=MCB.find(m=>m>=In&&[25,32,40,63,80,100,125].includes(m));
+ g('bkR2').innerHTML=`<div class="card"><h2>মেইন ও সার্ভিস তার</h2>${cb?vis(In,three?'4P ':'DP ',cb.A):''}
+  <div class="bk-kv"><div><span>মেইন ব্রেকার</span><strong>${BN(In)} A ${three?'৪-পোল':'ডাবল পোল'}</strong></div><div><span>সার্ভিস তার (তামা)</span><strong>${cb?(three?'৪ কোর ':'২ কোর ')+BN(cb.A)+' rm':'—'}</strong></div>
+  <div><span>একসাথে চলা লোড</span><strong>${f1(P/1000)} kW</strong></div><div><span>কারেন্ট${three?' (প্রতি ফেজ)':''}</span><strong>${f1(Ib)} A</strong></div></div>
+  <div>${rcc?`<span class="bk-tag bk-warn">আরসিসিবি ${BN(rcc)} A, ৩০ mA</span>`:''}${cb?`<span class="bk-tag bk-ok">ভোল্টেজ ড্রপ ${f1(cb.vp)}%</span>`:'<span class="bk-tag bk-warn">দৈর্ঘ্য অনেক বেশি, বড় তার লাগবে</span>'}${(!three&&In>63)?'<span class="bk-tag bk-inf">এত লোডে তিন ফেজ সংযোগের কথা ভাবুন</span>':''}</div>
+  <details><summary>কীভাবে হিসাব হলো</summary><ol class="bk-st"><li>একসাথে চলা লোড = ${f1(kw)} kW × ${BN(Math.round(df*100))}% = ${f1(P/1000)} kW</li><li>কারেন্ট = ${three?'ওয়াট ÷ (√৩ × ৪০০ × PF)':'ওয়াট ÷ (২৩০ × PF)'} = ${f1(Ib)} A</li>
+  <li>×১.২৫ = ${f1(Id)} A, তাই মেইন ব্রেকার ${BN(In)} A</li><li>তারের ক্ষমতা (IEC 60364-5-52, ×${BN(kt)})${cb?` = ${f1(cb.iz)} A ≥ ${BN(In)} A`:''}</li><li>${BN(len)} মিটারে ভোল্টেজ ড্রপ ${cb?f1(cb.vp):'—'}% (সীমা ${BN(vd)}%)</li></ol></details></div>`}
+root.addEventListener('input',e=>{const t=e.target;if(t.dataset.bi!==undefined){const r=rows[+t.dataset.bi];if(t.dataset.bk==='p'){r.p=+t.value;r.w=PRE[r.p][1];renderRows()}else r[t.dataset.bk]=+t.value;calc1()}else if(t.closest('#bkP1'))calc1();else if(t.closest('#bkP2'))calc2()});
+root.addEventListener('change',e=>{const t=e.target;if(t.closest('#bkP2'))calc2();else if(t.closest('#bkP1')&&t.dataset.bi===undefined)calc1()});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bdel!==undefined){rows.splice(+b.dataset.bdel,1);renderRows();calc1()}
+ else if(b.id==='bkAdd'){const p=+sel.value;rows.push({p,w:PRE[p][1],q:1});renderRows();calc1()}
+ else if(b.id==='bkFromC'){const W=rows.reduce((s,r)=>s+(+r.w||0)*(+r.q||1),0);g('bkKw').value=(W/1000).toFixed(2);calc2()}
+ else if(b.id==='bkFromH'){const W=(S.house||[]).reduce((s,a)=>s+a.w*a.q,0);if(W){g('bkKw').value=(W/1000).toFixed(2);calc2()}else{location.hash='#calc'}}
+ else if(b.dataset.bp){root.querySelectorAll('[data-bp]').forEach(x=>{x.setAttribute('aria-pressed',x===b);g(x.dataset.bp).hidden=x!==b})}});
+try{const m=JSON.parse(localStorage.getItem('sesbd_main')||'null');if(m){g('bkKw').value=m.kw;g('bkDf').value=m.df;g('bkPh').value=m.ph;g('bkPf').value=m.pf;g('bkLen2').value=m.len;g('bkMet2').value=m.met;g('bkTmp2').value=m.t;g('bkVd').value=m.vd}}catch(e){}
+
+// --- breaker chat ---
+const cm=g('bkcMsgs'),av=()=>{const i=document.querySelector('.brand img.logo,.brand img');return i?i.src:''};
+function say(html,who,wide){const d=document.createElement('div');d.className='sc-m '+(who||'b');d.innerHTML=(who==='u'?'':`<img class="av" src="${av()}" alt="">`)+`<div class="sc-b${wide?' wide':''}">${html}</div>`;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
+function chips(l){g('bkcChips').innerHTML=l.map(v=>`<button type="button" data-bc="${v}">${v}</button>`).join('')}
+const EX=['এসি ১.৫ টনে কোন ব্রেকার আর তার?','গিজারে কত মোটা তার লাগবে?','৩টা ফ্যান আর ৫টা লাইটে কোন ব্রেকার?','পুরো বাসা ৮ কিলোওয়াট মেইন','B আর C টাইপ ব্রেকারের পার্থক্য কী?','আরসিসিবি কেন লাগে?','rm মানে কী?'];
+const BQ=[...EX,'বাথরুমের সার্কিটে কী লাগবে?','১২৫% নিয়ম কী?','ভোল্টেজ ড্রপ কী?','তামা না অ্যালুমিনিয়াম তার?','পাম্প ১ HP হলে?','ইস্ত্রি আর রাইস কুকার এক সার্কিটে?','২০০০ ওয়াট যন্ত্রে কোন ব্রেকার?','৩ ফেজ হলে মেইন ব্রেকার কত?','সকেটের জন্য কত মোটা তার?'];
+const KW=[[/এসি|এ\.সি|\bac\b|air ?con/,'ac'],[/গিজার|গীজার|geyser|water heater/,10],[/ইস্ত্রি|iron/,6],[/রাইস|rice/,7],[/মাইক্রো|ওভেন|oven|micro/,8],[/ইন্ডাকশন|চুলা|induction|cooker\b/,9],[/ফ্রিজ|ফ্রিজার|fridge|freez|refrig/,5],[/ওয়াশিং|ওয়াশিং|washing|washer/,11],[/পাম্প|মোটর|pump|motor/,'pump'],[/ফ্যান|পাখা|fan/,2],[/টিউব|tube/,1],[/লাইট|বাতি|বাল্ব|এলইডি|light|bulb|led/,0],[/টিভি|tv\b|television/,3],[/কম্পিউটার|পিসি|computer|\bpc\b|laptop|ল্যাপটপ/,4],[/অন্য যন্ত্র|other/,17]];
+function parse(raw){let s=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().replace(/(\d),(?=\d)/g,'$1');
+ const o={items:[],len:null,wet:/বাথরুম|বাথ|টয়লেট|টয়লেট|রান্নাঘর|কিচেন|ভেজা|wet|bath|kitchen|toilet/.test(s),main:/মেইন|main|পুরো বাসা|পুরো বাড়ি|সার্ভিস|service|whole|ডিবি|db box/.test(s),three:/৩ ?ফেজ|3 ?phase|three ?phase|থ্রি ?ফেজ|তিন ফেজ/.test(s.replace(/[০-৯]/g,''))||/\b3\s*(ফেজ|phase)/.test(s)};
+ const lm=s.match(/(\d+(\.\d+)?)\s*(মিটার|meter|metre|mtr|m\b)/);if(lm){o.len=+lm[1];s=s.replace(lm[0],' ')}
+ const fm=s.match(/(\d+(\.\d+)?)\s*(ফুট|feet|ft)/);if(fm&&!o.len){o.len=+fm[1]*0.3048;s=s.replace(fm[0],' ')}
+ const kw=s.match(/(\d+(\.\d+)?)\s*(kw\b|কিলোওয়াট|kilo ?watt|কেডব্লিউ)/);if(kw)o.kw=+kw[1];
+ if(!o.kw){const w=s.match(/(\d+(\.\d+)?)\s*(w\b|watt|ওয়াট|ওয়াট|ওয়াট)/);if(w)o.watts=+w[1]}
+ s.split(/,|\+|\sএবং\s|\sআর\s|\sও\s|\sand\s|&|\n|।/).forEach(seg=>{seg=seg.trim();if(!seg)return;
+  for(const[re,idx]of KW){if(!re.test(seg))continue;let p=idx;
+   if(idx==='ac'){const t=seg.match(/(\d+(\.\d+)?)\s*(টন|ton)/);const tn=t?+t[1]:1.5;p=tn<=1.1?14:tn<=1.6?15:16}
+   if(idx==='pump'){const h=seg.match(/(\d+(\.\d+)?)\s*(hp|এইচপি|হর্স)/);p=h&&+h[1]<=0.6?12:13}
+   let q=1;const qm=seg.replace(/(\d+(\.\d+)?)\s*(টন|ton|hp|এইচপি|w\b|watt|ওয়াট|ওয়াট|kw|কিলোওয়াট)/g,'').match(/(\d+)\s*(টি|টা|খানা|x|×|pcs|piece)?/);if(qm&&+qm[1]>0&&+qm[1]<=60)q=+qm[1];
+   const ww=seg.match(/(\d+(\.\d+)?)\s*(w\b|watt|ওয়াট|ওয়াট)/);
+   o.items.push({p,w:ww?+ww[1]:PRE[p][1],q});break}});
+ if(!o.items.length&&o.watts&&!o.main)o.items.push({p:17,w:o.watts,q:1});
+ return o}
+function circuit(items,len,wet){const V=230,kt=KT[g('bkTmp1').value],met=g('bkMet1').value;let ibC=0,ibN=0,W=0,motor=false;
+ items.forEach(r=>{const p=PRE[r.p],w=r.w*r.q,ib=w/(V*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true});
+ const Ib=ibC+ibN,Id=ibN+1.25*ibC,In=MCB.find(m=>m>=Id-1e-9);if(!In)return{W,Ib,over:true};
+ const curve=motor?'C':'B',cb=pickCable(In,Ib,met,2,kt,len,3,V,false);return{W,Ib,Id,In,curve,cb,motor,kt}}
+function faq(text,o){const n=chatNorm(text),has=re=>re.test(n);
+ if(o.items.length||o.kw||o.watts)return false;
+ if(has(/(\bb\b.*\bc\b)|বি আর সি|পার্থক্য|curve|কার্ভ|b ?টাইপ|c ?টাইপ|b ?type|c ?type/)){say('<b>B-টাইপ</b> ব্রেকার রেটিংয়ের ৩–৫ গুণ কারেন্টে সাথে সাথে ট্রিপ করে — লাইট, ফ্যান, গিজার, ইস্ত্রির মতো সাধারণ লোডে।<br><b>C-টাইপ</b> ৫–১০ গুণে ট্রিপ করে — এসি, ফ্রিজ, পাম্পের মতো মোটর/কম্প্রেসরে, কারণ চালু হওয়ার মুহূর্তে এরা অনেক বেশি কারেন্ট টানে। মোটর লোডে B দিলে বারবার অকারণে ট্রিপ করতে পারে। (IEC 60898-1)');return true}
+ if(has(/আরসিসিবি|rccb|rcd|elcb|আর্থ লিকেজ|শক|shock/)){say('<b>আরসিসিবি (৩০ mA)</b> শরীরের ভিতর দিয়ে মাটিতে কারেন্ট গেলে (শক লাগলে) মুহূর্তে লাইন কেটে দেয় — জীবন বাঁচায়। বাথরুম, রান্নাঘর আর ভেজা জায়গায় এটা থাকা জরুরি (IEC 60364-7-701)। তবে আরসিসিবি ওভারলোড বা শর্ট সার্কিট থেকে রক্ষা করে না, তাই সাথে এমসিবিও লাগবে।');return true}
+ if(has(/\brm\b|আরএম|বর্গমিমি|বর্গ মিলি|sq ?mm|mm2|কত মোটা|সকেট/)){say('<b>rm</b> মানে তারের তামার অংশের ক্ষেত্রফল, বর্গমিলিমিটারে (বাজারে "১.৫ rm", "২.৫ rm" বলে)। যত বড় rm, তত বেশি কারেন্ট নিতে পারে। সাধারণত: লাইট-ফ্যান ১.৫ rm, সকেট ২.৫ rm, গিজার/এসি ৪ rm — তবে আসল সাইজ লোড আর দৈর্ঘ্যের উপর নির্ভর করে। যন্ত্রের নাম লিখলে সঠিক সাইজ বলে দেব।');return true}
+ if(has(/১২৫|125|continuous|একটানা/)){say('যে লোড একটানা ৩ ঘণ্টার বেশি চলে (এসি, গিজার, ফ্রিজ, পাম্প, লাইট), সেগুলোর কারেন্ট ১.২৫ দিয়ে গুণ করে ব্রেকার বাছাই করা হয়, যাতে ব্রেকার আর তার একটানা গরম হয়ে না যায় (IEEE/NEC 210.20)। যেমন ৯.২ A × ১.২৫ = ১১.৫ A, তাই ১৬ A ব্রেকার।');return true}
+ if(has(/ভোল্টেজ ড্রপ|voltage drop|ড্রপ/)){say('লম্বা তারে কারেন্ট গেলে কিছু ভোল্টেজ তারেই খরচ হয়ে যায় — এটাই ভোল্টেজ ড্রপ। বেশি হলে এসি-মোটর গরম হয়, বাতি কম জ্বলে। সাধারণত ৩%-এর মধ্যে রাখা হয়। হিসাব: ড্রপ = ২ × দৈর্ঘ্য × কারেন্ট × ০.০২২৫ ÷ তারের rm। দৈর্ঘ্য বেশি হলে মোটা তার লাগে — যেমন লিখুন "এসি ১.৫ টন ৩০ মিটার"।');return true}
+ if(has(/অ্যালুমিনিয়াম|অ্যালুমিনিয়াম|এলুমিনিয়াম|aluminium|aluminum|তামা না|copper/)){say('বাসার ওয়্যারিংয়ে <b>তামার তার</b>ই ভালো — কম জায়গায় বেশি কারেন্ট নেয়, জোড়া ঢিলা হয় না। এই ক্যালকুলেটর তামার PVC তার ধরে হিসাব করে। অ্যালুমিনিয়াম নিলে সাধারণত এক–দুই সাইজ বড় লাগে, আর জোড়ায় বিশেষ লাগ লাগে।');return true}
+ if(o.wet){say('বাথরুম/রান্নাঘরের সার্কিটে <b>৩০ mA আরসিসিবি</b> অবশ্যই দিন। যেমন গিজারে সাধারণত ১৬ A B-টাইপ ব্রেকার আর ৪ rm তার লাগে। ওখানে কোন যন্ত্র চলবে লিখুন — যেমন "গিজার, বাথরুম" — সঠিক সাইজ বলে দেব।');return true}
+ return false}
+function answer(text){say(text.replace(/</g,'&lt;'),'u');const o=parse(text);
+ if(bkcLast&&bkcLast.main&&!o.kw&&!o.watts&&!o.items.length&&o.three){o.main=true;o.kw=bkcLast.kw}
+ const t0=say('<span class="sc-typing"><i></i><i></i><i></i></span>');
+ if(faq(text,o)){t0.remove();cm.appendChild(cm.lastElementChild);chips(['B আর C টাইপ ব্রেকারের পার্থক্য কী?','আরসিসিবি কেন লাগে?','rm মানে কী?','এসি ১.৫ টনে কোন ব্রেকার আর তার?','ভোল্টেজ ড্রপ কী?']);return}
+ t0.remove();
+ const t=say('<span class="sc-typing"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{t.remove();
+  if(o.main){let kw=o.kw||(o.watts?o.watts/1000:0);if(!kw&&o.items.length)kw=o.items.reduce((a,r)=>a+r.w*r.q,0)/1000;
+   if(!kw){say('পুরো বাসার মোট লোড কত? যেমন: "পুরো বাসা ৮ কিলোওয়াট মেইন"।');return}
+   const df=+g('bkDf').value,pf=+g('bkPf').value,three=o.three,len=o.len||+g('bkLen2').value||20,met=g('bkMet2').value,kt=KT[g('bkTmp2').value],vd=+g('bkVd').value;
+   const P=kw*1000*df,Ib=three?P/(Math.sqrt(3)*400*pf):P/(230*pf),Id=Ib*1.25,In=MCB.find(m=>m>=Id-1e-9);
+   if(!In){say(`${f1(kw)} কিলোওয়াট লোডে ${three?'তিন ফেজেও':'সিঙ্গেল ফেজে'} ১২৫A-এর বেশি লাগে — আলাদা সাবমেইন বা ${three?'বড় সার্ভিস':'তিন ফেজ সংযোগ'} লাগবে। বিতরণ সংস্থার সাথে কথা বলুন।`);return}
+   const cb=pickCable(In,Ib,met,three?3:2,kt,len,vd,three?400:230,three),rcc=MCB.find(m=>m>=In&&[25,32,40,63,80,100,125].includes(m));
+   say(`<h3>পুরো বাসা ${f1(kw)} kW — মেইন ব্রেকার ও সার্ভিস তার</h3>${cb?vis(In,three?'4P ':'DP ',cb.A):''}
+    <div class="sc-kv"><div><span>মেইন ব্রেকার</span><b>${BN(In)} A ${three?'৪-পোল':'ডাবল পোল'}</b></div><div><span>সার্ভিস তার (তামা)</span><b>${cb?(three?'৪ কোর ':'২ কোর ')+BN(cb.A)+' rm':'—'}</b></div>
+    <div><span>একসাথে চলা লোড (${BN(Math.round(df*100))}%)</span><b>${f1(P/1000)} kW</b></div><div><span>কারেন্ট${three?' (প্রতি ফেজ)':''}</span><b>${f1(Ib)} A</b></div></div>
+    <div class="sc-row"><span>হিসাব</span><b>${three?'ওয়াট ÷ (√৩×৪০০×PF)':'ওয়াট ÷ (২৩০×PF)'} = ${f1(Ib)} A × ১.২৫ = ${f1(Id)} A → ${BN(In)} A</b></div>
+    <div class="sc-row"><span>দৈর্ঘ্য ${f1(len)} মিটার</span><b>${cb?'ভোল্টেজ ড্রপ '+f1(cb.vp)+'%':'দৈর্ঘ্য অনেক বেশি, বড় তার লাগবে'}</b></div>
+    ${rcc?`<span class="bk-tag bk-warn">আরসিসিবি ${BN(rcc)} A, ৩০ mA</span>`:''}${(!three&&In>63)?'<span class="bk-tag bk-inf">এত লোডে তিন ফেজ সংযোগের কথা ভাবুন</span>':''}
+    <p class="sc-note">ডিমান্ড ${BN(Math.round(df*100))}%, PF ${BN(pf)}, তাপমাত্রা ও তারের পথ নিচের "মেইন ব্রেকার" ট্যাবের সেটিং থেকে নেওয়া। চূড়ান্ত কাজের আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।</p>`,'b',true);
+   bkcLast={main:true,kw};chips(['৩ ফেজ হলে?','আরসিসিবি কেন লাগে?','তামা না অ্যালুমিনিয়াম তার?','এসি ১.৫ টনে কোন ব্রেকার আর তার?']);return}
+  if(!o.items.length){say('কোন যন্ত্র বুঝতে পারিনি। যন্ত্রের নাম লিখুন — যেমন "এসি ১.৫ টন", "গিজার", "৩টা ফ্যান আর ৫টা লাইট" — বা সরাসরি ওয়াট, যেমন "২০০০ ওয়াট"।');chips(EX);return}
+  const len=o.len||+g('bkLen1').value||15,r=circuit(o.items,len,o.wet);
+  const list=o.items.map(it=>`${PRE[it.p][0]}${it.q>1?' ×'+BN(it.q):''} (${BN(it.w*it.q)} W)`).join(', ');
+  if(r.over){say(`${list} — মোট ${BN(r.W)} ওয়াট এক সার্কিটে দেওয়া যাবে না। কয়েকটি আলাদা সার্কিটে ভাগ করুন, প্রতিটার জন্য আলাদা করে জিজ্ঞেস করুন।`);return}
+  say(`<h3>${list}</h3>${r.cb?vis(r.In,r.curve,r.cb.A):''}
+   <div class="sc-kv"><div><span>ব্রেকার</span><b>${BN(r.In)} A ${r.curve}-টাইপ</b></div><div><span>ন্যূনতম তার</span><b>${r.cb?BN(r.cb.A)+' rm':'—'}</b></div>
+   <div><span>মোট লোড</span><b>${BN(r.W)} W</b></div><div><span>চলতি কারেন্ট</span><b>${f1(r.Ib)} A</b></div></div>
+   <div class="sc-row"><span>হিসাব</span><b>${f1(r.Ib)} A${Math.abs(r.Id-r.Ib)>.01?` → ১২৫% নিয়মে ${f1(r.Id)} A`:''} → ঠিক ওপরের ব্রেকার ${BN(r.In)} A</b></div>
+   <div class="sc-row"><span>দৈর্ঘ্য ${f1(len)} মিটার</span><b>${r.cb?'ভোল্টেজ ড্রপ '+f1(r.cb.vp)+'%':'দৈর্ঘ্য বেশি — সার্কিট ভাগ করুন'}</b></div>
+   ${o.wet?'<span class="bk-tag bk-warn">ভেজা জায়গা: ৩০ mA আরসিসিবি লাগবে</span>':''}${r.motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${r.In>20?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}
+   <div style="margin-top:10px"><button type="button" class="pri" data-bcload='${JSON.stringify({items:o.items,len,wet:o.wet})}'>নিচের ক্যালকুলেটরে বসান</button></div>
+   <p class="sc-note">ওয়াট স্টিকার থেকে আলাদা হলে লিখে দিন, যেমন "এসি ২২০০ ওয়াট"। চূড়ান্ত কাজের আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।</p>`,'b',true);
+  chips(['আর একটা ফ্রিজ যোগ করে','২০ মিটার দূরে','বাথরুমে','B আর C টাইপ ব্রেকারের পার্থক্য কী?','rm মানে কী?','পুরো বাসা ৮ কিলোওয়াট মেইন']);bkcLast=o},450)}
+let bkcLast=null;
+function send(){const v=g('bkcText').value.trim();if(!v)return;g('bkcText').value='';g('bkcSug').innerHTML='';
+ // follow-ups that modify the previous circuit
+ if(bkcLast&&!bkcLast.main){const o=parse(v),n=v.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  if(/যোগ|add|সাথে|plus/.test(n)&&o.items.length){return answer(bkcLast.items.map(i=>`${PRE[i.p][0]} ${i.w}w ${i.q}টি`).join(', ')+', '+v.replace(/যোগ করে|যোগ|add/g,'')+(bkcLast.len?`, ${bkcLast.len} মিটার`:'')+(bkcLast.wet?', বাথরুম':''))}
+  if(!o.items.length&&!o.main&&(o.len||o.wet)){return answer(bkcLast.items.map(i=>`${PRE[i.p][0]} ${i.w}w ${i.q}টি`).join(', ')+', '+(o.len?`${o.len} মিটার`:(bkcLast.len?`${bkcLast.len} মিটার`:''))+((o.wet||bkcLast.wet)?', বাথরুম':''))}}
+ answer(v)}
+g('bkcSend').addEventListener('click',send);
+chatSugUI(g('bkcSug'),g('bkcText'),BQ,q=>{g('bkcText').value=q;send()});
+g('bkcText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bc){g('bkcText').value=b.dataset.bc;send()}
+ else if(b.dataset.bcload){const d=JSON.parse(b.dataset.bcload);rows=d.items.map(i=>({p:i.p,w:i.w,q:i.q}));g('bkLen1').value=Math.round(d.len);g('bkWet').checked=!!d.wet;
+  root.querySelectorAll('[data-bp]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.bp==='bkP1');g(x.dataset.bp).hidden=x.dataset.bp!=='bkP1'});renderRows();calc1();g('bkR1').scrollIntoView({behavior:'smooth',block:'start'})}});
+say('আসসালামু আলাইকুম! যন্ত্রের নাম আর সংখ্যা লিখুন — যেমন <i>"এসি ১.৫ টন"</i>, <i>"গিজার, বাথরুম"</i>, <i>"৩টা ফ্যান আর ৫টা লাইট"</i>, <i>"২০০০ ওয়াট"</i>। তারের দৈর্ঘ্যও লিখতে পারেন (<i>"১৫ মিটার"</i>)। পুরো বাসার জন্য লিখুন <i>"পুরো বাসা ৮ কিলোওয়াট মেইন"</i>।');
+chips(EX);
+renderRows();calc1();calc2()}
 // ===== bill by load =====
 const HSAMPLE=[["led",6],["fan",3],["fridge",1],["tv",1],["router",1],["charger",2],["rice",1],["iron",1]];
 const hkwh=a=>a.w*a.q*a.h*(PM[a.k]?PM[a.k][5]:1)/1000;
@@ -964,7 +1393,7 @@ function renderCalc(){const{H,W,D,U,n}=calcTotals();
      <p class="sm"><span class="lcpill" style="background:${COL[si]}">${t("lcSlab",{s:sname(si)})}</span> <span class="mut">${t("lcAvg",{a:rt(U?B/U:0),n:rt(e1)})}</span></p>
      <div class="scroll" style="margin-top:10px">${slabTable(rowsBetween(0,U),`<tfoot><tr><td colspan="3">${t("energy")}</td><td class="n">${nf(Math.round(eTot))}</td></tr><tr><td colspan="3">${t("demand")} (${nf(S.kw,1)} kW) + ${t("vat")} ${nf(S.vat,1)}% + ${t("rentL")}</td><td class="n">${nf(Math.round(B-eTot))}</td></tr><tr><td colspan="3">${t("total")}</td><td class="n">${tk(B)}</td></tr></tfoot>`)}</div>
      <div class="share"><h3 style="font-size:16px">${t("lcShare")}</h3>${sh.map(({a,u})=>`<div class="sr"><span>${appName(a)}${a.q>1?" ×"+dig(a.q):""}</span><span class="num">${t("lcShareR",{u:nf(u),b:tk(Math.round(B*hkwh(a)/tot))})}</span><div class="bar"><i style="width:${(100*hkwh(a)/tot).toFixed(1)}%"></i></div></div>`).join("")}</div>
-     <button id="lcUse" class="pri" style="margin-top:16px">${t("lcUse")}</button>`}
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button id="lcUse" class="pri">${t("lcUse")}</button><button id="lcSol">${S.lang==="bn"?"☀ এই ইউনিটে কয়টা সোলার প্যানেল?":"☀ Solar panels for these units"}</button></div>`}
   $("#lcFoot").innerHTML=H.length?`<div class="pv">${t("lcFoot",{w:nf(W),u:nf(U)})}<br><b>${t("lcFootB",{b:tk(B)})}</b></div><button class="pri" id="lcUse2">${t("lcUse")}</button>`:`<div class="pv mut">${t("lcFootNone")}</div>`;
 }
 // ===== navigation =====
@@ -1029,6 +1458,7 @@ $("#vCalc").addEventListener("click",e=>{const b=e.target.closest("button");if(!
   else if(b.dataset.hrm!=null)S.house.splice(+b.dataset.hrm,1);
   else if(b.id==="lcClear")S.house=[];
   else if(b.id==="lcSample")S.house=HSAMPLE.map(([k,q])=>({k,q,h:PM[k][4],w:PM[k][3]}));
+  else if(b.id==="lcSol"){const{U}=calcTotals();go("solar");solAsk(String(Math.round(U))+" unit",true);return}
   else if(b.id==="lcUse"||b.id==="lcUse2"){const{U}=calcTotals();S.mode="avg";S.avgT="u";S.avg=Math.round(U);save();go("home");return}
   else return;
   save();renderCalc()});
