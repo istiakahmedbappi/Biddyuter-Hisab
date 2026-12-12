@@ -340,6 +340,27 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 .lcc-ok{color:#14a06a;font-size:13.5px;margin-top:6px}.lcc-fix{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.45);font-size:13.5px}
 .lcc-btns{display:flex;gap:8px;margin-top:10px}.lcc-btns button{flex:1;min-height:40px;font-size:13.5px}
 .uc-go{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--acc);text-decoration:none}
+.eb{margin-top:14px;border-radius:18px;overflow:hidden;background:#eaf1fb;border:2px solid #1d5fc2;box-shadow:0 14px 34px rgba(13,40,90,.28);color:#14223a}
+.eb-h{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:92px;background:linear-gradient(115deg,#0c3f99,#1a68d6 60%,#3d8cf0);color:#fff;overflow:hidden}
+.eb-art{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:70%}
+.eb-bulb{width:54px;height:54px;flex:none;position:relative}.eb-h>div{position:relative}
+.eb-t{font-size:clamp(26px,6vw,36px);font-weight:800;line-height:1.05}.eb-s{font-size:13px;opacity:.92;margin-top:3px}
+.eb-tag{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:2px 10px}
+.eb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+@media(max-width:640px){.eb-g{grid-template-columns:1fr}}
+.eb-c{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #c8d7ee;display:flex;flex-direction:column}
+.eb-ch{background:#1a5cc4;color:#fff;text-align:center;font-weight:800;font-size:15px;padding:7px 6px}
+.eb-r span,.eb-tot span,.eb-late span{flex:1;min-width:0}.eb-r b,.eb-tot b,.eb-late b{flex:none}
+.eb-r{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;font-size:13.5px;border-bottom:1px solid #e3eaf5}.eb-r b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eb-r.b{background:#f4f8fe}.eb-r.b b{font-weight:800}
+.eb-tot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding:10px 12px;background:#dbe8fb;border-top:2px solid #1a5cc4;font-weight:800;font-size:15px}.eb-tot b{color:#0d4fb8;font-size:19px;white-space:nowrap}
+.eb-late{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:12.5px;color:#4a5a73}.eb-late b{color:#14223a;font-size:15px;white-space:nowrap}
+.eb-kw small{display:block;font-size:12px;color:#4a5a73;margin-top:2px}.eb-kw input{width:64px;min-height:30px;padding:2px 6px;font-size:14px;font-weight:700;border:1.5px solid #1a5cc4;border-radius:7px;background:#fff;color:#14223a;text-align:center}
+.eb-rent{cursor:pointer;align-items:center}.eb-rent input{width:17px;height:17px;min-height:0;margin:0 6px 0 0;vertical-align:-3px;accent-color:#1a5cc4}.eb-rent small{color:#4a5a73}
+.lcc-bill{display:block;width:100%;margin-top:10px;min-height:46px;padding:10px 12px;border:0;border-radius:12px;font-size:14.5px;line-height:1.35;color:#fff;cursor:pointer;background:linear-gradient(115deg,#0c3f99,#1a68d6 60%,#3d8cf0);box-shadow:0 8px 20px rgba(13,63,153,.35);text-align:center}
+.lcc-bill b{color:#ffd94f}
+.eb-flash{animation:ebf 1.6s ease-out}@keyframes ebf{0%{box-shadow:0 0 0 0 rgba(255,210,63,.95)}40%{box-shadow:0 0 0 10px rgba(255,210,63,.5)}100%{box-shadow:0 14px 34px rgba(13,40,90,.28)}}
+.eb-n{font-size:11.5px;color:#4a5a73;padding:0 12px 10px;margin:0}
 .sm-note{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px;background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.4)}
 .eq-f{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .eq-f select[hidden]{display:none}
@@ -684,6 +705,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
         <div><label for="sRent" data-t="rent"></label><input type="number" id="sRent" min="0"></div>
         <div><label for="sVat" data-t="vatP"></label><input type="number" id="sVat" step="0.5" min="0"></div>
       </div>
+      <label style="margin-top:10px"><input type="checkbox" id="sRentOn" style="width:auto;min-height:0;margin-right:6px;box-shadow:none"><span data-t="rentOn"></span></label>
       <label style="margin-top:10px"><input type="checkbox" id="sLife" style="width:auto;min-height:0;margin-right:6px;box-shadow:none"><span data-t="lifeOn"></span></label>
       <div class="sgrid" id="rateIn"></div>
       <p class="xs mut" style="margin-top:6px" data-t="rateNote"></p>
@@ -766,7 +788,7 @@ mc:"মন্টে কার্লো: মাসটি {n} বার সিম�
 readings:"আপনার রিডিং",noRead:"এখনো কোনো রিডিং নেই।",del:"মুছুন",sample:"নমুনা দেখুন",reset:"সব মুছুন",confirmReset:"আবার চাপুন — সব মুছে যাবে",loadWarn:"অতিরিক্ত লোডসহ সংযুক্ত লোড ≈ {l} kW, অনুমোদিত {k} kW — লোড বাড়ানোর আবেদন লাগতে পারে।",
 back:"ফিরে যান",loadT:"অতিরিক্ত লোড যোগ করুন",loadSub:"যন্ত্র বেছে নিন, সংখ্যা ও দিনে কত ঘণ্টা চলবে দিন — চলতি মাসের বিল কত টাকা বাড়বে নিচে সঙ্গে সঙ্গে দেখবেন। শেষে “জমা দিন” চাপুন।",
 tapAdd:"যন্ত্রে চাপ দিয়ে যোগ করুন",chosen:"বাছাই করা যন্ত্র",noApps:"এখনো কিছু বাছাই হয়নি।",qty:"সংখ্যা",hrs:"ঘণ্টা/দিন",watt:"ওয়াট",perMo:"{u} ইউনিট/মাস",tileSub:"{w} ওয়াট · দিনে {h} ঘণ্টা",appFrom:"যে তারিখ থেকে চালু হবে",
-billSet:"বিল সেটিংস ও BERC রেট",kw:"অনুমোদিত লোড (kW)",demRate:"ডিমান্ড চার্জ (টাকা/kW)",rent:"মিটার ভাড়া (টাকা)",vatP:"ভ্যাট %",lifeOn:"লাইফলাইন রেট (৫০ ইউনিট পর্যন্ত)",rateNote:"BERC আবাসিক LT-A, জুন ২০২৬ বিল মাস থেকে।",
+billSet:"বিল সেটিংস ও BERC রেট",rentOn:"বিলে মিটার ভাড়া যোগ করুন",kw:"অনুমোদিত লোড (kW)",demRate:"ডিমান্ড চার্জ (টাকা/kW)",rent:"মিটার ভাড়া (টাকা)",vatP:"ভ্যাট %",lifeOn:"লাইফলাইন রেট (৫০ ইউনিট পর্যন্ত)",rateNote:"BERC আবাসিক LT-A, জুন ২০২৬ বিল মাস থেকে।",
 preview:"চলতি মাসে বিল বাড়বে ≈ <b>{b}</b> (+{u} ইউনিট) · লক্ষ্যের উপরে স্ল্যাবের কারণে {x}",previewNone:"যন্ত্র যোগ করলে বিল কত বাড়বে এখানে দেখাবে।",cancel:"বাতিল",submit:"জমা দিন",
 rtT:"BERC আবাসিক স্ল্যাব রেট (LT-A)",rtSub:"জুন ২০২৬ বিল মাস থেকে কার্যকর। বিল হয় ধাপে ধাপে — প্রতিটি ইউনিট নিজের স্ল্যাবের রেটে কাটে, পুরো বিল এক রেটে নয়।",
 thSlab:"স্ল্যাব",thUnits:"মাসিক ইউনিট",thNew:"নতুন রেট",thOld:"আগের রেট",thUp:"বৃদ্ধি",chT:"রেটের বাইরে যা যোগ হয়",
@@ -816,7 +838,7 @@ mc:"Monte Carlo: the month is simulated {n} times (daily swing ±{s}%, appliance
 readings:"Your readings",noRead:"No readings yet.",del:"Delete",sample:"Show sample",reset:"Clear all",confirmReset:"Press again — clears everything",loadWarn:"Connected load with extra load ≈ {l} kW, sanctioned {k} kW — you may need a load increase.",
 back:"Back",loadT:"Add extra load",loadSub:"Pick appliances, set quantity and hours per day — you'll see right away how much this month's bill goes up. Then press Submit.",
 tapAdd:"Tap an appliance to add it",chosen:"Chosen appliances",noApps:"Nothing chosen yet.",qty:"Qty",hrs:"Hours/day",watt:"Watts",perMo:"{u} units/month",tileSub:"{w} W · {h} h a day",appFrom:"Starts from date",
-billSet:"Bill settings and BERC rates",kw:"Sanctioned load (kW)",demRate:"Demand charge (Tk/kW)",rent:"Meter rent (Tk)",vatP:"VAT %",lifeOn:"Lifeline rate (up to 50 units)",rateNote:"BERC residential LT-A, from the June 2026 bill month.",
+billSet:"Bill settings and BERC rates",rentOn:"Add meter rent to the bill",kw:"Sanctioned load (kW)",demRate:"Demand charge (Tk/kW)",rent:"Meter rent (Tk)",vatP:"VAT %",lifeOn:"Lifeline rate (up to 50 units)",rateNote:"BERC residential LT-A, from the June 2026 bill month.",
 preview:"This month's bill goes up ≈ <b>{b}</b> (+{u} units) · extra above target from slabs {x}",previewNone:"Add appliances to see how much the bill goes up.",cancel:"Cancel",submit:"Submit",
 rtT:"BERC residential slab rates (LT-A)",rtSub:"Effective from the June 2026 bill month. Billing is step by step — each unit is charged at its own slab's rate, not the whole bill at one rate.",
 thSlab:"Slab",thUnits:"Monthly units",thNew:"New rate",thOld:"Old rate",thUp:"Increase",chT:"What's added on top of the rate",
@@ -945,7 +967,8 @@ const hm=h=>{let m=Math.round(h*12)*5;if(h>0&&m<5)m=5;const H=Math.floor(m/60),M
 
 // ===== BERC tariff (telescopic) =====
 function energy(u){u=Math.max(0,u);if(S.life&&u<=50)return u*S.rl;let tot=0,prev=0;for(let i=0;i<6;i++){tot+=Math.max(0,Math.min(u,TOPS[i])-prev)*S.rs[i];prev=TOPS[i];if(u<=TOPS[i])break}return tot}
-function bill(u){const e=energy(u),d=S.kw*S.dem;return e+d+(e+d)*S.vat/100+S.rent}
+const rentT=()=>S.rentOn?(+S.rent||0):0;
+function bill(u){const e=energy(u),d=S.kw*S.dem;return e+d+(e+d)*S.vat/100+rentT()}
 const slabOf=u=>S.life&&u<=50?0:u<=75?1:u<=200?2:u<=300?3:u<=400?4:u<=600?5:6;
 const rateOf=s=>s===0?S.rl:S.rs[s-1];
 const prevRate=s=>s<=1?null:S.rs[s-2];
@@ -1290,7 +1313,7 @@ function renderLoad(){
     <div><label>${t("watt")}</label><input type="number" min="0" step="10" data-f="w" data-i="${i}" value="${a.w}"></div></div>
     <div style="grid-column:1/-1;text-align:right"><button data-rm="${i}">${t("del")}</button></div></div>`).join(""):`<p class="sm mut" style="margin-top:6px">${t("noApps")}</p>`;
   setVal("#appFrom",D.appFrom);$("#appFrom").min=F(cycle().st);$("#appFrom").max=F(cycle().en);
-  setVal("#sKw",S.kw);setVal("#sDem",S.dem);setVal("#sRent",S.rent);setVal("#sVat",S.vat);$("#sLife").checked=S.life;
+  setVal("#sKw",S.kw);setVal("#sDem",S.dem);setVal("#sRent",S.rent);$("#sRentOn").checked=!!S.rentOn;setVal("#sVat",S.vat);$("#sLife").checked=S.life;
   $("#rateIn").innerHTML=[0,1,2,3,4,5,6].map(i=>`<div><label for="r${i}">${sname(i)}</label><input type="number" step="0.01" id="r${i}" data-r="${i}" value="${rateOf(i)}"></div>`).join("");
   preview();
 }
@@ -1371,7 +1394,7 @@ function lccSlabBreak(U,open){U=Math.max(0,U);const R=rowsBetween(0,U),e=energy(
  const rows=R.filter(r=>r.i>=0).map(r=>`<tr><td>${r.i===0?L('লাইফলাইন','Lifeline'):L('ধাপ ','Step ')+dig(r.i)} <small class="mut">${dig(RANGE[r.i])}</small></td><td>${nf(r.n,1)}</td><td>${nf(r.r,2)}</td><td>${nf(r.a,0)}</td></tr>`).join('');
  const adj=R.filter(r=>r.i<0).reduce((x,r)=>x+r.a,0);
  const body=`<table class="lcc-t"><tr><th>${L('ধাপ','Step')}</th><th>${L('ইউনিট','Units')}</th><th>${L('রেট','Rate')}</th><th>${L('টাকা','Tk')}</th></tr>${rows}${adj?`<tr><td colspan="3">${L('লাইফলাইন সুবিধা বাদ','Lifeline benefit removed')}</td><td>${nf(adj,0)}</td></tr>`:''}
- <tr><td colspan="3"><b>${L('এনার্জি চার্জ','Energy charge')}</b></td><td><b>${nf(e,0)}</b></td></tr><tr><td colspan="3">${L(`ডিমান্ড চার্জ (${nf(S.kw,1)} kW × ${nf(S.dem)})`,`Demand charge (${S.kw} kW × ${S.dem})`)}</td><td>${nf(d,0)}</td></tr><tr><td colspan="3">${L(`ভ্যাট ${nf(S.vat)}%`,`VAT ${S.vat}%`)}</td><td>${nf(v,0)}</td></tr>${S.rent?`<tr><td colspan="3">${L('মিটার ভাড়া','Meter rent')}</td><td>${nf(S.rent,0)}</td></tr>`:''}<tr><td colspan="3"><b>${L('মোট বিল','Total bill')}</b></td><td><b>${nf(B,0)}</b></td></tr></table>
+ <tr><td colspan="3"><b>${L('এনার্জি চার্জ','Energy charge')}</b></td><td><b>${nf(e,0)}</b></td></tr><tr><td colspan="3">${L(`ডিমান্ড চার্জ (${nf(S.kw,1)} kW × ${nf(S.dem)})`,`Demand charge (${S.kw} kW × ${S.dem})`)}</td><td>${nf(d,0)}</td></tr><tr><td colspan="3">${L(`ভ্যাট ${nf(S.vat)}%`,`VAT ${S.vat}%`)}</td><td>${nf(v,0)}</td></tr>${rentT()?`<tr><td colspan="3">${L('মিটার ভাড়া','Meter rent')}</td><td>${nf(rentT(),0)}</td></tr>`:''}<tr><td colspan="3"><b>${L('মোট বিল','Total bill')}</b></td><td><b>${nf(B,0)}</b></td></tr></table>
  <p class="xs mut">${L(`এখন ${sname(si)}-এ। পরের প্রতি ইউনিট ${nf(mr,2)} টাকা (ভ্যাট ছাড়া)${nxt?` — আর ${nf(nxt-U,1)} ইউনিট পর ${dig(nxt)} পার হবে।`:'।'}`,`Now in ${sname(si)}. The next unit costs ${mr.toFixed(2)} Tk (before VAT)${nxt?` — ${nf(nxt-U,1)} more units until ${nxt}.`:'.'}`)}</p>`;
  return open?body:`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:13.5px;min-height:36px;display:flex;align-items:center">📊 ${L('ধাপে ধাপে বিল দেখুন','See the bill step by step')}</summary>${body}</details>`}
 function lccCard(items,title,extra){const c=lccCalc(items);lccLast=items.map(a=>Object.assign({},a));
@@ -1384,6 +1407,7 @@ function lccCard(items,title,extra){const c=lccCalc(items);lccLast=items.map(a=>
  const def=c.rows.filter(r=>!r.given||!r.given.h);if(def.length)h+=`<p class="xs mut" style="margin-top:4px">${L(`ঘণ্টা না লেখায় সাধারণ সময় ধরেছি: ${def.map(r=>lccName(r.k)+' '+nf1(r.h)+' ঘণ্টা').join(', ')}। বদলাতে লিখুন যেমন "${lccName(def[0].k)} ৫ ঘণ্টা করলে?"`,`No hours given, so typical hours used: ${def.map(r=>lccName(r.k)+' '+r.h+'h').join(', ')}. To change, type e.g. "${lccName(def[0].k)} 5 hours?"`)}</p>`;
  if(extra)h+=extra;
  h+=lccSlabBreak(c.U);
+ h+=`<button type="button" class="lcc-bill" data-lccbill="1">🧾 ${L(`বিদ্যুৎ বিল কত আসলো — <b>বিলের কাগজে দেখুন</b> (${tk(c.B)})`,`See it as a <b>bill</b> (${tk(c.B)})`)}</button>`;
  h+=`<div class="lcc-btns"><button type="button" class="pri" data-lccapply="add">＋ ${L('পেজের তালিকায় যোগ','Add to page list')}</button><button type="button" data-lccapply="rep">↺ ${L('তালিকা বদলে দিন','Replace page list')}</button></div>`;
  return h}
 function lccHelp(head){return `${head||''}<b>${L('যেভাবে লিখবেন','How to write it')}</b><div class="sc-row"><span>${L('সংখ্যা + যন্ত্র + ঘণ্টা, কমা দিয়ে আলাদা','Number + appliance + hours, separated by commas')}</span></div>
@@ -1408,22 +1432,22 @@ function lccAnswer(text){const raw=String(text).toLowerCase().replace(/[০-৯]
   <table class="lcc-t"><tr><th>ধাপ</th><th>ইউনিট</th><th>টাকা/ইউনিট</th></tr><tr><td>লাইফলাইন*</td><td>০–৫০</td><td>${nf(S.rl,2)}</td></tr>${[0,1,2,3,4,5].map(i=>`<tr><td>ধাপ ${dig(i+1)}</td><td>${dig(RANGE[i+1])}</td><td>${nf(S.rs[i],2)}</td></tr>`).join('')}</table>
   <p class="xs mut">* মাসে মোট ৫০ ইউনিট বা তার কম হলে পুরোটাই লাইফলাইন রেটে। ৫০ পার হলে প্রথম ধাপ থেকে হিসাব। জুন ২০২৬ থেকে কার্যকর BERC রেট।</p>
   <div class="smc-f">উদাহরণ — মাসে ${dig(ex)} ইউনিট: প্রথম ৭৫ × ${nf(S.rs[0],2)} + পরের ১২৫ × ${nf(S.rs[1],2)} + পরের ১০০ × ${nf(S.rs[2],2)} + বাকি ৫০ × ${nf(S.rs[3],2)} = <b>${nf(energy(ex))} টাকা</b> এনার্জি চার্জ।</div>
-  এর সাথে যোগ হয় ডিমান্ড চার্জ (অনুমোদিত লোড × ${nf(S.dem)} টাকা), ৫% ভ্যাট আর মিটার ভাড়া — মোট ${tk(bill(ex))}।<br>⚠️ ৪০০ পার হলেই পরের প্রতি ইউনিট ${nf(S.rs[3],2)} থেকে ${nf(S.rs[4],2)} টাকা — প্রায় ${nf((S.rs[4]/S.rs[3]-1)*100)}% বেশি।`,
+  এর সাথে যোগ হয় ডিমান্ড চার্জ (অনুমোদিত লোড × ${nf(S.dem)} টাকা), ৫% ভ্যাট${S.rentOn?' আর মিটার ভাড়া':''} — মোট ${tk(bill(ex))}।<br>⚠️ ৪০০ পার হলেই পরের প্রতি ইউনিট ${nf(S.rs[3],2)} থেকে ${nf(S.rs[4],2)} টাকা — প্রায় ${nf((S.rs[4]/S.rs[3]-1)*100)}% বেশি।`,
   `<b>How slab rates work</b><p style="margin:4px 0">Home bills are <b>stepwise</b> — the units in each step are charged at that step's rate. The whole bill is not charged at the top rate.</p>
   <table class="lcc-t"><tr><th>Step</th><th>Units</th><th>Tk/unit</th></tr><tr><td>Lifeline*</td><td>0–50</td><td>${S.rl}</td></tr>${[0,1,2,3,4,5].map(i=>`<tr><td>Step ${i+1}</td><td>${RANGE[i+1]}</td><td>${S.rs[i]}</td></tr>`).join('')}</table>
   <p class="xs mut">* If the whole month is 50 units or less, all of it is at the lifeline rate. Above 50, billing starts from step 1. BERC rates from June 2026.</p>
   <div class="smc-f">Example — ${ex} units: first 75 × ${S.rs[0]} + next 125 × ${S.rs[1]} + next 100 × ${S.rs[2]} + last 50 × ${S.rs[3]} = <b>${nf(energy(ex))} Tk</b> energy charge.</div>
-  Then add the demand charge (sanctioned load × ${S.dem} Tk), 5% VAT and meter rent — ${tk(bill(ex))} in total.<br>⚠️ Past 400, each unit goes from ${S.rs[3]} to ${S.rs[4]} Tk — about ${nf((S.rs[4]/S.rs[3]-1)*100)}% more.`));
+  Then add the demand charge (sanctioned load × ${S.dem} Tk), 5% VAT${S.rentOn?' and meter rent':''} — ${tk(bill(ex))} in total.<br>⚠️ Past 400, each unit goes from ${S.rs[3]} to ${S.rs[4]} Tk — about ${nf((S.rs[4]/S.rs[3]-1)*100)}% more.`));
   fu([L('৩০০ ইউনিটের বিল কত?','Bill for 300 units?'),L('৪০০ ইউনিট পার হলে কী হয়?','What happens past 400 units?'),L('লাইফলাইন কী?','What is lifeline?')]);return}
  if(has(/(৪০০|400) ?(ইউনিট|unit)? ?(পার|cross|past)/)){lccSay(L(`<b>৪০০ পার হলে</b> ৪০১তম ইউনিট থেকে প্রতি ইউনিট ${nf(S.rs[4],2)} টাকা (আগে ${nf(S.rs[3],2)})।<div class="smc-f">৪০০ ইউনিটে বিল ${tk(bill(400))} · ৪৫০ ইউনিটে ${tk(bill(450))} — মাত্র ৫০ ইউনিট বেশিতে ${tk(bill(450)-bill(400))} বেশি।</div>৬০০ পার হলে আরও বেড়ে ${nf(S.rs[5],2)} টাকা। তাই ৪০০-এর কাছাকাছি থাকলে এসি বা গিজার একটু কম চালানো সবচেয়ে লাভজনক।`,`<b>Past 400</b>, from unit 401 each unit costs ${S.rs[4]} Tk (was ${S.rs[3]}).<div class="smc-f">400 units: ${tk(bill(400))} · 450 units: ${tk(bill(450))} — just 50 more units cost ${tk(bill(450)-bill(400))} more.</div>Past 600 it rises to ${S.rs[5]} Tk. Near 400, trimming AC or geyser use pays off most.`));return}
  // ---- units -> bill
  if(num&&has(/(ইউনিট|unit|kwh)/)&&!lccParse(text,false).items.length&&!has(/(টাকা|tk|৳)/)){lccSay(`<b>${L(`${nf(num)} ইউনিটের বিল`,`Bill for ${num} units`)}: ${tk(bill(num))}</b>`+lccSlabBreak(num,true));fu([L(`${dig(num+50)} ইউনিট হলে?`,`${num+50} units?`),L('স্ল্যাব রেট কীভাবে কাজ করে?','How do slab rates work?')]);return}
  // ---- taka -> units
- if(num&&has(/(টাকা|tk|৳)/)&&has(/(ইউনিট|unit|কত)/)&&!lccParse(text,false).items.length){const u=invertBill(num);lccSay(L(`<b>${tk(num)} বিল ≈ ${nf(u,1)} ইউনিট</b> (ডিমান্ড চার্জ, ভ্যাট ও মিটার ভাড়াসহ)।`,`<b>A ${tk(num)} bill ≈ ${nf(u,1)} units</b> (incl. demand charge, VAT and rent).`)+lccSlabBreak(u));return}
+ if(num&&has(/(টাকা|tk|৳)/)&&has(/(ইউনিট|unit|কত)/)&&!lccParse(text,false).items.length){const u=invertBill(num);lccSay(L(`<b>${tk(num)} বিল ≈ ${nf(u,1)} ইউনিট</b> (ডিমান্ড চার্জ ও ভ্যাটসহ)।`,`<b>A ${tk(num)} bill ≈ ${nf(u,1)} units</b> (incl. demand charge and VAT).`)+lccSlabBreak(u));return}
  if(has(/(লাইফলাইন|lifeline)/)){lccSay(L(`<b>লাইফলাইন</b> হলো খুব কম ব্যবহারকারীদের জন্য সবচেয়ে কম রেট — প্রতি ইউনিট ${nf(S.rl,2)} টাকা। শর্ত: <b>পুরো মাসে মোট ৫০ ইউনিট বা তার কম</b>। ৫১ ইউনিট হলেই লাইফলাইন আর থাকে না, পুরো হিসাব প্রথম ধাপ (${nf(S.rs[0],2)} টাকা) থেকে শুরু হয়।<div class="smc-f">৫০ ইউনিটে বিল ${tk(bill(50))} · ৫১ ইউনিটে ${tk(bill(51))}</div>`,`<b>Lifeline</b> is the lowest rate for very small users — ${S.rl} Tk per unit — only if the <b>whole month is 50 units or less</b>. At 51 units it no longer applies and billing starts from step 1 (${S.rs[0]} Tk).<div class="smc-f">50 units: ${tk(bill(50))} · 51 units: ${tk(bill(51))}</div>`));return}
  if(has(/(ডিমান্ড চার্জ|demand charge|ডিমান্ড)/)){lccSay(L(`<b>ডিমান্ড চার্জ</b> হলো অনুমোদিত লোডের উপর মাসিক নির্দিষ্ট চার্জ — আবাসিকে প্রতি kW ${nf(S.dem)} টাকা। ইউনিট কম-বেশি হলেও এটা একই থাকে।<div class="smc-f">${nf(S.kw,1)} kW × ${nf(S.dem)} = ${nf(S.kw*S.dem)} টাকা, ৫% ভ্যাটসহ ${nf(S.kw*S.dem*VF(),1)} টাকা</div>অনুমোদিত লোড সেটিংসে বদলানো যায়।`,`<b>Demand charge</b> is a fixed monthly charge on your sanctioned load — ${S.dem} Tk per kW for homes, whatever the units.<div class="smc-f">${S.kw} kW × ${S.dem} = ${S.kw*S.dem} Tk, ${(S.kw*S.dem*VF()).toFixed(1)} Tk with 5% VAT</div>Change the sanctioned load in Settings.`));return}
  if(has(/(ভ্যাট|vat)/)){lccSay(L(`এনার্জি চার্জ আর ডিমান্ড চার্জের উপর <b>${nf(S.vat)}% ভ্যাট</b> ধরা হয়। যেমন ৩০০ ইউনিটে এনার্জি ${nf(energy(300))} + ডিমান্ড ${nf(S.kw*S.dem)} = ${nf(energy(300)+S.kw*S.dem)} টাকা, ভ্যাট ${nf((energy(300)+S.kw*S.dem)*S.vat/100,1)} টাকা।`,`<b>${S.vat}% VAT</b> is added on the energy and demand charges. E.g. 300 units: energy ${nf(energy(300))} + demand ${S.kw*S.dem} = ${nf(energy(300)+S.kw*S.dem)} Tk, VAT ${((energy(300)+S.kw*S.dem)*S.vat/100).toFixed(1)} Tk.`));return}
- if(has(/(মিটার ভাড়া|meter rent)/)){lccSay(L(`এই পেজের হিসাবে মিটার ভাড়া <b>${nf(S.rent)} টাকা</b> ধরা আছে (সেটিংসে বদলানো যায়)। সাব মিটার পেজে মিটার ভাড়া যোগ করা ঐচ্ছিক।`,`This page includes meter rent of <b>${S.rent} Tk</b> (change it in Settings). On the sub-meter page it's optional.`));return}
+ if(has(/(মিটার ভাড়া|meter rent)/)){lccSay(L(`মিটার ভাড়া এখন <b>${S.rentOn?`যোগ করা আছে (${nf(+S.rent||0)} টাকা)`:'ধরা হচ্ছে না'}</b>। বিলের কার্ডে "মিটার ভাড়া যোগ করুন" টিক দিলে যোগ হবে; পরিমাণ সেটিংসে বদলানো যায়।`,`Meter rent is <b>${S.rentOn?`included (${S.rent} Tk)`:'not included'}</b>. Tick "Add meter rent" in the bill card to include it; change the amount in Settings.`));return}
  if(has(/(ইনভার্টার|inverter)/)&&has(/(সাধারণ|নরমাল|কম খরচ|লাভ|পার্থক্য|সত্যি|ভালো|normal|cheaper|save|differ|worth)/)){const D=lccDays(),a=PM.ac15,b=PM.acinv,ua=a[3]*a[5]*8*D/1000,ub=b[3]*b[5]*8*D/1000,base=calcTotals().U||120,sv=bill(base+ua)-bill(base+ub);
   lccSay(L(`<b>সাধারণ বনাম ইনভার্টার এসি (১.৫ টন, দিনে ৮ ঘণ্টা)</b><div class="sc-row smc-row"><span>সাধারণ এসি<small>${nf(a[3])} W · চলার হার ${nf(a[5]*100)}%</small></span><b>${nf(ua)} ইউনিট/মাস</b></div><div class="sc-row smc-row"><span>ইনভার্টার এসি<small>${nf(b[3])} W · চলার হার ${nf(b[5]*100)}%</small></span><b>${nf(ub)} ইউনিট/মাস</b></div><div class="lcc-ok">✅ মাসে প্রায় ${nf(ua-ub)} ইউনিট, ${tk(sv)} কম (বাকি ব্যবহার ${nf(base)} ইউনিট ধরে)।</div><p class="xs mut">ইনভার্টার এসি ঠান্ডা হয়ে গেলে কম গতিতে চলে, বারবার বন্ধ-চালু হয় না। দাম বেশি হলেও যারা দিনে অনেক ঘণ্টা চালান তাদের জন্য লাভজনক। আসল সাশ্রয় মডেল ও ব্যবহারের উপর নির্ভর করে।</p>`,`<b>Normal vs inverter AC (1.5 ton, 8 h/day)</b><div class="sc-row smc-row"><span>Normal AC<small>${a[3]} W · duty ${a[5]*100}%</small></span><b>${nf(ua)} units/mo</b></div><div class="sc-row smc-row"><span>Inverter AC<small>${b[3]} W · duty ${b[5]*100}%</small></span><b>${nf(ub)} units/mo</b></div><div class="lcc-ok">✅ About ${nf(ua-ub)} units, ${tk(sv)} less a month (with ${nf(base)} units of other use).</div><p class="xs mut">An inverter AC slows down once the room is cool instead of switching on and off. It costs more to buy but pays off for long daily use. Real savings depend on model and use.</p>`));return}
  if((has(/(এলইডি|led|বাল্ব|bulb)/)&&has(/(টিউব|tube)/))){const D=lccDays(),l=PM.led,tb=PM.tube;lccSay(L(`<b>এলইডি বাল্ব বনাম টিউব লাইট</b> (দিনে ৬ ঘণ্টা)<div class="sc-row smc-row"><span>এলইডি বাল্ব ${nf(l[3])} W</span><b>${nf(l[3]*6*D/1000,1)} ইউনিট/মাস</b></div><div class="sc-row smc-row"><span>টিউব লাইট ${nf(tb[3])} W</span><b>${nf(tb[3]*6*D/1000,1)} ইউনিট/মাস</b></div>পুরনো ফ্লুরোসেন্ট টিউব (৩৬–৪০ W) হলে খরচ এলইডির প্রায় তিন গুণ। যত বাতি তত সাশ্রয় — ১০টা বাতি বদলালে মাসে কয়েক ডজন ইউনিট বাঁচে।`,`<b>LED bulb vs tube light</b> (6 h/day)<div class="sc-row smc-row"><span>LED bulb ${l[3]} W</span><b>${nf(l[3]*6*D/1000,1)} units/mo</b></div><div class="sc-row smc-row"><span>Tube light ${tb[3]} W</span><b>${nf(tb[3]*6*D/1000,1)} units/mo</b></div>An old fluorescent tube (36–40 W) uses about three times an LED. Swap many lamps and it adds up.`));return}
@@ -1483,6 +1507,8 @@ if(!window.__lccBound){window.__lccBound=1;
   const q=t.closest('[data-lccq]');if(q&&q.closest('#lcChat')){lccAsk(q.textContent);return}
   const ins=t.closest('[data-lccins]');if(ins){const i=$("#lccText"),v=i.value.trim();i.value=(v?v+', ':'')+ins.dataset.lccins;i.focus();i.dispatchEvent(new Event('input'));return}
   if(t.closest('#lccSend')){lccAsk($("#lccText").value);return}
+  const lb=t.closest('[data-lccbill]');if(lb&&lccLast){S.house=[];lccLast.forEach(a=>S.house.push({k:a.k,q:a.q,h:a.h,w:a.w}));save();renderCalc();lccOpen(false);
+   setTimeout(()=>{const eb=document.querySelector('#lcRes .eb');if(eb){const y=eb.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'smooth'});eb.classList.remove('eb-flash');void eb.offsetWidth;eb.classList.add('eb-flash')}},250);return}
   const ap=t.closest('[data-lccapply]');if(ap&&lccLast){const add=ap.dataset.lccapply==='add';if(!add)S.house=[];lccLast.forEach(a=>{const ex=add&&S.house.find(x=>x.k===a.k&&x.w===a.w&&x.h===a.h);if(ex)ex.q+=a.q;else S.house.push({k:a.k,q:a.q,h:a.h,w:a.w})});save();renderCalc();ap.textContent='✅ '+L('পেজে বসানো হয়েছে','Added to the page');ap.disabled=true;if(!matchMedia('(min-width:601px)').matches)setTimeout(()=>{lccOpen(false);$("#lcList").scrollIntoView({behavior:'smooth'})},700)}});
  document.addEventListener('keydown',e=>{if(e.target.id==='lccText'&&e.key==='Enter'){e.preventDefault();lccAsk(e.target.value)}if(e.key==='Escape'&&$("#lcChat")&&$("#lcChat").classList.contains('open'))lccOpen(false)});
  setTimeout(()=>{try{if(localStorage.getItem('slabwatch.lcseen'))$("#lcFab").classList.add('seen')}catch(e){};chatSugUI($("#lccSug"),$("#lccText"),lccQ(),q=>lccAsk(q))},0)}
@@ -2072,6 +2098,23 @@ renderRows();calc1();calc2()}
 const HSAMPLE=[["led",6],["fan",3],["fridge",1],["tv",1],["router",1],["charger",2],["rice",1],["iron",1]];
 const hkwh=a=>a.w*a.q*a.h*(PM[a.k]?PM[a.k][5]:1)/1000;
 function calcTotals(){const H=S.house,W=H.reduce((q,a)=>q+a.w*a.q,0),D=Math.max(1,Math.min(31,+S.hDays||30)),U=H.reduce((q,a)=>q+hkwh(a),0)*D;return{H,W,D,U,n:H.reduce((q,a)=>q+a.q,0)}}
+// ===== official-style bill card (load page) =====
+function ebBill(U,W0=0){const e=energy(U),d=S.kw*S.dem,r=rentT(),pr=e+d+r,v=(e+d)*S.vat/100,tot=pr+v,late=tot+pr*0.05,f=x=>nf(x,2),
+ row=(a,b,c)=>`<div class="eb-r${c?' '+c:''}"><span>${a}</span><b>${f(b)}</b></div>`;
+ return `<div class="eb">
+ <div class="eb-h"><svg class="eb-art" viewBox="0 0 460 110" aria-hidden="true"><g fill="rgba(255,255,255,.16)"><rect x="150" y="52" width="34" height="58"/><rect x="190" y="30" width="30" height="80"/><rect x="226" y="62" width="36" height="48"/><rect x="268" y="18" width="30" height="92"/><rect x="304" y="44" width="34" height="66"/><rect x="344" y="58" width="24" height="52"/></g><g stroke="rgba(255,255,255,.75)" stroke-width="2.4" fill="none"><path d="M410 108 L424 12 L438 108 M414 80h20 M417 58h14 M420 36h8 M400 28h48 M404 44h40"/><path d="M118 30 Q260 6 400 28 M120 44 Q262 22 404 44" stroke-width="1.4" stroke="rgba(255,255,255,.5)"/></g></svg>
+  <svg class="eb-bulb" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#ffd23f" stroke-width="3.4" stroke-linecap="round"><path d="M32 3v7M10 12l5 5M54 12l-5 5M3 31h7M54 31h7"/></g><circle cx="32" cy="31" r="15" fill="#ffd94f"/><path d="M25 44h14v6H25zM26 52h12v4H26z" fill="#e8eef7"/></svg>
+  <div><div class="eb-t">${L('বিদ্যুৎ বিল','Electricity bill')}</div><div class="eb-s">${L('নির্ভরযোগ্য বিদ্যুৎ, আলোকিত বাংলাদেশ','Reliable power, a brighter Bangladesh')}</div><span class="eb-tag">${L('আনুমানিক','Estimate')} · ${nf(U,1)} ${L('ইউনিট','units')}</span></div></div>
+ <div class="eb-g"><div class="eb-c"><div class="eb-ch">${L('চলতি মাসের বিল','This month\'s bill')}</div>
+  ${row(L('ব্যবহৃত ইউনিটের মূল্য','Energy charge'),e)}<div class="eb-r eb-kw"><span>${L('ডিমান্ড চার্জ','Demand charge')}<small>${L('অনুমোদিত লোড','Sanctioned load')} <input type="number" id="ebKw" min="0.5" step="0.5" inputmode="decimal" value="${S.kw}" aria-label="kW"> kW × ${nf(S.dem)} ${L('টাকা','Tk')}</small></span><b>${f(d)}</b></div><label class="eb-r eb-rent"><span><input type="checkbox" id="ebRent"${S.rentOn?' checked':''}> ${L('মিটার ভাড়া যোগ করুন','Add meter rent')} <small>(${nf(+S.rent||0)} ${L('টাকা','Tk')})</small></span><b>${r?f(r):'—'}</b></label>${row(L('প্রিন্সিপাল টাকা','Principal'),pr,'b')}${row(L(`ভ্যাট টাকা (${nf(S.vat)}%)`,`VAT (${S.vat}%)`),v)}
+  <div class="eb-tot"><span>${L('মাসিক মোট বিল','Monthly total')}</span><b>৳ ${f(tot)}</b></div>
+  <div class="eb-late"><span>${L('পরিশোধের শেষ তারিখের পর মোট টাকা','Total after due date')}</span><b>${f(late)}</b></div></div>
+ <div class="eb-c"><div class="eb-ch">${L('সমন্বয় ও বকেয়া · ভ্যাট','Adjustments & arrears · VAT')}</div>
+  ${row(L('প্রিন্সিপাল টাকা সমন্বয়','Principal adjustment'),0)}${row(L('এলপিএস টাকা সমন্বয়','LPS adjustment'),0)}${row(L('ভ্যাট টাকা সমন্বয়','VAT adjustment'),0)}${row(L('প্রিন্সিপাল টাকা (অগ্রিম/বকেয়া)','Principal (advance/arrear)'),0)}${row(L('বর্তমান ও বকেয়া এলপিএস','Current & arrear LPS'),0)}${row(L(`ভ্যাট টাকা (${nf(S.vat)}%)`,`VAT (${S.vat}%)`),v)}${row(L('সর্বমোট ভ্যাট টাকা','Total VAT'),v,'b')}
+  <div class="eb-tot"><span>${L('সর্বমোট পরিশোধযোগ্য টাকা','Total payable')}</span><b>৳ ${f(tot)}</b></div>
+  <div class="eb-late"><span>${L('পরিশোধের শেষ তারিখের পর পরিশোধযোগ্য সর্বমোট টাকা','Total payable after due date')}</span><b>${f(late)}</b></div></div></div>
+ <p class="eb-n">${L(`ডিমান্ড চার্জ আপনার <b>অনুমোদিত লোড</b> (বিলের কাগজে লেখা kW) × ${nf(S.dem)} টাকা — যত ইউনিটই চলুক, একই থাকে। ${W0>S.kw*1000?`আপনার যন্ত্রগুলোর মোট লোড ${nf(W0/1000,2)} kW — অনুমোদিত লোডের চেয়ে বেশি। `:''}`,`Demand charge = your <b>sanctioned load</b> (kW on your bill) × ${S.dem} Tk, whatever the units. ${W0>S.kw*1000?`Your appliances total ${(W0/1000).toFixed(2)} kW — above the sanctioned load. `:''}`)}${L('লোড অনুযায়ী আনুমানিক হিসাব। সমন্বয়, বকেয়া ও এলপিএস শূন্য ধরা; শেষ তারিখের পর প্রিন্সিপালের ৫% বিলম্ব মাশুল ধরা হয়েছে।','Estimate from your loads. Adjustments, arrears and LPS taken as zero; after the due date a 5% late fee on the principal is added.')}</p></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='ebRent'){S.rentOn=e.target.checked;save();renderCalc();return}if(e.target.id==='ebKw'){const v=+e.target.value;if(v>0){S.kw=v;save();renderCalc()}}});
 function renderCalc(){const{H,W,D,U,n}=calcTotals();
   $("#lcTiles").innerHTML=CALC_ORDER.map(k=>{const p=PM[k],c=H.filter(a=>a.k===k).reduce((q,a)=>q+a.q,0);return`<button class="tile${c?" on":""}" data-hadd="${k}">${S.lang==="bn"?p[1]:p[2]}${c?" ×"+dig(c):""}<span class="w">${nf(p[3])} ${S.lang==="bn"?"ওয়াট":"W"}</span></button>`}).join("");
   $("#lcList").innerHTML=H.length?H.map((a,i)=>{const p=PM[a.k],du=p[5]<1&&DUTY_NOTE[a.k];return`<div class="lr"><div class="nm"><b>${appName(a)}${a.q>1?" ×"+dig(a.q):""}</b><small>${t("lcRowU",{u:nf(hkwh(a),2)})}${du?" · "+t("lcDuty",{p:nf(p[5]*100)}):""}</small></div>
@@ -2089,7 +2132,8 @@ function renderCalc(){const{H,W,D,U,n}=calcTotals();
     $("#lcRes").innerHTML=`<div class="lchead"><h2>${t("lcResT")}</h2><label class="xs" style="display:flex;align-items:center;gap:6px;margin:0">${t("lcDays")} <input type="number" id="lcDays" min="1" max="31" value="${D}" style="width:70px"></label></div>
      <div class="lcbig"><span class="v">${tk(B)}</span><span class="sm"><b>${t("lcUnits",{u:nf(U)})}</b></span></div>
      <p class="sm"><span class="lcpill" style="background:${COL[si]}">${t("lcSlab",{s:sname(si)})}</span> <span class="mut">${t("lcAvg",{a:rt(U?B/U:0),n:rt(e1)})}</span></p>
-     <div class="scroll" style="margin-top:10px">${slabTable(rowsBetween(0,U),`<tfoot><tr><td colspan="3">${t("energy")}</td><td class="n">${nf(Math.round(eTot))}</td></tr><tr><td colspan="3">${t("demand")} (${nf(S.kw,1)} kW) + ${t("vat")} ${nf(S.vat,1)}% + ${t("rentL")}</td><td class="n">${nf(Math.round(B-eTot))}</td></tr><tr><td colspan="3">${t("total")}</td><td class="n">${tk(B)}</td></tr></tfoot>`)}</div>
+     ${ebBill(U,W)}
+     <div class="scroll" style="margin-top:10px">${slabTable(rowsBetween(0,U),`<tfoot><tr><td colspan="3">${t("energy")}</td><td class="n">${nf(Math.round(eTot))}</td></tr><tr><td colspan="3">${t("demand")} (${nf(S.kw,1)} kW) + ${t("vat")} ${nf(S.vat,1)}%${S.rentOn?" + "+t("rentL"):""}</td><td class="n">${nf(Math.round(B-eTot))}</td></tr><tr><td colspan="3">${t("total")}</td><td class="n">${tk(B)}</td></tr></tfoot>`)}</div>
      <div class="share"><h3 style="font-size:16px">${t("lcShare")}</h3>${sh.map(({a,u})=>`<div class="sr"><span>${appName(a)}${a.q>1?" ×"+dig(a.q):""}</span><span class="num">${t("lcShareR",{u:nf(u),b:tk(Math.round(B*hkwh(a)/tot))})}</span><div class="bar"><i style="width:${(100*hkwh(a)/tot).toFixed(1)}%"></i></div></div>`).join("")}</div>
      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button id="lcUse" class="pri">${t("lcUse")}</button><button id="lcSol">${S.lang==="bn"?"☀ এই ইউনিটে কয়টা সোলার প্যানেল?":"☀ Solar panels for these units"}</button></div>`}
   $("#lcFoot").innerHTML=H.length?`<div class="pv">${t("lcFoot",{w:nf(W),u:nf(U)})}<br><b>${t("lcFootB",{b:tk(B)})}</b></div><button class="pri" id="lcUse2">${t("lcUse")}</button>`:`<div class="pv mut">${t("lcFootNone")}</div>`;
@@ -2172,7 +2216,7 @@ $("#apList").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("#apList").addEventListener("change",e=>{const el=e.target;if(el.dataset.f){const a=draft.apps[+el.dataset.i];a[el.dataset.f]=Math.max(0,+el.value||0);if(el.dataset.f==="h")a.h=Math.min(24,a.h);renderLoad()}});
 $("#appFrom").onchange=e=>{if(e.target.value){draft.appFrom=e.target.value;preview()}};
 $("#setBox").addEventListener("change",e=>{const el=e.target;
-  if(el.id==="sKw")S.kw=Math.max(0,+el.value||0);if(el.id==="sDem")S.dem=+el.value||0;if(el.id==="sRent")S.rent=+el.value||0;if(el.id==="sVat")S.vat=+el.value||0;if(el.id==="sLife")S.life=el.checked;
+  if(el.id==="sKw")S.kw=Math.max(0,+el.value||0);if(el.id==="sDem")S.dem=+el.value||0;if(el.id==="sRent")S.rent=+el.value||0;if(el.id==="sRentOn")S.rentOn=el.checked;if(el.id==="sVat")S.vat=+el.value||0;if(el.id==="sLife")S.life=el.checked;
   if(el.dataset.r!=null){const i=+el.dataset.r,v=+el.value;if(v>0){if(i)S.rs[i-1]=v;else S.rl=v}}save();preview()});
 // rates page
 $("#exR").addEventListener("input",e=>{exU=+e.target.value;renderRates()});
