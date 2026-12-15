@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+def ks = System.getenv('KEYSTORE_PATH')
+def vc = (System.getenv('VERSION_CODE') ?: '1') as Integer
+
+android {
+    namespace 'com.sesbd.bidyuterhisab'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.sesbd.bidyuterhisab'
+        minSdk 24
+        targetSdk 36
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
