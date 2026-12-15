@@ -63,10 +63,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/apk"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/bidyuter-hisab.apk"
+          cp android/app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/apk/bidyuter-hisab-release.aab"
           cd "$RUNNER_TEMP/apk"
           git init -q -b apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add bidyuter-hisab.apk
+          git add bidyuter-hisab.apk bidyuter-hisab-release.aab
           git commit -q -m "APK build ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
