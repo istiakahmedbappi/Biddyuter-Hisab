@@ -2393,16 +2393,17 @@ new ResizeObserver(()=>{drawMain();drawPlan();drawEx()}).observe(document.body);
   if(/androidplatform|appassets/.test(host)||location.protocol==="file:"&&!/[?&]vc=1/.test(location.search)){const b=el.closest("div");if(b)b.hidden=true;return}
   if(!/github\.io$/.test(host)&&location.protocol!=="file:"){el.textContent=S.lang==="bn"?"লাইভ সাইটে দেখা যাবে":"Shown on the live site";el.style.fontSize="14px";return}
   let seen=false;try{seen=sessionStorage.getItem("sw_seen")==="1"}catch(e){}
-  const get=(u,z)=>Promise.race([fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():r.status===404&&z?{value:0}:Promise.reject()),new Promise((_,no)=>setTimeout(no,8000))]).then(j=>{const v=+j.value;return isFinite(v)&&v>=0?v:Promise.reject()});
+  const get=(u,z)=>Promise.race([fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():r.status===404&&z?{value:0}:Promise.reject()),new Promise((_,no)=>setTimeout(no,6000))]).then(j=>{const v=+j.value;return isFinite(v)&&v>=0?v:Promise.reject()});
   // Abacus holds the old full count. While it is down, visits go to a backup "missed" counter,
   // and the total shown is always Abacus + missed, so nothing is lost when Abacus comes back.
   const BK="https://countapi.mileshilliard.com/api/v1/",KM=`${COUNTER_NS}-missed`,KA=`${COUNTER_NS}-${COUNTER_KEY}`,op=seen?"get":"hit";
-  get(BK+op+"/"+KA,true).catch(()=>{}); // backup tally of every visit
-  let abv=0;try{abv=+localStorage.getItem("sw_abv")||0}catch(e){}
+  let abv=0,done=false;try{abv=+localStorage.getItem("sw_abv")||0}catch(e){}
   const show=(v,old)=>{VIS=v;el.textContent=nf(v);el.title=old?"":(S.lang==="bn"?"পুরনো কাউন্টার এখন বন্ধ — নতুন ভিজিট আলাদা গোনা হচ্ছে, পরে যোগ হবে":"The old counter is down — new visits are counted separately and will be added");try{sessionStorage.setItem("sw_seen","1")}catch(e){}};
-  get(`https://abacus.jasoncameron.dev/${op}/${COUNTER_NS}/${COUNTER_KEY}`).then(a=>{try{localStorage.setItem("sw_abv",String(a))}catch(e){}
+  // backup tally of every visit: shown at once, so the box never waits on a slow server
+  const t0=Date.now();get(BK+op+"/"+KA,true).then(b=>setTimeout(()=>{if(!done&&b>0)show(abv?Math.max(abv,b):b,false)},Math.max(0,1500-(Date.now()-t0))),()=>{});
+  get(`https://abacus.jasoncameron.dev/${op}/${COUNTER_NS}/${COUNTER_KEY}`).then(a=>{done=true;try{localStorage.setItem("sw_abv",String(a))}catch(e){}
       return get(BK+"get/"+KM,true).then(m=>show(a+m,true),()=>show(a,true))},
-    ()=>get(BK+op+"/"+KM,true).then(m=>abv?show(abv+m,false):get(BK+"get/"+KA,true).then(b=>show(Math.max(b,m),false)),()=>{el.textContent=abv?nf(abv):"—"}))})();
+    ()=>get(BK+op+"/"+KM,true).then(m=>{if(abv){done=true;show(abv+m,false)}},()=>{if(el.textContent==="—"&&abv)el.textContent=nf(abv)}))})();
 
 buildMeter();
 const mqM=window.matchMedia?matchMedia("(max-width:700px)"):null;
