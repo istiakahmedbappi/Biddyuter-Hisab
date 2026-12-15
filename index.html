@@ -1129,7 +1129,7 @@ function render(){
   $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$$("[data-th]").forEach(el=>el.innerHTML=t(el.dataset.th));
   $$(".nav a").forEach(a=>{if(a.dataset.nav===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});navFocus();
   $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vSol").hidden=view!=="solar";$("#vEq").hidden=view!=="equip";$("#vSub").hidden=view!=="sub";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
-  $("#visits").textContent=VIS==null?"—":nf(VIS);
+  if(VIS!=null)$("#visits").textContent=nf(VIS);
   document.title=(S.lang==="bn"?"বিদ্যুতের হিসাব — বিল আসার আগেই জানুন":"Bidyuter Hisab — Know your bill before it comes");
   save();
   if(view==="home"){renderHome();hccSetup()}else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc"){renderCalc();lccSetup()}else if(view==="brk")bkRender();else if(view==="solar")solRender();else if(view==="equip")eqRender();else if(view==="sub")smRender();else if(view==="uses")renderUses();
@@ -2389,8 +2389,17 @@ if(!RM){const hero=$("#hero");hero.addEventListener("pointermove",e=>{if(mqM&&mq
 new ResizeObserver(()=>{drawMain();drawPlan();drawEx()}).observe(document.body);
 
 // ===== visitor counter (live site) =====
-(function(){let seen=false;try{seen=sessionStorage.getItem("sw_seen")==="1"}catch(e){}
-  fetch(`https://abacus.jasoncameron.dev/${seen?"get":"hit"}/${COUNTER_NS}/${COUNTER_KEY}`).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(typeof j.value==="number"){VIS=j.value;$("#visits").textContent=nf(VIS);try{sessionStorage.setItem("sw_seen","1")}catch(e){}}}).catch(()=>{$("#visits").textContent="—"})})();
+(function(){const el=$("#visits"),host=location.hostname;if(!el)return;
+  if(/androidplatform|appassets/.test(host)||location.protocol==="file:"&&!/[?&]vc=1/.test(location.search)){const b=el.closest("div");if(b)b.hidden=true;return}
+  if(!/github\.io$/.test(host)&&location.protocol!=="file:"){el.textContent=S.lang==="bn"?"লাইভ সাইটে দেখা যাবে":"Shown on the live site";el.style.fontSize="14px";return}
+  let seen=false;try{seen=sessionStorage.getItem("sw_seen")==="1"}catch(e){}
+  const get=u=>Promise.race([fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()),new Promise((_,no)=>setTimeout(no,7000))]).then(j=>{const v=+j.value;return isFinite(v)&&v>0?v:Promise.reject()});
+  // main counter (Abacus) and a backup counter, both counted every visit; show Abacus when it answers
+  const A=get(`https://abacus.jasoncameron.dev/${seen?"get":"hit"}/${COUNTER_NS}/${COUNTER_KEY}`),B=get(`https://countapi.mileshilliard.com/api/v1/${seen?"get":"hit"}/${COUNTER_NS}-${COUNTER_KEY}`);
+  B.catch(()=>{});A.catch(()=>{});
+  let lastOk=0;try{lastOk=+localStorage.getItem("sw_vis")||0}catch(e){}
+  const show=v=>{VIS=Math.max(v,lastOk);el.textContent=nf(VIS);try{sessionStorage.setItem("sw_seen","1");localStorage.setItem("sw_vis",String(VIS))}catch(e){}};
+  A.then(show,()=>B.then(v=>show(v),()=>{el.textContent=lastOk?nf(lastOk):"—"}))})();
 
 buildMeter();
 const mqM=window.matchMedia?matchMedia("(max-width:700px)"):null;
