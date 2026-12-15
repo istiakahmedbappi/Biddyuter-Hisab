@@ -9,13 +9,18 @@ android {
 
     defaultConfig {
         applicationId 'com.sesbd.bidyuterhisab'
-        minSdk 24
+        minSdk 21
         targetSdk 36
         versionCode vc
         versionName "1.0.${vc}"
     }
 
     signingConfigs {
+        debug {
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
         release {
             if (ks) {
                 storeFile file(ks)
@@ -23,6 +28,9 @@ android {
                 keyAlias System.getenv('KEY_ALIAS')
                 keyPassword System.getenv('KEY_PASSWORD')
             }
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
         }
     }
 
