@@ -46,6 +46,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
 [hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
 .sec{margin-top:16px}
+.tarbar:empty{display:none}.tb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tb-l{font-size:13px;font-weight:700;color:var(--mut)}.tb-sub{margin-top:8px}.tb-pk{display:flex;align-items:center;gap:6px;font-size:13px;margin:0}.tb-pk input{width:70px;min-height:34px}.tb-n{margin-top:6px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:3px;gap:3px}
 .seg button{flex:1 0 auto;border:0;border-radius:9px;background:transparent;min-height:38px;padding:0 12px;white-space:nowrap;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
@@ -499,6 +500,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
   </section></div>
   <div class="wrap bCtl">
     <section class="ctl" aria-label="Usage input">
+      <div class="tarbar" id="tarHome"></div>
       <div class="seg mode" role="group"><button id="mAvg" data-t="mAvg"></button><button id="mRead" data-t="mRead"></button></div>
       <div id="avgBox" class="fld"><label for="avg" id="avgLbl"></label><input type="number" id="avg" min="0" inputmode="decimal"><div class="seg" role="group"><button id="tU" data-t="inU"></button><button id="tT" data-t="inTk"></button></div></div>
       <a href="#calc" data-nav="calc" class="calink" id="calLink"><span data-t="calLink"></span> →</a>
@@ -541,6 +543,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
   <section class="phero"><div class="wrap"><h1 data-t="rtT"></h1><p data-t="rtSub"></p></div></section>
   <div class="wrap pbody">
     <div class="card"><div class="scroll"><table class="rtab" id="rtTable"></table></div><p class="xs mut" style="margin-top:10px" data-t="rtSrc"></p></div>
+    <div class="card sec" id="rtComm"></div>
     <div class="card sec wall"><div class="w4" id="w4"></div><div><h2 data-t="wallT"></h2><p class="sm" id="wallP" style="margin-top:4px"></p></div></div>
     <div class="card sec"><h2 data-t="chT"></h2><div class="chg"><p data-th="ch1"></p><p data-th="ch2"></p><p data-th="ch3"></p><p data-th="ch4"></p></div></div>
     <div class="card sec"><div class="exg">
@@ -557,7 +560,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 <div id="vCalc" hidden>
   <section class="phero"><div class="wrap"><h1 data-t="lcT"></h1><p data-t="lcSub"></p></div></section>
   <div class="wrap pbody">
-    <div class="card"><h2 data-t="lcPick"></h2><p class="xs mut" style="margin-top:4px" data-t="lcPickSub"></p><div class="tiles" id="lcTiles"></div></div>
+    <div class="card"><div class="tarbar" id="tarCalc" style="margin-bottom:14px"></div><h2 data-t="lcPick"></h2><p class="xs mut" style="margin-top:4px" data-t="lcPickSub"></p><div class="tiles" id="lcTiles"></div></div>
     <div class="card sec"><div class="lchead"><h2 data-t="lcList"></h2><button id="lcClear" class="xs" data-t="lcClearB"></button></div>
       <div id="lcList"></div>
       <div class="lctot" id="lcTot"></div>
@@ -699,6 +702,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
     <div class="card"><h2 data-t="tapAdd"></h2><div class="tiles" id="tiles"></div></div>
     <div class="card sec"><h2 data-t="chosen"></h2><p class="xs mut" data-t="exHint" style="margin-top:4px"></p><div id="apList"></div><p class="warn" id="exWarn" hidden></p><div style="margin-top:12px;max-width:320px"><label for="appFrom" data-t="appFrom"></label><input type="date" id="appFrom"></div></div>
     <details class="card sec" id="setBox"><summary data-t="billSet"></summary>
+      <div class="tarbar" id="tarSet" style="margin:10px 0 4px"></div>
       <div class="sgrid">
         <div><label for="sKw" data-t="kw"></label><input type="number" id="sKw" step="0.5" min="0"></div>
         <div><label for="sDem" data-t="demRate"></label><input type="number" id="sDem" step="0.01"></div>
@@ -788,7 +792,7 @@ mc:"মন্টে কার্লো: মাসটি {n} বার সিম�
 readings:"আপনার রিডিং",noRead:"এখনো কোনো রিডিং নেই।",del:"মুছুন",sample:"নমুনা দেখুন",reset:"সব মুছুন",confirmReset:"আবার চাপুন — সব মুছে যাবে",loadWarn:"অতিরিক্ত লোডসহ সংযুক্ত লোড ≈ {l} kW, অনুমোদিত {k} kW — লোড বাড়ানোর আবেদন লাগতে পারে।",
 back:"ফিরে যান",loadT:"অতিরিক্ত লোড যোগ করুন",loadSub:"যন্ত্র বেছে নিন, সংখ্যা ও দিনে কত ঘণ্টা চলবে দিন — চলতি মাসের বিল কত টাকা বাড়বে নিচে সঙ্গে সঙ্গে দেখবেন। শেষে “জমা দিন” চাপুন।",
 tapAdd:"যন্ত্রে চাপ দিয়ে যোগ করুন",chosen:"বাছাই করা যন্ত্র",noApps:"এখনো কিছু বাছাই হয়নি।",qty:"সংখ্যা",hrs:"ঘণ্টা/দিন",watt:"ওয়াট",perMo:"{u} ইউনিট/মাস",tileSub:"{w} ওয়াট · দিনে {h} ঘণ্টা",appFrom:"যে তারিখ থেকে চালু হবে",
-billSet:"বিল সেটিংস ও BERC রেট",rentOn:"বিলে মিটার ভাড়া যোগ করুন",kw:"অনুমোদিত লোড (kW)",demRate:"ডিমান্ড চার্জ (টাকা/kW)",rent:"মিটার ভাড়া (টাকা)",vatP:"ভ্যাট %",lifeOn:"লাইফলাইন রেট (৫০ ইউনিট পর্যন্ত)",rateNote:"BERC আবাসিক LT-A, জুন ২০২৬ বিল মাস থেকে।",
+billSet:"বিল সেটিংস ও BERC রেট",rentOn:"বিলে মিটার ভাড়া যোগ করুন",kw:"অনুমোদিত লোড (kW)",demRate:"ডিমান্ড চার্জ (টাকা/kW)",rent:"মিটার ভাড়া (টাকা)",vatP:"ভ্যাট %",lifeOn:"লাইফলাইন রেট (৫০ ইউনিট পর্যন্ত)",rateNote:"BERC আবাসিক LT-A / বাণিজ্যিক LT-E, জুন ২০২৬ বিল মাস থেকে।",
 preview:"চলতি মাসে বিল বাড়বে ≈ <b>{b}</b> (+{u} ইউনিট) · লক্ষ্যের উপরে স্ল্যাবের কারণে {x}",previewNone:"যন্ত্র যোগ করলে বিল কত বাড়বে এখানে দেখাবে।",cancel:"বাতিল",submit:"জমা দিন",
 rtT:"BERC আবাসিক স্ল্যাব রেট (LT-A)",rtSub:"জুন ২০২৬ বিল মাস থেকে কার্যকর। বিল হয় ধাপে ধাপে — প্রতিটি ইউনিট নিজের স্ল্যাবের রেটে কাটে, পুরো বিল এক রেটে নয়।",
 thSlab:"স্ল্যাব",thUnits:"মাসিক ইউনিট",thNew:"নতুন রেট",thOld:"আগের রেট",thUp:"বৃদ্ধি",chT:"রেটের বাইরে যা যোগ হয়",
@@ -838,7 +842,7 @@ mc:"Monte Carlo: the month is simulated {n} times (daily swing ±{s}%, appliance
 readings:"Your readings",noRead:"No readings yet.",del:"Delete",sample:"Show sample",reset:"Clear all",confirmReset:"Press again — clears everything",loadWarn:"Connected load with extra load ≈ {l} kW, sanctioned {k} kW — you may need a load increase.",
 back:"Back",loadT:"Add extra load",loadSub:"Pick appliances, set quantity and hours per day — you'll see right away how much this month's bill goes up. Then press Submit.",
 tapAdd:"Tap an appliance to add it",chosen:"Chosen appliances",noApps:"Nothing chosen yet.",qty:"Qty",hrs:"Hours/day",watt:"Watts",perMo:"{u} units/month",tileSub:"{w} W · {h} h a day",appFrom:"Starts from date",
-billSet:"Bill settings and BERC rates",rentOn:"Add meter rent to the bill",kw:"Sanctioned load (kW)",demRate:"Demand charge (Tk/kW)",rent:"Meter rent (Tk)",vatP:"VAT %",lifeOn:"Lifeline rate (up to 50 units)",rateNote:"BERC residential LT-A, from the June 2026 bill month.",
+billSet:"Bill settings and BERC rates",rentOn:"Add meter rent to the bill",kw:"Sanctioned load (kW)",demRate:"Demand charge (Tk/kW)",rent:"Meter rent (Tk)",vatP:"VAT %",lifeOn:"Lifeline rate (up to 50 units)",rateNote:"BERC residential LT-A / commercial LT-E, from the June 2026 bill month.",
 preview:"This month's bill goes up ≈ <b>{b}</b> (+{u} units) · extra above target from slabs {x}",previewNone:"Add appliances to see how much the bill goes up.",cancel:"Cancel",submit:"Submit",
 rtT:"BERC residential slab rates (LT-A)",rtSub:"Effective from the June 2026 bill month. Billing is step by step — each unit is charged at its own slab's rate, not the whole bill at one rate.",
 thSlab:"Slab",thUnits:"Monthly units",thNew:"New rate",thOld:"Old rate",thUp:"Increase",chT:"What's added on top of the rate",
@@ -885,10 +889,10 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const diff=(a,b)=>Math.round((b-a)/864e5);
 const now=new Date(),todayS=F(now),curM=todayS.slice(0,7),T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DEF=()=>({lang:"bn",month:curM,mode:"avg",avgT:"u",avg:300,r0:null,rStart:curM+"-01",readings:[],apps:[],appFrom:todayS,kw:2,dem:42,rent:40,vat:5,life:true,rl:4.63,rs:[5.26,8.5,9.1,9.62,15.01,17.35],hOpen:false,target:300,tgtMode:"slab",budget:0,planFrom:null,planOff:["fridge"],calView:"fc",house:[],hDays:30,solPW:630});
+const DEF=()=>({lang:"bn",month:curM,mode:"avg",avgT:"u",avg:300,r0:null,rStart:curM+"-01",readings:[],apps:[],appFrom:todayS,kw:2,dem:42,rent:40,vat:5,life:true,rl:4.63,rs:[5.26,8.5,9.1,9.62,15.01,17.35],hOpen:false,target:300,tgtMode:"slab",budget:0,planFrom:null,planOff:["fridge"],calView:"fc",house:[],hDays:30,solPW:630,tar:"A",ctod:false,cpk:25,cr:{r:15.36,op:13.82,pk:18.43},demT:{A:42,E:90}});
 let S=DEF();
 try{const j=JSON.parse(localStorage.getItem("slabwatch.v2")||"null");if(j&&j.rs)S=Object.assign(DEF(),j)}catch(e){}
-const save=()=>{try{localStorage.setItem("slabwatch.v2",JSON.stringify(S))}catch(e){}};
+let RES_HOLD=null;const save=()=>{try{localStorage.setItem("slabwatch.v2",JSON.stringify(RES_HOLD?Object.assign({},S,RES_HOLD):S))}catch(e){}};
 const BN="০১২৩৪৫৬৭৮৯";
 const dig=s=>S.lang==="bn"?String(s).replace(/\d/g,d=>BN[d]):String(s);
 const nf=(n,d=0)=>dig(Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}));
@@ -955,27 +959,34 @@ why:"In June 2026 BERC adjusted retail electricity prices. For homes, every unit
 pr2:"Your readings and lists stay on your phone or browser and are never sent anywhere.",pr3:"Bangla and English, easy on mobile, chat in plain words.",pr4:"BERC's June 2026 rates and 8 tariffs; edit them yourself if they change."});
 const t=(k,v={})=>(T[S.lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const dl=d=>dig(d.getDate())+" "+MON[S.lang][d.getMonth()];
-const sname=i=>(i===0?t("lifeline"):t("step")+" "+dig(i))+" ("+dig(RANGE[i])+")";
+const sname=i=>COMM()?(S.ctod?L("বাণিজ্যিক (পিক/অফ-পিক গড়)","Commercial (peak/off-peak avg)"):L("বাণিজ্যিক ফ্ল্যাট","Commercial flat")):(i===0?t("lifeline"):t("step")+" "+dig(i))+" ("+dig(RANGE[i])+")";
 const appName=a=>PM[a.k][S.lang==="bn"?1:2];
 const kwhDay=a=>a.w*a.q*a.h*PM[a.k][5]/1000;
 const setVal=(s,v)=>{const el=$(s);if(el&&document.activeElement!==el)el.value=v};
-const TGTS=()=>(S.life?[50]:[]).concat([75,200,300,400,600]);
+const TGTS=()=>COMM()?[]:(S.life?[50]:[]).concat([75,200,300,400,600]);
 const TL=()=>S.tgtMode==="tk"&&S.budget>0?Math.max(1,Math.floor(invertBill(S.budget))):S.target; // target in units (slab limit or taka budget)
 const hasNew=()=>S.apps.some(a=>!a.ex);
 const nmA=a=>appName(a)+(a.q>1?" ×"+dig(a.q):"");
 const hm=h=>{let m=Math.round(h*12)*5;if(h>0&&m<5)m=5;const H=Math.floor(m/60),M=m%60;return S.lang==="bn"?([H?dig(H)+" ঘণ্টা":"",M?dig(M)+" মিনিট":""].filter(Boolean).join(" ")||dig(0)+" মিনিট"):([H?H+" h":"",M?M+" min":""].filter(Boolean).join(" ")||"0 min")};
 
 // ===== BERC tariff (telescopic) =====
-function energy(u){u=Math.max(0,u);if(S.life&&u<=50)return u*S.rl;let tot=0,prev=0;for(let i=0;i<6;i++){tot+=Math.max(0,Math.min(u,TOPS[i])-prev)*S.rs[i];prev=TOPS[i];if(u<=TOPS[i])break}return tot}
+// commercial LT-E (flat, or ToD with a peak share)
+const COMM=()=>S.tar==="E";
+const cR=()=>Object.assign({r:15.36,op:13.82,pk:18.43},S.cr||{});
+const cRate=()=>{const c=cR();if(!S.ctod)return +c.r;const p=Math.min(100,Math.max(0,+S.cpk||0))/100;return c.op*(1-p)+c.pk*p};
+const tarName=()=>COMM()?L("বাণিজ্যিক LT-E","Commercial LT-E"):L("আবাসিক LT-A","Residential LT-A");
+function energy(u){if(COMM())return Math.max(0,u)*cRate();return energyA(u)}
+function energyA(u){u=Math.max(0,u);if(S.life&&u<=50)return u*S.rl;let tot=0,prev=0;for(let i=0;i<6;i++){tot+=Math.max(0,Math.min(u,TOPS[i])-prev)*S.rs[i];prev=TOPS[i];if(u<=TOPS[i])break}return tot}
 const rentT=()=>S.rentOn?(+S.rent||0):0;
 function bill(u){const e=energy(u),d=S.kw*S.dem;return e+d+(e+d)*S.vat/100+rentT()}
-const slabOf=u=>S.life&&u<=50?0:u<=75?1:u<=200?2:u<=300?3:u<=400?4:u<=600?5:6;
-const rateOf=s=>s===0?S.rl:S.rs[s-1];
-const prevRate=s=>s<=1?null:S.rs[s-2];
-const bounds=()=>(S.life?[50]:[]).concat([75,200,300,400,600]);
+const slabOf=u=>COMM()?1:S.life&&u<=50?0:u<=75?1:u<=200?2:u<=300?3:u<=400?4:u<=600?5:6;
+const rateOf=s=>COMM()?cRate():s===0?S.rl:S.rs[s-1];
+const prevRate=s=>COMM()||s<=1?null:S.rs[s-2];
+const bounds=()=>COMM()?[]:(S.life?[50]:[]).concat([75,200,300,400,600]);
 const VF=()=>1+S.vat/100;
-function premOver(u,b){const i=TOPS.indexOf(b);if(i<0||u<=b)return 0;let x=0;for(let j=i+1;j<6;j++){const n=Math.max(0,Math.min(u,TOPS[j])-TOPS[j-1]);x+=n*(S.rs[j]-S.rs[i])}return x*VF()}
+function premOver(u,b){if(COMM())return 0;const i=TOPS.indexOf(b);if(i<0||u<=b)return 0;let x=0;for(let j=i+1;j<6;j++){const n=Math.max(0,Math.min(u,TOPS[j])-TOPS[j-1]);x+=n*(S.rs[j]-S.rs[i])}return x*VF()}
 function rowsBetween(a,b){const out=[];if(b<=a)return out;
+  if(COMM()){const r=cRate();out.push({i:1,n:b-a,r,a:(b-a)*r});return out}
   if(S.life&&b<=50){out.push({i:0,n:b-a,r:S.rl,a:(b-a)*S.rl});return out}
   if(S.life&&a>0&&a<=50&&b>50)out.push({i:-1,n:0,r:0,a:Math.min(a,50)*(S.rs[0]-S.rl)});
   for(let j=0;j<6;j++){const lo=j?TOPS[j-1]:0,hi=TOPS[j],n=Math.max(0,Math.min(b,hi)-Math.max(a,lo));if(n>0)out.push({i:j+1,n,r:S.rs[j],a:n*S.rs[j]})}
@@ -1102,6 +1113,7 @@ function setBig(x){const el=$("#hBig"),to=Math.round(x),from=bigV==null?0:bigV,t
 let view="home",sel=null,F_=null,PL_=null,draft=null,exU=350,VIS=null;
 const VIEWS=["home","rates","calc","sub","solar","equip","brk","load","uses","about"];
 function render(){
+  ["#tarHome","#tarCalc","#tarSet"].forEach(id=>{const el=$(id);if(el)el.innerHTML=tarBar()});
   if(!TGTS().includes(S.target))S.target=300;
   document.documentElement.lang=S.lang;
   $("#lbn").setAttribute("aria-pressed",S.lang==="bn");$("#len").setAttribute("aria-pressed",S.lang==="en");
@@ -1154,7 +1166,7 @@ function renderHome(){
     if(usePlan&&i===pl.j)xs+=`<span class="x" style="background:var(--teal);color:#fff">${t("startTag")}</span>`;
     h+=`<button class="day${c>600?" red":""}${(mk[i]||[]).includes(600)?" r600":""}${ds===todayS?" today":""}${i===sel?" sel":""}" data-day="${i}" style="background:${tint(sb,act?.88:.52)}" aria-label="${dl(d)}"><span class="d">${dig(d.getDate())}</span>${rd.has(ds)?'<span class="dot"></span>':""}${xs}<span class="u">${act?"":"~"}${nf(Math.max(0,c-pc),1)}</span></button>`}
   $("#cal").innerHTML=h;
-  $("#legend").innerHTML=`<span>${t("legRate")}</span>`+[...(S.life?[0]:[]),1,2,3,4,5,6].map(i=>`<span><i class="sw" style="background:${COL[i]}"></i>${sname(i)} ${nf(rateOf(i),2)}</span>`).join("")+
+  $("#legend").innerHTML=`<span>${t("legRate")}</span>`+(COMM()?[1]:[...(S.life?[0]:[]),1,2,3,4,5,6]).map(i=>`<span><i class="sw" style="background:${COL[i]}"></i>${sname(i)} ${nf(rateOf(i),2)}</span>`).join("")+
    `<span><i class="sw" style="background:var(--red);height:5px"></i>${t("legRed")}</span><span><i class="sw" style="outline:3px solid var(--acc);outline-offset:-3px;background:transparent"></i>${t("legToday")}</span>${f.useRead?`<span><i class="sw" style="background:#111;border-radius:50%;width:7px;height:7px"></i>${t("legRead")}</span>`:""}<span>${t("legFc")}</span><span>${t("legX")}</span>`;
   renderDetail(f,pl,path,usePlan);renderPlan(f,pl);renderLedger(end,X);renderModel(f);
   $("#mLgd").innerHTML=[[t("cLike"),"var(--acc)"],[t("cBand"),"rgba(255,90,31,.3)"],...(hasNew()?[[t("cBase"),"var(--mut)"]]:[]),...(pl.st==="cut"?[[t("cPlan"),"var(--teal)"]]:[]),[(tkMode?t("cBud"):t("cTgt"))+" "+(tkMode?tk(S.budget):nf(L)),"var(--ink)"],[t("c600"),"var(--red)"]].map(([a,c])=>`<span><i style="background:${c}"></i>${a}</span>`).join("");
@@ -1179,10 +1191,10 @@ function renderDetail(f,pl,path,usePlan){
   const cost=(energy(c)-energy(pc))*VF(),pr=prevRate(s),r=rateOf(s),dayX=pr==null?0:Math.max(0,(energy(c)-energy(pc))-u*pr)*VF();
   let ex="";
   if(c>TL()){const sx=slabExtra(TL(),c);ex+=`<span>${t("dSlabX",{u:nf(TL())})}</span><span style="color:var(--acc)">+${tk(sx.x)}</span>`}
-  if(c>400)ex+=`<span>${t("d400")}</span><span style="color:var(--s5)">+${tk(premOver(c,400))}</span>`;
-  if(c>600)ex+=`<span>${t("d600")}</span><span style="color:var(--red)">+${tk(premOver(c,600))}</span>`;
+  if(!COMM()&&c>400)ex+=`<span>${t("d400")}</span><span style="color:var(--s5)">+${tk(premOver(c,400))}</span>`;
+  if(!COMM()&&c>600)ex+=`<span>${t("d600")}</span><span style="color:var(--red)">+${tk(premOver(c,600))}</span>`;
   if(usePlan&&i>=pl.j)ex+=`<span>${t("dCut")}</span><span style="color:var(--teal)">−${nf(pl.cut[i],1)} ${t("units")}</span>`;
-  const pB=[400,600].filter(b=>f.cross[b].idx[0]<N).map(b=>`<span>${t("dP",{b:nf(b)})}</span><span>${nf(f.cross[b].idx.filter(k=>k<=i).length/f.M*100)}%</span>`).join("");
+  const pB=[400,600].filter(b=>f.cross[b]&&f.cross[b].idx[0]<N).map(b=>`<span>${t("dP",{b:nf(b)})}</span><span>${nf(f.cross[b].idx.filter(k=>k<=i).length/f.M*100)}%</span>`).join("");
   const tg=act?["var(--ink)","var(--bg)",t("dAct")]:usePlan?["var(--teal)","#fff",t("dPl")]:["var(--card2)","var(--ink)",t("dFc")];
   $("#detail").innerHTML=`<div class="chead"><h2>${dl(d)}, ${WDL[S.lang][d.getDay()]}</h2><span class="tag" style="background:${tg[0]};color:${tg[1]}">${tg[2]}</span></div>
   <div class="dt"><span>${t("dCum")}</span><span>${nf(c)} ${t("units")}${act||usePlan?"":` <span class="xs mut">(${nf(f.p10[i])}–${nf(f.p90[i])})</span>`}</span>
@@ -1226,7 +1238,7 @@ function renderLedger(end,X){
   $("#ledT").textContent=t("led");$("#ledHelp").textContent=X?t("ledHelp",{L:nf(TL()),s:sname(X.s0),r:rt(X.r0)}):"";
   if(!X||!X.rows.length){$("#ledger").innerHTML=`<p class="sm mut">${t("ledNone")}</p>`;return}
   $("#ledger").innerHTML=X.rows.map(r=>r.i<0?`<div><span>${t("lifeLoss")}</span><b class="v">+${tk(r.x*VF())}</b></div>`:`<div style="border-left:6px solid ${r.i===6?"var(--red)":COL[r.i]}"><span><b>${sname(r.i)}</b><br><span class="xs mut">${t("ledRow",{n:nf1(r.n),r1:nf(r.r,2),r0:nf(X.r0,2)})}</span></span><b class="v" style="${r.i===6?"color:var(--red)":""}">+${tk(r.x*VF())}</b></div>`).join("")+
-   `<div class="tot"><b>${t("ledTot")}</b><b class="v" style="color:#ff8a57">+${tk(X.x)}</b></div>`+[400,600].filter(b=>end>b&&b>=TL()).map(b=>`<div style="border-style:dashed"><span class="sm">${t("ledB",{b:nf(b)})}</span><b class="v" style="font-size:16px">+${tk(premOver(end,b))}</b></div>`).join("");
+   `<div class="tot"><b>${t("ledTot")}</b><b class="v" style="color:#ff8a57">+${tk(X.x)}</b></div>`+[400,600].filter(b=>!COMM()&&end>b&&b>=TL()).map(b=>`<div style="border-style:dashed"><span class="sm">${t("ledB",{b:nf(b)})}</span><b class="v" style="font-size:16px">+${tk(premOver(end,b))}</b></div>`).join("");
 }
 function renderModel(f){
   let mr=f.useRead?f.methods.map(m=>`<tr><td>${t(m.k)}</td><td class="n">${nf(m.r,1)}</td><td class="n">${m.err==null?"–":nf(m.err*100)+"%"}</td><td class="n">${nf(m.w*100)}%</td></tr>`).join(""):`<tr><td>${t("base")}</td><td class="n">${nf(f.prior,1)}</td><td class="n">–</td><td class="n">–</td></tr>`;
@@ -1277,7 +1289,9 @@ function hoverPlan(e){const pl=PL_,f=F_,h=GP,svg=$("#pChart");if(!h||!pl||pl.st!
   tip($("#pFig"),`<b>${dl(addD(f.st,k))}</b><div><i style="background:var(--acc)"></i>${t("plNeed")}: ${nf(o.need,1)}</div><div><i style="background:var(--teal)"></i>${t("plCap")}: ${nf(o.cap,1)}</div>`,h.x(k),h.y(o.need))}
 
 // ===== rates page =====
-function renderRates(){
+function renderRates(){const sv=S.tar,sd=S.dem;if(sv==="E")S.dem=(S.demT&&S.demT.A)||42;S.tar="A";try{renderRatesA()}finally{S.tar=sv;S.dem=sd}
+  const c=cR();$("#rtComm").innerHTML=`<h2>${L("বাণিজ্যিক ও অফিস (LT-E) রেট","Commercial & office (LT-E) rates")}</h2><p class="xs mut" style="margin-top:4px">${L("দোকান, অফিস, শোরুম, রেস্টুরেন্ট ইত্যাদি। এখানে স্ল্যাব নেই — সব ইউনিট একই রেটে কাটে।","Shops, offices, showrooms, restaurants and similar. No slabs here — every unit is charged at the same rate.")}</p><div class="scroll" style="margin-top:10px"><table class="rtab"><thead><tr><th>${L("মিটারের ধরন","Meter type")}</th><th class="n">${L("টাকা/ইউনিট","Tk/unit")}</th></tr></thead><tbody><tr><td>${L("ফ্ল্যাট রেট (সাধারণ মিটার)","Flat rate (single-rate meter)")}</td><td class="n"><b>${rt(c.r)}</b></td></tr><tr><td>${L("অফ-পিক সময় (TOD মিটার)","Off-peak (TOD meter)")}</td><td class="n"><b>${rt(c.op)}</b></td></tr><tr><td>${L("পিক সময়, সন্ধ্যা ৫টা–রাত ১১টা (TOD মিটার)","Peak, 5 pm–11 pm (TOD meter)")}</td><td class="n"><b>${rt(c.pk)}</b></td></tr><tr><td>${L("ডিমান্ড চার্জ","Demand charge")}</td><td class="n"><b>${nf(S.demT&&S.demT.E||90)} ${L("টাকা/kW","Tk/kW")}</b></td></tr></tbody></table></div><p class="sm" style="margin-top:10px">${L(`উদাহরণ: ৩০০ ইউনিট × ${rt(c.r)} = ${tk(300*c.r)} এনার্জি চার্জ, সাথে ডিমান্ড চার্জ আর ৫% ভ্যাট।`,`Example: 300 units × ${rt(c.r)} = ${tk(300*c.r)} energy charge, plus demand charge and 5% VAT.`)}</p><div style="margin-top:10px"><button class="pri" data-tar="E" data-tgo="calc">${L("🏪 বাণিজ্যিক বিল হিসাব করুন","🏪 Calculate a commercial bill")}</button></div><p class="xs mut" style="margin-top:8px">${L("BERC, জুন ২০২৬ বিল মাস থেকে। পিক সময় স্থানীয় বিতরণ কোম্পানির নিয়মে সামান্য আলাদা হতে পারে।","BERC, from the June 2026 bill month. Peak hours can differ slightly by distribution company.")}</p>`}
+function renderRatesA(){
   $("#rtTable").innerHTML=`<thead><tr><th>${t("thSlab")}</th><th>${t("thUnits")}</th><th class="n">${t("thNew")}</th><th class="n">${t("thOld")}</th><th class="n">${t("thUp")}</th></tr></thead><tbody>`+
    [0,1,2,3,4,5,6].map(i=>{const nw=rateOf(i),od=OLD[i],up=(nw/od-1)*100;return`<tr class="${i===5?"hi":""}"><td><i class="sw" style="background:${COL[i]}"></i><b>${i===0?t("lifeline"):t("step")+" "+dig(i)}</b></td><td>${dig(RANGE[i])}</td><td class="n"><b>${rt(nw)}</b></td><td class="n mut">${rt(od)}</td><td class="n ${up>.5?"up":"mut"}">${up>.5?"+"+nf(up)+"%":"—"}</td></tr>`}).join("")+`</tbody>`;
   $("#w4").textContent=nf(400);$("#wallP").textContent=t("wall",{a:rt(S.rs[3]),b:rt(S.rs[4]),p:nf((S.rs[4]/S.rs[3]-1)*100)});
@@ -1314,7 +1328,9 @@ function renderLoad(){
     <div style="grid-column:1/-1;text-align:right"><button data-rm="${i}">${t("del")}</button></div></div>`).join(""):`<p class="sm mut" style="margin-top:6px">${t("noApps")}</p>`;
   setVal("#appFrom",D.appFrom);$("#appFrom").min=F(cycle().st);$("#appFrom").max=F(cycle().en);
   setVal("#sKw",S.kw);setVal("#sDem",S.dem);setVal("#sRent",S.rent);$("#sRentOn").checked=!!S.rentOn;setVal("#sVat",S.vat);$("#sLife").checked=S.life;
-  $("#rateIn").innerHTML=[0,1,2,3,4,5,6].map(i=>`<div><label for="r${i}">${sname(i)}</label><input type="number" step="0.01" id="r${i}" data-r="${i}" value="${rateOf(i)}"></div>`).join("");
+  $("#sLife").closest("label").hidden=COMM();
+  if(COMM()){const c=cR();$("#rateIn").innerHTML=[["r",L("ফ্ল্যাট রেট","Flat rate")],["op",L("অফ-পিক রেট","Off-peak rate")],["pk",L("পিক রেট","Peak rate")]].map(([k,n])=>`<div><label for="cr_${k}">${n}</label><input type="number" step="0.01" id="cr_${k}" data-cr="${k}" value="${c[k]}"></div>`).join("")}
+  else $("#rateIn").innerHTML=[0,1,2,3,4,5,6].map(i=>`<div><label for="r${i}">${sname(i)}</label><input type="number" step="0.01" id="r${i}" data-r="${i}" value="${rateOf(i)}"></div>`).join("");
   preview();
 }
 function preview(){const D=draft,f=forecast(D.apps,D.appFrom,300),exK=D.apps.filter(a=>a.ex).reduce((q,a)=>q+kwhDay(a),0);
@@ -2104,7 +2120,7 @@ function ebBill(U,W0=0){const e=energy(U),d=S.kw*S.dem,r=rentT(),pr=e+d+r,v=(e+d
  return `<div class="eb">
  <div class="eb-h"><svg class="eb-art" viewBox="0 0 460 110" aria-hidden="true"><g fill="rgba(255,255,255,.16)"><rect x="150" y="52" width="34" height="58"/><rect x="190" y="30" width="30" height="80"/><rect x="226" y="62" width="36" height="48"/><rect x="268" y="18" width="30" height="92"/><rect x="304" y="44" width="34" height="66"/><rect x="344" y="58" width="24" height="52"/></g><g stroke="rgba(255,255,255,.75)" stroke-width="2.4" fill="none"><path d="M410 108 L424 12 L438 108 M414 80h20 M417 58h14 M420 36h8 M400 28h48 M404 44h40"/><path d="M118 30 Q260 6 400 28 M120 44 Q262 22 404 44" stroke-width="1.4" stroke="rgba(255,255,255,.5)"/></g></svg>
   <svg class="eb-bulb" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#ffd23f" stroke-width="3.4" stroke-linecap="round"><path d="M32 3v7M10 12l5 5M54 12l-5 5M3 31h7M54 31h7"/></g><circle cx="32" cy="31" r="15" fill="#ffd94f"/><path d="M25 44h14v6H25zM26 52h12v4H26z" fill="#e8eef7"/></svg>
-  <div><div class="eb-t">${L('বিদ্যুৎ বিল','Electricity bill')}</div><div class="eb-s">${L('নির্ভরযোগ্য বিদ্যুৎ, আলোকিত বাংলাদেশ','Reliable power, a brighter Bangladesh')}</div><span class="eb-tag">${L('আনুমানিক','Estimate')} · ${nf(U,1)} ${L('ইউনিট','units')}</span></div></div>
+  <div><div class="eb-t">${L('বিদ্যুৎ বিল','Electricity bill')}</div><div class="eb-s">${L('নির্ভরযোগ্য বিদ্যুৎ, আলোকিত বাংলাদেশ','Reliable power, a brighter Bangladesh')}</div><span class="eb-tag">${L('আনুমানিক','Estimate')} · ${nf(U,1)} ${L('ইউনিট','units')} · ${tarName()}</span></div></div>
  <div class="eb-g"><div class="eb-c"><div class="eb-ch">${L('চলতি মাসের বিল','This month\'s bill')}</div>
   ${row(L('ব্যবহৃত ইউনিটের মূল্য','Energy charge'),e)}<div class="eb-r eb-kw"><span>${L('ডিমান্ড চার্জ','Demand charge')}<small>${L('অনুমোদিত লোড','Sanctioned load')} <input type="number" id="ebKw" min="0.5" step="0.5" inputmode="decimal" value="${S.kw}" aria-label="kW"> kW × ${nf(S.dem)} ${L('টাকা','Tk')}</small></span><b>${f(d)}</b></div><label class="eb-r eb-rent"><span><input type="checkbox" id="ebRent"${S.rentOn?' checked':''}> ${L('মিটার ভাড়া যোগ করুন','Add meter rent')} <small>(${nf(+S.rent||0)} ${L('টাকা','Tk')})</small></span><b>${r?f(r):'—'}</b></label>${row(L('প্রিন্সিপাল টাকা','Principal'),pr,'b')}${row(L(`ভ্যাট টাকা (${nf(S.vat)}%)`,`VAT (${S.vat}%)`),v)}
   <div class="eb-tot"><span>${L('মাসিক মোট বিল','Monthly total')}</span><b>৳ ${f(tot)}</b></div>
@@ -2139,6 +2155,17 @@ function renderCalc(){const{H,W,D,U,n}=calcTotals();
   $("#lcFoot").innerHTML=H.length?`<div class="pv">${t("lcFoot",{w:nf(W),u:nf(U)})}<br><b>${t("lcFootB",{b:tk(B)})}</b></div><button class="pri" id="lcUse2">${t("lcUse")}</button>`:`<div class="pv mut">${t("lcFootNone")}</div>`;
 }
 // ===== navigation =====
+const asRes=f=>function(...a){if(RES_HOLD)return f.apply(this,a);const sv=S.tar,sd=S.dem;RES_HOLD={tar:sv,dem:sd};if(sv==="E")S.dem=(S.demT&&S.demT.A)||42;S.tar="A";try{return f.apply(this,a)}finally{S.tar=sv;S.dem=sd;RES_HOLD=null}};
+smEngine=asRes(smEngine);smUpdate=asRes(smUpdate);smRender=asRes(smRender);smcCard=asRes(smcCard);smcAnswer=asRes(smcAnswer);smcWelcome=asRes(smcWelcome);smcCalc=asRes(smcCalc);
+function tarBar(){const c=COMM();return `<div class="tb-row"><span class="tb-l">${L("গ্রাহক শ্রেণি","Tariff")}</span><div class="seg" role="group"><button type="button" data-tar="A" aria-pressed="${!c}">🏠 ${L("আবাসিক","Residential")}</button><button type="button" data-tar="E" aria-pressed="${c}">🏪 ${L("বাণিজ্যিক","Commercial")}</button></div></div>`+
+ (c?`<div class="tb-row tb-sub"><div class="seg" role="group"><button type="button" data-tod="0" aria-pressed="${!S.ctod}">${L("ফ্ল্যাট","Flat")} ${rt(cR().r)}</button><button type="button" data-tod="1" aria-pressed="${!!S.ctod}">${L("পিক/অফ-পিক (TOD)","Peak/off-peak (TOD)")}</button></div>${S.ctod?`<label class="tb-pk">${L("পিক সময়ে ব্যবহার","Used at peak")} <input type="number" class="tarPk" min="0" max="100" step="5" value="${+S.cpk||0}" aria-label="peak %">% → ${rt(cRate())}</label>`:""}</div><p class="xs mut tb-n">${L("বাণিজ্যিক ট্যারিফে স্ল্যাব নেই — সব ইউনিট একই রেটে। ডিমান্ড চার্জ ৯০ টাকা/kW।","Commercial has no slabs — every unit at one rate. Demand charge 90 Tk/kW.")}</p>`:"")}
+function setTar(k){if(k!=="A"&&k!=="E"||k===S.tar)return;S.demT=Object.assign({A:42,E:90},S.demT);S.demT[S.tar]=S.dem;S.tar=k;S.dem=S.demT[k];
+  if(k==="E"){if(S.tgtMode!=="tk"){S.tgtMode="tk";S._tb=S.budget;const f=F_;S.budget=f&&f.ok?Math.max(500,Math.ceil(bill(f.p50[f.N-1])*1.1/100)*100):5000}}
+  else if(S._tb!=null){S.tgtMode="slab";S.budget=S._tb;S._tb=null}
+  S.planFrom=null;save();render()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tar]");if(b){setTar(b.dataset.tar);if(b.dataset.tgo)go(b.dataset.tgo);return}
+  const d=e.target.closest("[data-tod]");if(d){S.ctod=d.dataset.tod==="1";save();render()}});
+document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("tarPk")){S.cpk=Math.min(100,Math.max(0,+e.target.value||0));save();render()}});
 function go(v,fromHash){if(!VIEWS.includes(v))v="home";
   if(v==="load"&&view!=="load"){const c=cycle();draft={apps:S.apps.map(a=>({...a})),appFrom:inCyc(S.appFrom)?S.appFrom:(inCyc(todayS)?todayS:F(c.st))}}
   view=v;
@@ -2216,7 +2243,8 @@ $("#apList").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("#apList").addEventListener("change",e=>{const el=e.target;if(el.dataset.f){const a=draft.apps[+el.dataset.i];a[el.dataset.f]=Math.max(0,+el.value||0);if(el.dataset.f==="h")a.h=Math.min(24,a.h);renderLoad()}});
 $("#appFrom").onchange=e=>{if(e.target.value){draft.appFrom=e.target.value;preview()}};
 $("#setBox").addEventListener("change",e=>{const el=e.target;
-  if(el.id==="sKw")S.kw=Math.max(0,+el.value||0);if(el.id==="sDem")S.dem=+el.value||0;if(el.id==="sRent")S.rent=+el.value||0;if(el.id==="sRentOn")S.rentOn=el.checked;if(el.id==="sVat")S.vat=+el.value||0;if(el.id==="sLife")S.life=el.checked;
+  if(el.id==="sKw")S.kw=Math.max(0,+el.value||0);if(el.id==="sDem"){S.dem=+el.value||0;S.demT=Object.assign({A:42,E:90},S.demT,{[S.tar]:S.dem})}if(el.id==="sRent")S.rent=+el.value||0;if(el.id==="sRentOn")S.rentOn=el.checked;if(el.id==="sVat")S.vat=+el.value||0;if(el.id==="sLife")S.life=el.checked;
+  if(el.dataset.cr!=null){const v=+el.value;if(v>0){S.cr=Object.assign(cR(),{[el.dataset.cr]:v})}}
   if(el.dataset.r!=null){const i=+el.dataset.r,v=+el.value;if(v>0){if(i)S.rs[i-1]=v;else S.rl=v}}save();preview()});
 // rates page
 $("#exR").addEventListener("input",e=>{exU=+e.target.value;renderRates()});
