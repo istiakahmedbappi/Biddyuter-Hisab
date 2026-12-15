@@ -49,7 +49,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle -p android --no-daemon bundleRelease assembleDebug
+        run: gradle -p android --no-daemon bundleRelease assembleDebug assembleLite
 
       - uses: actions/upload-artifact@v4
         with:
@@ -57,17 +57,19 @@ jobs:
           path: |
             android/app/build/outputs/bundle/release/*.aab
             android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/apk/lite/*.apk
 
       - name: Publish the APK to the apk branch
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p "$RUNNER_TEMP/apk"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/bidyuter-hisab.apk"
+          cp android/app/build/outputs/apk/lite/app-lite.apk "$RUNNER_TEMP/apk/bidyuter-hisab-lite.apk"
           cp android/app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/apk/bidyuter-hisab-release.aab"
           cd "$RUNNER_TEMP/apk"
           git init -q -b apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add bidyuter-hisab.apk bidyuter-hisab-release.aab
+          git add bidyuter-hisab.apk bidyuter-hisab-lite.apk bidyuter-hisab-release.aab
           git commit -q -m "APK build ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk

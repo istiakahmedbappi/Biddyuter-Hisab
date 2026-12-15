@@ -39,6 +39,15 @@ android {
             minifyEnabled false
             if (ks) signingConfig signingConfigs.release
         }
+        // small APK for sharing by link (Google Drive / Facebook)
+        lite {
+            initWith release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
     }
 
     compileOptions {
