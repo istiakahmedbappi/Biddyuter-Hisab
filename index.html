@@ -404,7 +404,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 .bk-kv div{background:var(--card2);border-radius:12px;padding:10px 12px}
 .bk-kv span{display:block;font-size:13px;color:var(--mut)}
 .bk-kv strong{font-weight:800;font-size:clamp(19px,3vw,24px);white-space:nowrap}
-.bk-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:14px;margin:8px 6px 0 0}
+.bk-tag{display:inline-block;padding:4px 10px;border-radius:14px;font-weight:600;font-size:14px;margin:8px 6px 0 0}
 .bk-ok{background:#dff3e7;color:#11663a}.bk-warn{background:#ffe8e8;color:#a5161c}.bk-inf{background:#fff3c4;color:#6b5200}
 .bk-short{margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);font-size:15px}
 #vBrk details{margin-top:14px}#vBrk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -1976,7 +1976,9 @@ const PRE=[['এলইডি বাতি',10,.9,0,1],['টিউব লাই�
  ['ফ্রিজ',250,.8,1,1],['ইস্ত্রি',1000,1,0,0],['রাইস কুকার',700,1,0,0],['মাইক্রোওয়েভ (ইনপুট)',1500,.95,0,0],
  ['ইন্ডাকশন চুলা',2000,.98,0,0],['গিজার',2000,1,0,1],['ওয়াশিং মেশিন',500,.8,1,0],
  ['পানির পাম্প ০.৫ HP (ইনপুট)',550,.8,1,1],['পানির পাম্প ১ HP (ইনপুট)',1000,.8,1,1],
- ['এসি ১ টন (সর্বোচ্চ)',1300,.9,1,1],['এসি ১.৫ টন (সর্বোচ্চ)',1900,.9,1,1],['এসি ২ টন (সর্বোচ্চ)',2500,.9,1,1],['অন্য যন্ত্র',500,1,0,0]];
+ ['এসি ১ টন (সর্বোচ্চ)',1300,.9,1,1],['এসি ১.৫ টন (সর্বোচ্চ)',1900,.9,1,1],['এসি ২ টন (সর্বোচ্চ)',2500,.9,1,1],['অন্য যন্ত্র',500,1,0,0],
+ ['বড় মোটর/পাম্প (ইনপুট)',3000,.8,1,1],['ওয়েল্ডিং মেশিন (ইনপুট)',5000,.7,2,1]];
+// p[3]: 1 = motor (C curve), 2 = welding (D curve)
 const MCB=[6,10,16,20,25,32,40,50,63,80,100,125],SZ=[1.5,2.5,4,6,10,16,25,35,50,70,95];
 const IZ={B1:{2:[17.5,24,32,41,57,76,101,125,151,192,232],3:[15.5,21,28,36,50,68,89,110,134,171,207]},
  C:{2:[19.5,27,36,46,63,85,112,138,168,213,258],3:[17.5,24,32,41,57,76,96,119,144,184,223]},
@@ -1998,17 +2000,17 @@ function renderRows(){g('bkRows').innerHTML=rows.map((r,i)=>`<div class="bk-row"
  <button class="bk-x" data-bdel="${i}" aria-label="মুছুন">×</button></div>`).join('')||'<p class="bk-note">কোনো যন্ত্র নেই। নিচের তালিকা থেকে যোগ করুন।</p>'}
 function calc1(){try{localStorage.setItem('sesbd_rows',JSON.stringify(rows))}catch(e){}
  const V=230,len=+g('bkLen1').value||1,kt=KT[g('bkTmp1').value],met=g('bkMet1').value,wet=g('bkWet').checked;
- let ibC=0,ibN=0,W=0,motor=false,kwx=0;
- rows.forEach(r=>{const p=PRE[r.p],w=(+r.w||0)*(+r.q||1),ib=w/(V*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true;kwx+=w/1000*(p[3]?7:6)});
+ let ibC=0,ibN=0,W=0,motor=false,weld=false,kwx=0;
+ rows.forEach(r=>{const p=PRE[r.p],w=(+r.w||0)*(+r.q||1),ib=w/(V*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true;if(p[3]===2)weld=true;kwx+=w/1000*(p[3]?7:6)});
  if(!W){g('bkR1').innerHTML='<div class="card"><h2>যন্ত্র যোগ করুন</h2></div>';return}
  const Ib=ibC+ibN,Id=ibN+1.25*ibC,In=MCB.find(m=>m>=Id-1e-9)||null;
  if(!In){g('bkR1').innerHTML='<div class="card"><h2>লোড অনেক বেশি</h2><p>একটি সার্কিটে এত লোড দেওয়া যাবে না, কয়েকটি সার্কিটে ভাগ করুন।</p></div>';return}
- const curve=motor?'C':'B',cb=pickCable(In,Ib,met,2,kt,len,3,V,false),big=In>20,kq=MCB.find(m=>m>=kwx-1e-9);
+ const curve=weld?'D':motor?'C':'B',cb=pickCable(In,Ib,met,2,kt,len,3,V,false),big=In>20,kq=MCB.find(m=>m>=kwx-1e-9);
  g('bkR1').innerHTML=`<div class="card"><h2>আপনার সার্কিটের জন্য</h2>${cb?vis(In,curve,cb.A):''}
   <div class="bk-kv"><div><span>ব্রেকার</span><strong>${BN(In)} A ${curve}-টাইপ</strong></div><div><span>ন্যূনতম তার</span><strong>${cb?BN(cb.A)+' rm':'—'}</strong></div>
   <div><span>মোট লোড</span><strong>${BN(W)} W</strong></div><div><span>চলতি কারেন্ট</span><strong>${f1(Ib)} A</strong></div></div>
-  <div>${wet?'<span class="bk-tag bk-warn">সাথে ৩০ mA আরসিসিবি লাগবে</span>':''}${motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${big?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}${cb?`<span class="bk-tag bk-ok">ভোল্টেজ ড্রপ ${f1(cb.vp)}%</span>`:'<span class="bk-tag bk-warn">দৈর্ঘ্য অনেক বেশি, সার্কিট ভাগ করুন বা বড় তার নিন</span>'}</div>
-  <div class="bk-short">সহজ নিয়মে: কিলোওয়াট × ${motor?'৭ (মোটর আছে)':'৬'} ≈ ${f1(kwx)} A${kq?`, তার ঠিক ওপরের সাইজ ${BN(kq)} A`:''}।</div>
+  <div>${wet?'<span class="bk-tag bk-warn">সাথে ৩০ mA আরসিসিবি লাগবে</span>':''}${weld?'<span class="bk-tag bk-inf">ওয়েল্ডিং মেশিন আছে, তাই D-টাইপ</span>':motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${big?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}${cb?`<span class="bk-tag bk-ok">ভোল্টেজ ড্রপ ${f1(cb.vp)}%</span>`:'<span class="bk-tag bk-warn">দৈর্ঘ্য অনেক বেশি, সার্কিট ভাগ করুন বা বড় তার নিন</span>'}</div>
+  <div class="bk-short"${weld?' hidden':''}>সহজ নিয়মে: কিলোওয়াট × ${motor?'৭ (মোটর আছে)':'৬'} ≈ ${f1(kwx)} A${kq?`, তার ঠিক ওপরের সাইজ ${BN(kq)} A`:''}।</div>
   <details><summary>কীভাবে হিসাব হলো</summary><ol class="bk-st"><li>কারেন্ট = ওয়াট ÷ (২৩০ × পাওয়ার ফ্যাক্টর) = ${f1(Ib)} A</li><li>৩ ঘণ্টার বেশি চলা লোডে ×১.২৫ (IEEE/NEC) = ${f1(Id)} A</li><li>IEC 60898-1 এর ঠিক ওপরের সাইজ = ${BN(In)} A</li>
   <li>BNBC অনুযায়ী ন্যূনতম তার ${bnbcMin(In)?BN(bnbcMin(In)):'—'} বর্গমিমি; IEC তাপমাত্রা সংশোধন ×${BN(kt)}${cb?`, তারের ক্ষমতা ${f1(cb.iz)} A ≥ ${BN(In)} A`:''}</li><li>${BN(len)} মিটার দৈর্ঘ্যে ভোল্টেজ ড্রপ ৩% এর মধ্যে রাখা হয়েছে</li></ol></details></div>`}
 function calc2(){const kw=+g('bkKw').value||0,df=+g('bkDf').value,ph=+g('bkPh').value,pf=+g('bkPf').value,len=+g('bkLen2').value||1,met=g('bkMet2').value,kt=KT[g('bkTmp2').value],vd=+g('bkVd').value;
@@ -2037,8 +2039,8 @@ const cm=g('bkcMsgs'),av=()=>{const i=document.querySelector('.brand img.logo,.b
 function say(html,who,wide){const d=document.createElement('div');d.className='sc-m '+(who||'b');d.innerHTML=(who==='u'?'':`<img class="av" src="${av()}" alt="">`)+`<div class="sc-b${wide?' wide':''}">${html}</div>`;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
 function chips(l){g('bkcChips').innerHTML=l.map(v=>`<button type="button" data-bc="${v}">${v}</button>`).join('')}
 const EX=['এসি ১.৫ টনে কোন ব্রেকার আর তার?','গিজারে কত মোটা তার লাগবে?','৩টা ফ্যান আর ৫টা লাইটে কোন ব্রেকার?','পুরো বাসা ৮ কিলোওয়াট মেইন','B আর C টাইপ ব্রেকারের পার্থক্য কী?','আরসিসিবি কেন লাগে?','rm মানে কী?'];
-const BQ=[...EX,'বাথরুমের সার্কিটে কী লাগবে?','১২৫% নিয়ম কী?','ভোল্টেজ ড্রপ কী?','তামা না অ্যালুমিনিয়াম তার?','পাম্প ১ HP হলে?','ইস্ত্রি আর রাইস কুকার এক সার্কিটে?','২০০০ ওয়াট যন্ত্রে কোন ব্রেকার?','৩ ফেজ হলে মেইন ব্রেকার কত?','সকেটের জন্য কত মোটা তার?'];
-const KW=[[/এসি|এ\.সি|\bac\b|air ?con/,'ac'],[/গিজার|গীজার|geyser|water heater/,10],[/ইস্ত্রি|iron/,6],[/রাইস|rice/,7],[/মাইক্রো|ওভেন|oven|micro/,8],[/ইন্ডাকশন|চুলা|induction|cooker\b/,9],[/ফ্রিজ|ফ্রিজার|fridge|freez|refrig/,5],[/ওয়াশিং|ওয়াশিং|washing|washer/,11],[/পাম্প|মোটর|pump|motor/,'pump'],[/ফ্যান|পাখা|fan/,2],[/টিউব|tube/,1],[/লাইট|বাতি|বাল্ব|এলইডি|light|bulb|led/,0],[/টিভি|tv\b|television/,3],[/কম্পিউটার|পিসি|computer|\bpc\b|laptop|ল্যাপটপ/,4],[/অন্য যন্ত্র|other/,17]];
+const BQ=[...EX,'বাথরুমের সার্কিটে কী লাগবে?','১২৫% নিয়ম কী?','ভোল্টেজ ড্রপ কী?','তামা না অ্যালুমিনিয়াম তার?','পাম্প ১ HP হলে?','মোটর ৫ HP হলে?','মোটর ৫ HP ৩ ফেজ','ওয়েল্ডিং মেশিনে কোন ব্রেকার?','ইস্ত্রি আর রাইস কুকার এক সার্কিটে?','২০০০ ওয়াট যন্ত্রে কোন ব্রেকার?','৩ ফেজ হলে মেইন ব্রেকার কত?','সকেটের জন্য কত মোটা তার?'];
+const KW=[[/এসি|এ\.সি|\bac\b|air ?con/,'ac'],[/গিজার|গীজার|geyser|water heater/,10],[/ইস্ত্রি|iron/,6],[/রাইস|rice/,7],[/মাইক্রো|ওভেন|oven|micro/,8],[/ইন্ডাকশন|চুলা|induction|cooker\b/,9],[/ফ্রিজ|ফ্রিজার|fridge|freez|refrig/,5],[/ওয়াশিং|ওয়াশিং|washing|washer/,11],[/ও(?:\u09DF|\u09AF\u09BC)েল্ড|ঝালাই|weld/,'weld'],[/পাম্প|মোটর|সাবমার|pump|motor|submers|\d\s*(hp\b|এইচ ?পি|হর্স|অশ্ব|horse)/,'pump'],[/ফ্যান|পাখা|fan/,2],[/টিউব|tube/,1],[/লাইট|বাতি|বাল্ব|এলইডি|light|bulb|led/,0],[/টিভি|tv\b|television/,3],[/কম্পিউটার|পিসি|computer|\bpc\b|laptop|ল্যাপটপ/,4],[/অন্য যন্ত্র|other/,17]];
 function parse(raw){let s=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().replace(/(\d),(?=\d)/g,'$1');
  const o={items:[],len:null,wet:/বাথরুম|বাথ|টয়লেট|টয়লেট|রান্নাঘর|কিচেন|ভেজা|wet|bath|kitchen|toilet/.test(s),main:/মেইন|main|পুরো বাসা|পুরো বাড়ি|সার্ভিস|service|whole|ডিবি|db box/.test(s),three:/৩ ?ফেজ|3 ?phase|three ?phase|থ্রি ?ফেজ|তিন ফেজ/.test(s.replace(/[০-৯]/g,''))||/\b3\s*(ফেজ|phase)/.test(s)};
  const lm=s.match(/(\d+(\.\d+)?)\s*(মিটার|meter|metre|mtr|m\b)/);if(lm){o.len=+lm[1];s=s.replace(lm[0],' ')}
@@ -2047,19 +2049,27 @@ function parse(raw){let s=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭�
  if(!o.kw){const w=s.match(/(\d+(\.\d+)?)\s*(w\b|watt|ওয়াট|ওয়াট|ওয়াট)/);if(w)o.watts=+w[1]}
  s.split(/,|\+|\sএবং\s|\sআর\s|\sও\s|\sand\s|&|\n|।/).forEach(seg=>{seg=seg.trim();if(!seg)return;
   for(const[re,idx]of KW){if(!re.test(seg))continue;let p=idx;
-   if(idx==='ac'){const t=seg.match(/(\d+(\.\d+)?)\s*(টন|ton)/);const tn=t?+t[1]:1.5;p=tn<=1.1?14:tn<=1.6?15:16}
-   if(idx==='pump'){const h=seg.match(/(\d+(\.\d+)?)\s*(hp|এইচপি|হর্স)/);p=h&&+h[1]<=0.6?12:13}
-   let q=1;const qm=seg.replace(/(\d+(\.\d+)?)\s*(টন|ton|hp|এইচপি|w\b|watt|ওয়াট|ওয়াট|kw|কিলোওয়াট)/g,'').match(/(\d+)\s*(টি|টা|খানা|x|×|pcs|piece)?/);if(qm&&+qm[1]>0&&+qm[1]<=60)q=+qm[1];
-   const ww=seg.match(/(\d+(\.\d+)?)\s*(w\b|watt|ওয়াট|ওয়াট)/);
-   o.items.push({p,w:ww?+ww[1]:PRE[p][1],q});break}});
- if(!o.items.length&&o.watts&&!o.main)o.items.push({p:17,w:o.watts,q:1});
+   const it={},ww=seg.match(/(\d+(\.\d+)?)\s*(w\b|watt|ও(?:\u09DF|\u09AF\u09BC)াট)/),kk=seg.match(/(\d+(\.\d+)?)\s*(kw\b|কিলোও(?:\u09DF|\u09AF\u09BC)াট|কিলোও(?:\u09DF|\u09AF\u09BC)াট|kilo ?watt|কেডব্লিউ)/);
+   let w=ww?+ww[1]:kk?+kk[1]*1000:0;
+   if(idx==='ac'){const t=seg.match(/(\d+(\.\d+)?)\s*(টন|ton)/),tn=t?+t[1]:1.5;p=tn<=1.1?14:tn<=1.6?15:16;
+    if(tn>2){it.n=`এসি ${BN(tn)} টন (সর্বোচ্চ)`;it.d=`এসি ${tn} টন`;if(!w)w=Math.round(tn*1250)}}
+   if(idx==='pump'){const h=seg.match(/(\d+(\.\d+)?)\s*(hp|এইচ ?পি|হর্স|অশ্ব|horse)/),hp=h?+h[1]:(kk&&!ww?+kk[1]/.746:0);
+    // input watts = 1000 per HP, the same ratio as the 1 HP preset; a motor's kW rating is shaft output
+    if(hp){p=hp<=.6?12:hp<=1.05?13:18;if(!ww)w=p===18?Math.round(hp*1000):PRE[p][1];
+     if(p===18){it.n=`মোটর/পাম্প ${h?BN(h[1])+' HP':BN(kk[1])+' kW'} (ইনপুট)`;it.d=h?`মোটর ${h[1]} HP`:`মোটর ${kk[1]} kW`}it.hp=hp}
+    else{p=w>1500?18:13;if(!w)o.noHp=true}}
+   if(idx==='weld'){const v=seg.match(/(\d+(\.\d+)?)\s*(kva|কেভিএ)/);p=19;if(!w&&v)w=+v[1]*1000*PRE[19][2];if(!w){o.weldAsk=true;break}}
+   let q=1;const qm=seg.replace(/\d+\s*(ফেজ|phase)/g,'').replace(/(\d+(\.\d+)?)\s*(টন|ton|hp|এইচ ?পি|হর্স|অশ্ব|horse|kva|কেভিএ|w\b|watt|ও(?:\u09DF|\u09AF\u09BC)াট|kw|কিলোও(?:\u09DF|\u09AF\u09BC)াট|কিলোও(?:\u09DF|\u09AF\u09BC)াট|kilo ?watt|কেডব্লিউ)/g,'').match(/(\d+)\s*(টি|টা|খানা|x|×|pcs|piece)?/);if(qm&&+qm[1]>0&&+qm[1]<=60)q=+qm[1];
+   o.items.push(Object.assign(it,{p,w:Math.round(w)||PRE[p][1],q}));break}});
+ if(!o.items.length&&o.watts&&!o.main&&!o.weldAsk)o.items.push({p:17,w:o.watts,q:1});
  return o}
-function circuit(items,len,wet){const V=230,kt=KT[g('bkTmp1').value],met=g('bkMet1').value;let ibC=0,ibN=0,W=0,motor=false;
- items.forEach(r=>{const p=PRE[r.p],w=r.w*r.q,ib=w/(V*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true});
+const can3=items=>items.length>0&&items.every(i=>PRE[i.p][3]);
+function circuit(items,len,wet,three){const V=three?400:230,vf=three?Math.sqrt(3)*400:230,kt=KT[g('bkTmp1').value],met=g('bkMet1').value;let ibC=0,ibN=0,W=0,motor=false,weld=false;
+ items.forEach(r=>{const p=PRE[r.p],w=r.w*r.q,ib=w/(vf*p[2]);W+=w;if(p[4])ibC+=ib;else ibN+=ib;if(p[3])motor=true;if(p[3]===2)weld=true});
  const Ib=ibC+ibN,Id=ibN+1.25*ibC,In=MCB.find(m=>m>=Id-1e-9);if(!In)return{W,Ib,over:true};
- const curve=motor?'C':'B',cb=pickCable(In,Ib,met,2,kt,len,3,V,false);return{W,Ib,Id,In,curve,cb,motor,kt}}
+ const curve=weld?'D':motor?'C':'B',cb=pickCable(In,Ib,met,three?3:2,kt,len,3,V,!!three);return{W,Ib,Id,In,curve,cb,motor,weld,kt}}
 function faq(text,o){const n=chatNorm(text),has=re=>re.test(n);
- if(o.items.length||o.kw||o.watts)return false;
+ if(o.items.length||o.kw||o.watts||o.weldAsk)return false;
  if(has(/(\bb\b.*\bc\b)|বি আর সি|পার্থক্য|curve|কার্ভ|b ?টাইপ|c ?টাইপ|b ?type|c ?type/)){say('<b>B-টাইপ</b> ব্রেকার রেটিংয়ের ৩–৫ গুণ কারেন্টে সাথে সাথে ট্রিপ করে — লাইট, ফ্যান, গিজার, ইস্ত্রির মতো সাধারণ লোডে।<br><b>C-টাইপ</b> ৫–১০ গুণে ট্রিপ করে — এসি, ফ্রিজ, পাম্পের মতো মোটর/কম্প্রেসরে, কারণ চালু হওয়ার মুহূর্তে এরা অনেক বেশি কারেন্ট টানে। মোটর লোডে B দিলে বারবার অকারণে ট্রিপ করতে পারে। (IEC 60898-1)');return true}
  if(has(/আরসিসিবি|rccb|rcd|elcb|আর্থ লিকেজ|শক|shock/)){say('<b>আরসিসিবি (৩০ mA)</b> শরীরের ভিতর দিয়ে মাটিতে কারেন্ট গেলে (শক লাগলে) মুহূর্তে লাইন কেটে দেয় — জীবন বাঁচায়। বাথরুম, রান্নাঘর আর ভেজা জায়গায় এটা থাকা জরুরি (IEC 60364-7-701)। তবে আরসিসিবি ওভারলোড বা শর্ট সার্কিট থেকে রক্ষা করে না, তাই সাথে এমসিবিও লাগবে।');return true}
  if(has(/\brm\b|আরএম|বর্গমিমি|বর্গ মিলি|sq ?mm|mm2|কত মোটা|সকেট/)){say('<b>rm</b> মানে তারের তামার অংশের ক্ষেত্রফল, বর্গমিলিমিটারে (বাজারে "১.৫ rm", "২.৫ rm" বলে)। যত বড় rm, তত বেশি কারেন্ট নিতে পারে। সাধারণত: লাইট-ফ্যান ১.৫ rm, সকেট ২.৫ rm, গিজার/এসি ৪ rm — তবে আসল সাইজ লোড আর দৈর্ঘ্যের উপর নির্ভর করে। যন্ত্রের নাম লিখলে সঠিক সাইজ বলে দেব।');return true}
@@ -2089,25 +2099,28 @@ function answer(text){say(text.replace(/</g,'&lt;'),'u');const o=parse(text);
     ${rcc?`<span class="bk-tag bk-warn">আরসিসিবি ${BN(rcc)} A, ৩০ mA</span>`:''}${(!three&&In>63)?'<span class="bk-tag bk-inf">এত লোডে তিন ফেজ সংযোগের কথা ভাবুন</span>':''}
     <p class="sc-note">ডিমান্ড ${BN(Math.round(df*100))}%, PF ${BN(pf)}, তাপমাত্রা ও তারের পথ নিচের "মেইন ব্রেকার" ট্যাবের সেটিং থেকে নেওয়া। চূড়ান্ত কাজের আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।</p>`,'b',true);
    bkcLast={main:true,kw};chips(['৩ ফেজ হলে?','আরসিসিবি কেন লাগে?','তামা না অ্যালুমিনিয়াম তার?','এসি ১.৫ টনে কোন ব্রেকার আর তার?']);return}
+  if(o.weldAsk){say('ওয়েল্ডিং মেশিনের সাইজ অনেক রকম হয়, তাই আন্দাজে বলা ঠিক হবে না। মেশিনের গায়ের স্টিকারে লেখা ইনপুট (kW বা kVA) দেখে লিখুন — যেমন <i>"ওয়েল্ডিং মেশিন ৫ কিলোওয়াট"</i>। সাধারণত এতে D-টাইপ ব্রেকার লাগে।');chips(['ওয়েল্ডিং মেশিন ৫ কিলোওয়াট','ওয়েল্ডিং মেশিন ৭ kVA','B আর C টাইপ ব্রেকারের পার্থক্য কী?']);return}
   if(!o.items.length){say('কোন যন্ত্র বুঝতে পারিনি। যন্ত্রের নাম লিখুন — যেমন "এসি ১.৫ টন", "গিজার", "৩টা ফ্যান আর ৫টা লাইট" — বা সরাসরি ওয়াট, যেমন "২০০০ ওয়াট"।');chips(EX);return}
-  const len=o.len||+g('bkLen1').value||15,r=circuit(o.items,len,o.wet);
-  const list=o.items.map(it=>`${PRE[it.p][0]}${it.q>1?' ×'+BN(it.q):''} (${BN(it.w*it.q)} W)`).join(', ');
-  if(r.over){say(`${list} — মোট ${BN(r.W)} ওয়াট এক সার্কিটে দেওয়া যাবে না। কয়েকটি আলাদা সার্কিটে ভাগ করুন, প্রতিটার জন্য আলাদা করে জিজ্ঞেস করুন।`);return}
-  say(`<h3>${list}</h3>${r.cb?vis(r.In,r.curve,r.cb.A):''}
-   <div class="sc-kv"><div><span>ব্রেকার</span><b>${BN(r.In)} A ${r.curve}-টাইপ</b></div><div><span>ন্যূনতম তার</span><b>${r.cb?BN(r.cb.A)+' rm':'—'}</b></div>
-   <div><span>মোট লোড</span><b>${BN(r.W)} W</b></div><div><span>চলতি কারেন্ট</span><b>${f1(r.Ib)} A</b></div></div>
+  const len=o.len||+g('bkLen1').value||15,three=o.three&&can3(o.items),r=circuit(o.items,len,o.wet,three),mhp=Math.max(0,...o.items.map(i=>i.hp||(i.p===18?i.w/1000:0)));
+  const list=o.items.map(it=>`${it.n||PRE[it.p][0]}${it.q>1?' ×'+BN(it.q):''} (${BN(it.w*it.q)} W)`).join(', ')+(three?' — ৩ ফেজ':'');
+  if(r.over){bkcLast=o;if(!three&&mhp>=3&&can3(o.items)){say(`${list} — সিঙ্গেল ফেজে এত বড় মোটর চালানো যাবে না, ৩ ফেজ সংযোগ লাগবে।`);chips(['৩ ফেজ হলে?','মোটর ৫ HP হলে?']);return}
+   say(`${list} — মোট ${BN(r.W)} ওয়াট এক সার্কিটে দেওয়া যাবে না। কয়েকটি আলাদা সার্কিটে ভাগ করুন, প্রতিটার জন্য আলাদা করে জিজ্ঞেস করুন।`);return}
+  say(`<h3>${list}</h3>${r.cb?vis(r.In,(three?'3P ':'')+r.curve,r.cb.A):''}
+   <div class="sc-kv"><div><span>ব্রেকার</span><b>${BN(r.In)} A ${r.curve}-টাইপ${three?', ৩-পোল':''}</b></div><div><span>ন্যূনতম তার</span><b>${r.cb?BN(r.cb.A)+' rm':'—'}</b></div>
+   <div><span>মোট লোড</span><b>${BN(r.W)} W</b></div><div><span>চলতি কারেন্ট${three?' (প্রতি ফেজ)':''}</span><b>${f1(r.Ib)} A</b></div></div>
    <div class="sc-row"><span>হিসাব</span><b>${f1(r.Ib)} A${Math.abs(r.Id-r.Ib)>.01?` → ১২৫% নিয়মে ${f1(r.Id)} A`:''} → ঠিক ওপরের ব্রেকার ${BN(r.In)} A</b></div>
    <div class="sc-row"><span>দৈর্ঘ্য ${f1(len)} মিটার</span><b>${r.cb?'ভোল্টেজ ড্রপ '+f1(r.cb.vp)+'%':'দৈর্ঘ্য বেশি — সার্কিট ভাগ করুন'}</b></div>
-   ${o.wet?'<span class="bk-tag bk-warn">ভেজা জায়গা: ৩০ mA আরসিসিবি লাগবে</span>':''}${r.motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${r.In>20?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}
-   <div style="margin-top:10px"><button type="button" class="pri" data-bcload='${JSON.stringify({items:o.items,len,wet:o.wet})}'>নিচের ক্যালকুলেটরে বসান</button></div>
+   ${o.wet?'<span class="bk-tag bk-warn">ভেজা জায়গা: ৩০ mA আরসিসিবি লাগবে</span>':''}${o.noHp?'<span class="bk-tag bk-warn">HP লেখেননি, তাই ১ HP ধরা হয়েছে। বড় হলে লিখুন, যেমন "মোটর ৫ HP"</span>':''}${r.weld?'<span class="bk-tag bk-inf">ওয়েল্ডিং মেশিন আছে, তাই D-টাইপ</span>':r.motor?'<span class="bk-tag bk-inf">মোটর/কম্প্রেসর আছে, তাই C-টাইপ</span>':''}${mhp>=3?'<span class="bk-tag bk-warn">বড় মোটর: সাথে স্টার্টার আর ওভারলোড রিলে লাগবে। চালু হতেই ট্রিপ করলে D-টাইপ লাগতে পারে</span>':''}${mhp>=3&&!three?'<span class="bk-tag bk-inf">এটা সিঙ্গেল ফেজের হিসাব। ৩ ফেজ মোটর হলে লিখুন "৩ ফেজ"</span>':''}${r.In>20&&(o.items.length>1||o.items[0].q>1||!(mhp||r.weld))?'<span class="bk-tag bk-warn">২০A এর বেশি: আলাদা সার্কিটে ভাগ করার কথা ভাবুন</span>':''}
+   ${three?'':`<div style="margin-top:10px"><button type="button" class="pri" data-bcload='${JSON.stringify({items:o.items,len,wet:o.wet})}'>নিচের ক্যালকুলেটরে বসান</button></div>`}
    <p class="sc-note">ওয়াট স্টিকার থেকে আলাদা হলে লিখে দিন, যেমন "এসি ২২০০ ওয়াট"। চূড়ান্ত কাজের আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।</p>`,'b',true);
-  chips(['আর একটা ফ্রিজ যোগ করে','২০ মিটার দূরে','বাথরুমে','B আর C টাইপ ব্রেকারের পার্থক্য কী?','rm মানে কী?','পুরো বাসা ৮ কিলোওয়াট মেইন']);bkcLast=o},450)}
+  chips([...(mhp>=3&&!three?['৩ ফেজ হলে?']:[]),'আর একটা ফ্রিজ যোগ করে','২০ মিটার দূরে','বাথরুমে','B আর C টাইপ ব্রেকারের পার্থক্য কী?','rm মানে কী?','পুরো বাসা ৮ কিলোওয়াট মেইন']);bkcLast=o},450)}
 let bkcLast=null;
 function send(){const v=g('bkcText').value.trim();if(!v)return;g('bkcText').value='';g('bkcSug').innerHTML='';
  // follow-ups that modify the previous circuit
- if(bkcLast&&!bkcLast.main){const o=parse(v),n=v.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
-  if(/যোগ|add|সাথে|plus/.test(n)&&o.items.length){return answer(bkcLast.items.map(i=>`${PRE[i.p][0]} ${i.w}w ${i.q}টি`).join(', ')+', '+v.replace(/যোগ করে|যোগ|add/g,'')+(bkcLast.len?`, ${bkcLast.len} মিটার`:'')+(bkcLast.wet?', বাথরুম':''))}
-  if(!o.items.length&&!o.main&&(o.len||o.wet)){return answer(bkcLast.items.map(i=>`${PRE[i.p][0]} ${i.w}w ${i.q}টি`).join(', ')+', '+(o.len?`${o.len} মিটার`:(bkcLast.len?`${bkcLast.len} মিটার`:''))+((o.wet||bkcLast.wet)?', বাথরুম':''))}}
+ if(bkcLast&&!bkcLast.main){const o=parse(v),dsc=i=>`${i.d||PRE[i.p][0]} ${i.w}w ${i.q}টি`,ph3=bkcLast.three?', ৩ ফেজ':'',n=v.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  if(/যোগ|add|সাথে|plus/.test(n)&&o.items.length){return answer(bkcLast.items.map(dsc).join(', ')+', '+v.replace(/যোগ করে|যোগ|add/g,'')+(bkcLast.len?`, ${bkcLast.len} মিটার`:'')+(bkcLast.wet?', বাথরুম':'')+ph3)}
+  if(!o.items.length&&!o.main&&!o.kw&&!o.watts&&o.three&&can3(bkcLast.items))return answer(bkcLast.items.map(dsc).join(', ')+', ৩ ফেজ'+((o.len||bkcLast.len)?`, ${o.len||bkcLast.len} মিটার`:'')+((o.wet||bkcLast.wet)?', বাথরুম':''));
+  if(!o.items.length&&!o.main&&(o.len||o.wet)){return answer(bkcLast.items.map(dsc).join(', ')+', '+(o.len?`${o.len} মিটার`:(bkcLast.len?`${bkcLast.len} মিটার`:''))+((o.wet||bkcLast.wet)?', বাথরুম':'')+ph3)}}
  answer(v)}
 g('bkcSend').addEventListener('click',send);
 chatSugUI(g('bkcSug'),g('bkcText'),BQ,q=>{g('bkcText').value=q;send()});
