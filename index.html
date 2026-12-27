@@ -2534,8 +2534,8 @@ function pfPanel(c,bank){const P=pfS(),md=+P.md||0,steps=bank.steps,n=steps.leng
  const kva0=Math.sqrt(L0*L0+Ql*Ql),kva1=Math.sqrt(L0*L0+Qn*Qn),I0=kva0*1000/(Math.sqrt(3)*415),I1=kva1*1000/(Math.sqrt(3)*415);
  const Itot=pfI(bank.total),mccb=pfNext(PF_MCCB,Itot*1.6),ct=pfNext(PF_CT,(md*1000/(Math.sqrt(3)*415*Math.max(0.5,c.pf)))*1.25);
  const cab=$("#pfCab");
- if(!n){cab.innerHTML=`<div style="padding:30px;text-align:center;font-weight:700">${L('PF আগে থেকেই ০.৯৮-এর কাছে — ক্যাপাসিটর লাগবে না।','PF is already near 0.98 — no capacitors needed.')}</div>`}
- else{const sig=steps.join()+S.lang;if(cab.dataset.sig!==sig){cab.dataset.sig=sig;
+ if(!n){cab.dataset.sig='';clearTimeout(pfTimer);pfTimer=null;pfQ=[];cab.innerHTML=`<div style="padding:30px;text-align:center;font-weight:700">${L('PF আগে থেকেই ০.৯৮-এর কাছে — ক্যাপাসিটর লাগবে না।','PF is already near 0.98 — no capacitors needed.')}</div>`}
+ else{const sig=steps.join()+'|'+mccb+'|'+ct+S.lang;if(cab.dataset.sig!==sig){cab.dataset.sig=sig;
   cab.innerHTML=`<div class="px-cab-top"><div class="px-mccb">${L('ইনকামিং','Incoming')}<br>MCCB<div class="px-tg"></div>${mccb}A · 3P</div>
    <div class="px-ct"><div class="px-ring"></div><div style="text-align:center">CT ${ct}/5A<br><small>${L('রিলের জন্য, R ফেজ','to relay, R phase')}</small></div></div>
    <div class="px-relay">APFC ${L('রিলে','relay')} · ${n} ${L('ধাপ','step')}<div class="px-scr"><small>cos φ ${L('টার্গেট','target')} 0.98</small><span id="pfRs"></span></div><div class="px-leds" id="pfRl">${steps.map((_,i)=>`<i>${i+1}</i>`).join('')}</div></div></div>
