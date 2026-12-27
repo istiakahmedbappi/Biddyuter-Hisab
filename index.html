@@ -459,6 +459,85 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 .rbrow{grid-template-columns:44px minmax(0,1.25fr) minmax(0,1fr) 52px;gap:5px}.rbrow input{font-size:14px;padding:6px}.calsub{display:none}.ap .ctl3{grid-template-columns:1fr 1fr}.ap .ctl3>div:first-child{grid-column:1/-1}}
 @media(max-width:700px){.bMain,.hgrid{display:contents}#calCard{order:2;margin:12px max(3.5vw,12px) 0}.bHero{order:3;margin-top:12px}.bCtl{order:1;margin-top:10px}#sideCol{order:4;margin:16px max(3.5vw,12px) 0}.bRest{order:5}.hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px;border-radius:22px}.hplan li{font-size:13.5px}.hmeter{order:-1;width:100%;max-width:440px;justify-self:stretch}.wm{filter:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.pf-grid{grid-template-columns:1fr}}
+.pf-h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px}
+.pf-h2 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--acc);color:#fff;font-size:15px}
+.pf-dd{position:relative;margin-bottom:12px}
+.pf-ddb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:62px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2)}
+.pf-ddb:hover{border-color:var(--acc)}.pf-ddb[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,90,31,.15)}
+.pf-ddb b{display:block;font-size:16px}.pf-ddb small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.pf-chev{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:#fff;transition:transform .25s}
+.pf-ddb[aria-expanded=true] .pf-chev{transform:rotate(180deg)}
+.pf-ddm{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);max-height:360px;overflow:auto}
+.pf-ddm li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.pf-ddm li small{color:var(--mut);font-weight:500;font-size:12.5px;text-align:right}
+.pf-ddm li:hover,.pf-ddm li[aria-selected=true]{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.pf-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.pf-f label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px;font-weight:600}
+.pf-note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.pf-meter{position:relative;margin:0 auto 14px;max-width:360px;border-radius:22px;padding:14px 16px 16px;background:linear-gradient(160deg,#eef0f2,#c9ced4);color:#1d232b;box-shadow:inset 0 2px 0 #fff,0 14px 30px rgba(0,0,0,.28);border:1px solid #9aa1a9}
+.pf-mt{display:flex;justify-content:space-between;font:700 11px/1.3 Geist,system-ui,sans-serif;letter-spacing:.5px;color:#3a4048}
+.pf-lcd{margin:10px 0 8px;border-radius:10px;background:linear-gradient(#a9d6b4,#8fc49d);box-shadow:inset 0 3px 8px rgba(0,0,0,.35);padding:10px 12px 8px;color:#102a18;font-family:"Courier New",monospace;position:relative;min-height:92px}
+.pf-lcd .c{font-size:13px;font-weight:700;opacity:.8}.pf-lcd .v{font-size:38px;font-weight:700;letter-spacing:2px;line-height:1.1;text-align:right}
+.pf-lcd .u{position:absolute;right:12px;bottom:6px;font-size:13px;font-weight:700}.pf-lcd .px-tg{position:absolute;left:12px;bottom:6px;font-size:12px;font-weight:700;font-family:"Noto Sans Bengali",sans-serif}
+.pf-mb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pf-led{width:10px;height:10px;border-radius:50%;background:#e0142b;box-shadow:0 0 8px #e0142b;animation:pfBl 1.1s infinite}
+@keyframes pfBl{50%{opacity:.25}}
+.pf-sb{min-height:40px;border-radius:99px;background:#1d232b;color:#fff;border:0;padding:0 16px;font-size:14px}
+.pf-sb:hover{background:var(--acc)}
+.pf-rt{width:100%;border-collapse:collapse;font-size:14px}
+.pf-rt th{font-size:12.5px;color:var(--mut);font-weight:600;padding:4px 6px}
+.pf-rt td{padding:5px 6px;border-bottom:1px solid var(--line)}
+.pf-rt tr{cursor:pointer}.pf-rt tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pf-rt input{min-height:38px;padding:4px 8px;font-size:15px}
+.pf-rt .use{font-weight:700;text-align:right;white-space:nowrap}
+.pf-fx{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:14px;line-height:1.55}
+.pf-fx code{font-family:"Courier New",monospace;font-weight:700}
+.pf-res{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:700px){.pf-res{grid-template-columns:1fr}}
+.pf-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pf-k{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pf-k span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.pf-k b{font-size:22px}
+.pf-k.bad b{color:var(--red)}.pf-k.ok b{color:var(--teal)}
+.pf-msg{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14.5px}
+.pf-msg.bad{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}.pf-msg.ok{background:color-mix(in srgb,var(--teal) 14%,var(--card));color:var(--teal)}.pf-msg.na{background:var(--card2);color:var(--mut)}
+.pf-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px}
+.pf-ctl label{font-weight:600;font-size:14px}
+.pf-ctl .sl{flex:1;min-width:220px;display:flex;align-items:center;gap:10px}
+.px-cab{position:relative;border-radius:16px;padding:16px;background:linear-gradient(180deg,#d9dcdf,#bfc4c9);border:2px solid #8f969d;box-shadow:inset 0 0 0 6px #e7e9eb,0 16px 34px rgba(0,0,0,.3);color:#1d232b;overflow-x:auto}
+.px-cab-in{min-width:640px;border-radius:8px;padding:12px;background:repeating-linear-gradient(90deg,#c7cbce 0 2px,#cdd1d4 2px 6px);border:1px solid #9aa1a8;position:relative}
+.px-cab-top{display:grid;grid-template-columns:150px 1fr 190px;gap:14px;align-items:stretch}
+.px-mccb{background:linear-gradient(#2b2f35,#16191d);color:#e8eaed;border-radius:8px;padding:8px;text-align:center;font:700 12px/1.3 Geist,sans-serif;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.px-mccb .px-tg{margin:8px auto;width:34px;height:44px;border-radius:6px;background:#0d0f12;position:relative}
+.px-mccb .px-tg:after{content:"";position:absolute;left:7px;right:7px;top:5px;height:18px;border-radius:4px;background:#ff5a1f}
+.px-ct{display:flex;flex-direction:column;justify-content:center;gap:4px;font:700 12px Geist,sans-serif;color:#3a4048}
+.px-ct .px-ring{width:46px;height:46px;border-radius:50%;border:9px solid #2a2f36;margin:0 auto}
+.px-relay{background:#15181c;border-radius:10px;padding:10px;color:#e8eaed;font:700 12px/1.3 Geist,sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.px-relay .px-scr{background:#0a1f12;border-radius:6px;padding:6px 8px;color:#6dff9a;font:700 26px/1 "Courier New",monospace;text-align:right;text-shadow:0 0 6px rgba(109,255,154,.6)}
+.px-relay .px-scr small{display:block;font-size:11px;text-align:left;color:#8fdca6}
+.px-relay .px-leds{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}.px-relay .px-leds i{width:13px;height:13px;border-radius:50%;background:#33393f;display:grid;place-items:center;font-size:8px;font-style:normal;color:#aaa}
+.px-relay .px-leds i.on{background:#2bd96b;box-shadow:0 0 8px #2bd96b;color:#063}
+.px-bus{margin:14px 0 6px;display:grid;gap:5px}
+.px-bus i{display:block;height:9px;border-radius:3px;background:linear-gradient(#e3a36b,#b86f35);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.px-bus i:nth-child(1){outline:2px solid #e0142b}.px-bus i:nth-child(2){outline:2px solid #f2c200}.px-bus i:nth-child(3){outline:2px solid #1f5fd6}
+.px-bus small{font:700 11px Geist,sans-serif;color:#5b616b}
+.px-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(70px,1fr));gap:10px;margin-top:6px}
+.px-st{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;padding-top:8px}
+.px-st:before{content:"";position:absolute;top:-6px;width:4px;height:14px;background:#30353c;border-radius:2px}
+.px-fz{display:flex;gap:3px}.px-fz i{width:12px;height:28px;border-radius:3px;background:linear-gradient(90deg,#f4f4f2,#cfcfca);border:1px solid #9a9a94;font-style:normal}
+.px-ctr{width:66px;border-radius:7px;background:linear-gradient(#5b636d,#3a4048);color:#fff;font:700 10.5px/1.25 Geist,sans-serif;text-align:center;padding:6px 4px;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.px-ctr .px-lamp{display:block;width:14px;height:14px;margin:0 auto 4px;border-radius:50%;background:#5a1d1d;border:1px solid #000}
+.px-st.on .px-ctr{border-color:#2bd96b}.px-st.on .px-ctr .px-lamp{background:#2bd96b;box-shadow:0 0 10px #2bd96b}
+.px-cap{width:56px;height:96px;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#8a9097,#e6e9ec 40%,#9aa0a7);border:1px solid #6b7178;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font:800 12px/1.15 Geist,sans-serif;color:#1d232b}
+.px-cap:before{content:"";position:absolute;top:-7px;left:14px;right:14px;height:8px;border-radius:3px;background:#2a2f36}
+.px-st.on .px-cap{box-shadow:0 0 0 3px rgba(43,217,107,.55),0 0 18px rgba(43,217,107,.45)}
+.px-st .px-lb{font:700 11px Geist,sans-serif;color:#3a4048}
+.pf-after{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.pf-bom{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.pf-bom th{font-size:12.5px;color:var(--mut)}
+.pf-tips{margin:0;padding-left:20px;display:grid;gap:6px}
+@media(max-width:700px){.px-cab{padding:10px}.px-cab-in{min-width:0;padding:10px}.px-cab-top{grid-template-columns:1fr 1fr;gap:10px}.px-relay{grid-column:1/-1;order:-1}.px-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}.px-ctr{width:100%;font-size:10px;padding:5px 2px}.px-cap{width:100%;max-width:52px;height:84px;font-size:11px}.px-lb{font-size:10px}}
 </style>
 </head>
 <body>
@@ -476,6 +555,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
       <a href="#solar" data-nav="solar" data-t="navSol"></a>
       <a href="#equip" data-nav="equip" data-t="navEq"></a>
       <a href="#brk" data-nav="brk" data-t="navBrk"></a>
+      <a href="#pfc" data-nav="pfc" data-t="navPfc"></a>
       <a href="#load" data-nav="load" data-t="navLoad"></a>
       <a href="#uses" data-nav="uses" data-t="navUses"></a>
       <a href="#about" data-nav="about" data-t="navAbout"></a>
@@ -705,6 +785,11 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 </div>
 
 <!-- ================= EXTRA LOAD ================= -->
+<div id="vPfc" hidden>
+  <section class="phero"><div class="wrap"><h1 id="pfH"></h1><p id="pfSub"></p></div></section>
+  <div class="wrap pbody" id="pfBody"></div>
+</div>
+
 <div id="vLoad" hidden>
   <section class="phero"><div class="wrap"><button id="back" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff">← <span data-t="back"></span></button><h1 style="margin-top:14px" data-t="loadT"></h1><p data-t="loadSub"></p></div></section>
   <div class="wrap pbody">
@@ -771,7 +856,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 const COUNTER_NS="bidyuterhisab-istiakbappi",COUNTER_KEY="visits"; // free Abacus counter (abacus.jasoncameron.dev) — works on the live site
 
 const T={
-bn:{brand:"বিদ্যুতের হিসাব",brandSub:"বিল আসার আগেই জানুন",navHome:"হিসাব",navRates:"স্ল্যাব রেট",navLoad:"অতিরিক্ত লোড",navUses:"কী কাজে লাগে",navAbout:"ভিশন ও মিশন",navCalc:"লোড অনুযায়ী হিসাব",navBrk:"ব্রেকার ও তার",navSol:"সোলার প্যানেল",navEq:"SREDA তালিকা",navSub:"সাব মিটার",smT:"সাব মিটারের হিসাব",smSub:"মূল মিটারের রিডিংয়ে নিজস্ব ব্যবহার আর সব সাব মিটারের ইউনিট একসাথে ওঠে। মূল মিটারের মোট ইউনিটে স্ল্যাব অনুযায়ী বিল হয়, মূল মিটার থেকে সব সাব মিটার বাদ দিলে পাওয়া যায় নিজস্ব ব্যবহার — তারপর দেখাবে কোন মিটারের ভাগে কত টাকা।",eqT:"SREDA অনুমোদিত সোলার যন্ত্রপাতি",eqSub:"২০৮টি সোলার প্যানেল আর ১৬৮টি ইনভার্টার — মডেল নম্বর বা ব্র্যান্ড লিখে খুঁজুন, অথবা চ্যাটে জিজ্ঞেস করুন।",solT:"কয়টা সোলার প্যানেল লাগবে?",solSub:"মাসিক ইউনিট, বিলের টাকা বা লোড লিখুন — যেকোনো সাইজের প্যানেল ধরে পুরো ডিজাইন বলে দেব: কয়টা প্যানেল, কত জায়গা, কোন ইনভার্টার, বিল কত কমবে।",solLink:"সোলারে কয়টা প্যানেল লাগবে? জিজ্ঞেস করুন",bkT:"কত লোডে কত ব্রেকার, কত মোটা তার",bkSub:"যন্ত্রের ওয়াট দিন, বাকিটা হিসাব হয়ে যাবে। IEC 60898-1, IEC 60364, IEEE/NEC ১২৫% নিয়ম আর BNBC পার্ট ৮ মেনে।",bkEn:"",lcT:"লোড অনুযায়ী হিসাব করুন",lcSub:"বাসার প্রতিটি যন্ত্র একটি একটি করে যোগ করুন — পাশে ওয়াট দেখাবে, মোট কত ওয়াট হলো দেখাবে, আর নিচে দেখাবে মাসে কত বিল আসবে (BERC স্ল্যাব অনুযায়ী)।",lcPick:"যন্ত্রে চাপ দিয়ে যোগ করুন",lcPickSub:"বারবার চাপ দিলে সংখ্যা বাড়বে। ওয়াট ও ঘণ্টা পরে বদলাতে পারবেন।",lcList:"আপনার বাসার লোড",lcClearB:"সব মুছুন",lcEmpty:"এখনো কোনো যন্ত্র যোগ হয়নি। উপরের তালিকা থেকে যোগ করুন, অথবা",lcSampleB:"সাধারণ একটি বাসা দিয়ে শুরু করুন",lcWatt:"ওয়াট (প্রতিটি)",lcHrs:"দিনে কত ঘণ্টা",lcRow:"= {w} ওয়াট",lcRowU:"দিনে {u} ইউনিট",lcDuty:"গড়ে ~{p}% সময় পুরো লোডে চলে",lcTotL:"মোট লোড",lcTotV:"{w} ওয়াট ({k} kW)",lcTotN:"{n}টি যন্ত্র",lcWarn:"মোট লোড {a} kW — আপনার অনুমোদিত লোড {b} kW-এর বেশি। সব একসাথে চালালে লোড বাড়ানোর আবেদন লাগতে পারে।",lcResT:"মাসে কত বিল আসবে",lcDays:"মাসে দিন",lcUnits:"মাসে প্রায় {u} ইউনিট",lcSlab:"আপনি পড়বেন: {s}",lcAvg:"গড়ে প্রতি ইউনিট {a} · পরের ইউনিট {n}",lcShare:"কোন যন্ত্রে কত খরচ",lcShareR:"{u} ইউনিট · ≈ {b}",lcUse:"এই হিসাব দিয়ে মাসের পূর্বাভাস দেখুন →",lcFoot:"মোট {w} ওয়াট · মাসে {u} ইউনিট",lcFootB:"বিল {b}",lcFootNone:"যন্ত্র যোগ করলে এখানে মাসের বিল দেখাবে",calLink:"ইউনিট জানেন না? বাসার লোড যোগ করে হিসাব করুন",
+bn:{brand:"বিদ্যুতের হিসাব",brandSub:"বিল আসার আগেই জানুন",navHome:"হিসাব",navRates:"স্ল্যাব রেট",navLoad:"অতিরিক্ত লোড",navUses:"কী কাজে লাগে",navAbout:"ভিশন ও মিশন",navCalc:"লোড অনুযায়ী হিসাব",navBrk:"ব্রেকার ও তার",navPfc:"পিএফসি চার্জ",navSol:"সোলার প্যানেল",navEq:"SREDA তালিকা",navSub:"সাব মিটার",smT:"সাব মিটারের হিসাব",smSub:"মূল মিটারের রিডিংয়ে নিজস্ব ব্যবহার আর সব সাব মিটারের ইউনিট একসাথে ওঠে। মূল মিটারের মোট ইউনিটে স্ল্যাব অনুযায়ী বিল হয়, মূল মিটার থেকে সব সাব মিটার বাদ দিলে পাওয়া যায় নিজস্ব ব্যবহার — তারপর দেখাবে কোন মিটারের ভাগে কত টাকা।",eqT:"SREDA অনুমোদিত সোলার যন্ত্রপাতি",eqSub:"২০৮টি সোলার প্যানেল আর ১৬৮টি ইনভার্টার — মডেল নম্বর বা ব্র্যান্ড লিখে খুঁজুন, অথবা চ্যাটে জিজ্ঞেস করুন।",solT:"কয়টা সোলার প্যানেল লাগবে?",solSub:"মাসিক ইউনিট, বিলের টাকা বা লোড লিখুন — যেকোনো সাইজের প্যানেল ধরে পুরো ডিজাইন বলে দেব: কয়টা প্যানেল, কত জায়গা, কোন ইনভার্টার, বিল কত কমবে।",solLink:"সোলারে কয়টা প্যানেল লাগবে? জিজ্ঞেস করুন",bkT:"কত লোডে কত ব্রেকার, কত মোটা তার",bkSub:"যন্ত্রের ওয়াট দিন, বাকিটা হিসাব হয়ে যাবে। IEC 60898-1, IEC 60364, IEEE/NEC ১২৫% নিয়ম আর BNBC পার্ট ৮ মেনে।",bkEn:"",lcT:"লোড অনুযায়ী হিসাব করুন",lcSub:"বাসার প্রতিটি যন্ত্র একটি একটি করে যোগ করুন — পাশে ওয়াট দেখাবে, মোট কত ওয়াট হলো দেখাবে, আর নিচে দেখাবে মাসে কত বিল আসবে (BERC স্ল্যাব অনুযায়ী)।",lcPick:"যন্ত্রে চাপ দিয়ে যোগ করুন",lcPickSub:"বারবার চাপ দিলে সংখ্যা বাড়বে। ওয়াট ও ঘণ্টা পরে বদলাতে পারবেন।",lcList:"আপনার বাসার লোড",lcClearB:"সব মুছুন",lcEmpty:"এখনো কোনো যন্ত্র যোগ হয়নি। উপরের তালিকা থেকে যোগ করুন, অথবা",lcSampleB:"সাধারণ একটি বাসা দিয়ে শুরু করুন",lcWatt:"ওয়াট (প্রতিটি)",lcHrs:"দিনে কত ঘণ্টা",lcRow:"= {w} ওয়াট",lcRowU:"দিনে {u} ইউনিট",lcDuty:"গড়ে ~{p}% সময় পুরো লোডে চলে",lcTotL:"মোট লোড",lcTotV:"{w} ওয়াট ({k} kW)",lcTotN:"{n}টি যন্ত্র",lcWarn:"মোট লোড {a} kW — আপনার অনুমোদিত লোড {b} kW-এর বেশি। সব একসাথে চালালে লোড বাড়ানোর আবেদন লাগতে পারে।",lcResT:"মাসে কত বিল আসবে",lcDays:"মাসে দিন",lcUnits:"মাসে প্রায় {u} ইউনিট",lcSlab:"আপনি পড়বেন: {s}",lcAvg:"গড়ে প্রতি ইউনিট {a} · পরের ইউনিট {n}",lcShare:"কোন যন্ত্রে কত খরচ",lcShareR:"{u} ইউনিট · ≈ {b}",lcUse:"এই হিসাব দিয়ে মাসের পূর্বাভাস দেখুন →",lcFoot:"মোট {w} ওয়াট · মাসে {u} ইউনিট",lcFootB:"বিল {b}",lcFootNone:"যন্ত্র যোগ করলে এখানে মাসের বিল দেখাবে",calLink:"ইউনিট জানেন না? বাসার লোড যোগ করে হিসাব করুন",
 tgtL:"লক্ষ্য",tgtOpt:"{u} ইউনিট",hLbl:"পার হলে স্ল্যাবের কারণে অতিরিক্ত বিল (ভ্যাটসহ)",calcShow:"হিসাব দেখুন ▾",calcHide:"হিসাব লুকান ▴",
 hSub:"{u}-এর উপরের {n} ইউনিট {s}-এর রেটে ({r}) কাটলে লাগত {x}; স্ল্যাব অনুযায়ী লাগছে {y}।",hBelow:"মাস শেষে {u} ইউনিটের মধ্যেই থাকবেন — স্ল্যাবের কারণে অতিরিক্ত নেই।",hEmpty:"গড় বিল লিখুন অথবা মিটার রিডিং দিন",lcdUsed:"মোট ব্যবহার",lcdEnd:"মাস শেষে মোট",tgtBud:"বিল বাজেট (টাকা)",hLblTk:"টাকা (≈ {u} ইউনিট) — বাজেটের চেয়ে বেশি বিল (ভ্যাটসহ)",hBelowTk:"বাজেটের মধ্যে আছেন — হাতে আছে {x}।",cBud:"বাজেট",
 pbCut:"লক্ষ্য {L} মধ্যে থাকতে {d} থেকে যে লোড কম চালাবেন:",pbRow:"দিনে {x} কম",pbBase:"দিনে {u} ইউনিট কম",pbPassed:"এ মাসে লক্ষ্য {L} পার হয়ে গেছে। পরের মাসে ({d} থেকে) লক্ষ্যে থাকতে:",pbOverT:"এই চক্র শেষ। পরের মাসে ({d} থেকে) লক্ষ্যে থাকতে:",pbNextOk:"পরের মাসে একই অভ্যাসে লক্ষ্যের মধ্যেই থাকবেন।",pbMore:"চাইলে {n} দিনে আরও {x} চালাতে পারবেন।",pbFull:"পুরো পরিকল্পনা",pbNoLoad:"কোন যন্ত্র কতক্ষণ কম চালাবেন দেখতে “অতিরিক্ত লোড” পাতায় বাসার যন্ত্রগুলো যোগ করুন।",
@@ -821,7 +906,7 @@ whyT:"কেন এই উদ্যোগ",why:"জুন ২০২৬-এ BERC 
 prT:"আমাদের নীতি",pr1t:"স্বচ্ছতা",pr1:"প্রতিটি টাকার হিসাব ধাপে ধাপে দেখা যায়।",pr2t:"গোপনীয়তা",pr2:"আপনার রিডিং শুধু আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।",pr3t:"সবার জন্য",pr3:"বাংলা ও ইংরেজি, মোবাইলে সহজ।",pr4t:"নির্ভুলতা",pr4:"BERC-এর সর্বশেষ রেট; রেট বদলালে সেটিংসে নিজেই ঠিক করা যায়।",
 devT:"ডেভেলপার",mailMe:"ইমেইল করুন",fTag:"BERC স্ল্যাব অনুযায়ী বিদ্যুৎ বিলের আগাম হিসাব — বাংলা ও ইংরেজিতে।",fDev:"Developed by",fVis:"মোট ভিজিটর",
 fNote:"এটি একটি পূর্বাভাস; চূড়ান্ত অঙ্ক আপনার বিদ্যুৎ বিলে। রেট: BERC আবাসিক LT-A, জুন ২০২৬। আপনার ডেটা শুধু এই ব্রাউজারে থাকে। © ২০২৬ বিদ্যুতের হিসাব"},
-en:{brand:"Bidyuter Hisab",brandSub:"Know your bill before it comes",navHome:"Calculator",navRates:"Slab rates",navLoad:"Extra load",navUses:"How it helps",navAbout:"Vision & mission",navCalc:"Bill by load",navBrk:"Breaker & cable",navSol:"Solar panels",navEq:"SREDA list",navSub:"Sub-meters",smT:"Sub-meter bill split",smSub:"The main meter reading already includes its own use plus every sub-meter. The bill is charged slab-wise on the main meter total; main minus all sub-meters gives the main meter's own use — then you see how much each meter owes.",eqT:"SREDA-approved solar equipment",eqSub:"208 solar panels and 168 inverters — search by model number or brand, or ask in the chat.",solT:"How many solar panels do you need?",solSub:"Type your monthly units, bill amount or load — I'll size the whole system for any panel size: panel count, roof area, inverter and bill savings.",solLink:"How many solar panels? Ask here",bkT:"Which breaker and cable for your load",bkSub:"Enter appliance watts and get the MCB rating and copper cable size, per IEC 60898-1, IEC 60364, the IEEE/NEC 125% rule and BNBC Part 8.",bkEn:"This calculator is in Bangla.",lcT:"Calculate your bill from your loads",lcSub:"Add each appliance in your home one by one — its watts show beside it, the total watts add up, and below you see the monthly bill (BERC slab-wise).",lcPick:"Tap an appliance to add it",lcPickSub:"Tap again to add more. You can change watts and hours afterwards.",lcList:"Your home's loads",lcClearB:"Clear all",lcEmpty:"No appliances yet. Add from the list above, or",lcSampleB:"start with a typical home",lcWatt:"Watts (each)",lcHrs:"Hours a day",lcRow:"= {w} W",lcRowU:"{u} units a day",lcDuty:"runs at full load ~{p}% of the time",lcTotL:"Total load",lcTotV:"{w} W ({k} kW)",lcTotN:"{n} appliances",lcWarn:"Total load {a} kW is above your sanctioned load of {b} kW. Running everything at once may need a load increase application.",lcResT:"Your monthly bill",lcDays:"Days in month",lcUnits:"About {u} units a month",lcSlab:"You fall in: {s}",lcAvg:"Average {a} per unit · next unit {n}",lcShare:"Cost by appliance",lcShareR:"{u} units · ≈ {b}",lcUse:"Use this to forecast my month →",lcFoot:"Total {w} W · {u} units a month",lcFootB:"Bill {b}",lcFootNone:"Add appliances to see the monthly bill here",calLink:"Don't know your units? Add your home's loads",
+en:{brand:"Bidyuter Hisab",brandSub:"Know your bill before it comes",navHome:"Calculator",navRates:"Slab rates",navLoad:"Extra load",navUses:"How it helps",navAbout:"Vision & mission",navCalc:"Bill by load",navBrk:"Breaker & cable",navPfc:"PFC charge",navSol:"Solar panels",navEq:"SREDA list",navSub:"Sub-meters",smT:"Sub-meter bill split",smSub:"The main meter reading already includes its own use plus every sub-meter. The bill is charged slab-wise on the main meter total; main minus all sub-meters gives the main meter's own use — then you see how much each meter owes.",eqT:"SREDA-approved solar equipment",eqSub:"208 solar panels and 168 inverters — search by model number or brand, or ask in the chat.",solT:"How many solar panels do you need?",solSub:"Type your monthly units, bill amount or load — I'll size the whole system for any panel size: panel count, roof area, inverter and bill savings.",solLink:"How many solar panels? Ask here",bkT:"Which breaker and cable for your load",bkSub:"Enter appliance watts and get the MCB rating and copper cable size, per IEC 60898-1, IEC 60364, the IEEE/NEC 125% rule and BNBC Part 8.",bkEn:"This calculator is in Bangla.",lcT:"Calculate your bill from your loads",lcSub:"Add each appliance in your home one by one — its watts show beside it, the total watts add up, and below you see the monthly bill (BERC slab-wise).",lcPick:"Tap an appliance to add it",lcPickSub:"Tap again to add more. You can change watts and hours afterwards.",lcList:"Your home's loads",lcClearB:"Clear all",lcEmpty:"No appliances yet. Add from the list above, or",lcSampleB:"start with a typical home",lcWatt:"Watts (each)",lcHrs:"Hours a day",lcRow:"= {w} W",lcRowU:"{u} units a day",lcDuty:"runs at full load ~{p}% of the time",lcTotL:"Total load",lcTotV:"{w} W ({k} kW)",lcTotN:"{n} appliances",lcWarn:"Total load {a} kW is above your sanctioned load of {b} kW. Running everything at once may need a load increase application.",lcResT:"Your monthly bill",lcDays:"Days in month",lcUnits:"About {u} units a month",lcSlab:"You fall in: {s}",lcAvg:"Average {a} per unit · next unit {n}",lcShare:"Cost by appliance",lcShareR:"{u} units · ≈ {b}",lcUse:"Use this to forecast my month →",lcFoot:"Total {w} W · {u} units a month",lcFootB:"Bill {b}",lcFootNone:"Add appliances to see the monthly bill here",calLink:"Don't know your units? Add your home's loads",
 tgtL:"Target",tgtOpt:"{u} units",hLbl:"— extra bill above it because of slabs (incl. VAT)",calcShow:"Show calculation ▾",calcHide:"Hide ▴",
 hSub:"The {n} units above {u} would cost {x} at the {s} rate ({r}); slab-wise they cost {y}.",hBelow:"You'll stay within {u} units this month — no extra because of slabs.",hEmpty:"Enter an average bill or meter readings",lcdUsed:"Total used",lcdEnd:"Month-end total",tgtBud:"Bill budget (Tk)",hLblTk:"Tk (≈ {u} units) — bill above budget (incl. VAT)",hBelowTk:"Within budget — {x} to spare.",cBud:"Budget",
 pbCut:"To stay within {L}, from {d} run these less:",pbRow:"{x} less a day",pbBase:"{u} units less a day",pbPassed:"Target {L} is already crossed this month. To stay on target next month (from {d}):",pbOverT:"This cycle is over. To stay on target next month (from {d}):",pbNextOk:"With the same habits you'll stay on target next month.",pbMore:"You could run the {n} {x} more a day.",pbFull:"Full plan",pbNoLoad:"To see which appliance to run less, add your home's appliances on the Extra load page.",
@@ -1120,7 +1205,7 @@ function setBig(x){const el=$("#hBig"),to=Math.round(x),from=bigV==null?0:bigV,t
 
 // ===== render =====
 let view="home",sel=null,F_=null,PL_=null,draft=null,exU=350,VIS=null;
-const VIEWS=["home","rates","calc","sub","solar","equip","brk","load","uses","about"];
+const VIEWS=["home","rates","calc","sub","solar","equip","brk","pfc","load","uses","about"];
 function render(){
   ["#tarHome","#tarCalc","#tarSet"].forEach(id=>{const el=$(id);if(el)el.innerHTML=tarBar()});
   if(!TGTS().includes(S.target))S.target=300;
@@ -1128,11 +1213,11 @@ function render(){
   $("#lbn").setAttribute("aria-pressed",S.lang==="bn");$("#len").setAttribute("aria-pressed",S.lang==="en");
   $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$$("[data-th]").forEach(el=>el.innerHTML=t(el.dataset.th));
   $$(".nav a").forEach(a=>{if(a.dataset.nav===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});navFocus();
-  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vSol").hidden=view!=="solar";$("#vEq").hidden=view!=="equip";$("#vSub").hidden=view!=="sub";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
+  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vPfc").hidden=view!=="pfc";$("#vSol").hidden=view!=="solar";$("#vEq").hidden=view!=="equip";$("#vSub").hidden=view!=="sub";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
   if(VIS!=null)$("#visits").textContent=nf(VIS);
   document.title=(S.lang==="bn"?"বিদ্যুতের হিসাব — বিল আসার আগেই জানুন":"Bidyuter Hisab — Know your bill before it comes");
   save();
-  if(view==="home"){renderHome();hccSetup()}else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc"){renderCalc();lccSetup()}else if(view==="brk")bkRender();else if(view==="solar")solRender();else if(view==="equip")eqRender();else if(view==="sub")smRender();else if(view==="uses")renderUses();
+  if(view==="home"){renderHome();hccSetup()}else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc"){renderCalc();lccSetup()}else if(view==="brk")bkRender();else if(view==="pfc")pfRender();else if(view==="solar")solRender();else if(view==="equip")eqRender();else if(view==="sub")smRender();else if(view==="uses")renderUses();
 }
 function renderHome(){
   $("#mAvg").setAttribute("aria-pressed",S.mode==="avg");$("#mRead").setAttribute("aria-pressed",S.mode==="read");
@@ -2285,6 +2370,171 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   else if(k==='nav'){hccOpen(false);go(v)}}});
 document.addEventListener('keydown',e=>{if(e.target.id==='hccText'&&e.key==='Enter'){e.preventDefault();hccAsk(e.target.value)}if(e.key==='Escape'&&$("#hcChat")&&$("#hcChat").classList.contains('open'))hccOpen(false)});
 setTimeout(()=>{try{if(localStorage.getItem('slabwatch.hcseen'))$("#hcFab").classList.add('seen')}catch(e){};chatSugUI($("#hccSug"),$("#hccText"),hccQ(),q=>hccAsk(q))},0);
+
+// ===== PFC (power factor) page =====
+const PF_STD=[2.5,5,7.5,10,12.5,15,20,25];
+const PF_FUSE=[6,10,16,20,25,32,40,50,63,80,100,125,160,200];
+const PF_MCCB=[16,20,25,32,40,50,63,80,100,125,160,200,250,315,400];
+const PF_CT=[50,75,100,150,200,250,300,400,500,600,800];
+let pfLang=null,pfOn=[],pfQ=[],pfTimer=null,pfReg=0,pfDdOpen=false;
+function pfS(){if(!S.pf)S.pf={};return Object.assign(S.pf,Object.assign({tar:'E',tod:true,mf:20,kw:30,md:30,auto:true,pfm:0.85,load:21,relay:true,
+  rd:{t1p:620,t1c:740,t2p:150,t2c:180,fp:770,fc:920,qp:310,qc:403},r:null},S.pf))}
+const pfTar=()=>{const k=pfS().tar;const T=SM_TAR[k]||SM_TAR.E;const r=pfS().r&&pfS().r.k===k?pfS().r:{k,r:T.r,op:T.op,pk:T.pk};return{k,T,r}};
+const pfTod=()=>{const {T}=pfTar();return !!(pfS().tod&&T.op)};
+const pfNext=(a,x)=>a.find(v=>v>=x-1e-9)||a[a.length-1];
+const pfTan=p=>Math.tan(Math.acos(Math.min(1,Math.max(0.05,p))));
+function pfCalc(){const P=pfS(),{r}=pfTar(),tod=pfTod(),d=P.rd,mf=+P.mf||1,u=(a,b)=>Math.max(0,(+b||0)-(+a||0))*mf;
+ const t1=u(d.t1p,d.t1c),t2=u(d.t2p,d.t2c),fl=u(d.fp,d.fc),q=u(d.qp,d.qc),kwh=tod?t1+t2:fl;
+ const E=tod?t1*(+r.op||0)+t2*(+r.pk||0):fl*(+r.r||0);
+ const pfR=kwh>0?kwh/Math.sqrt(kwh*kwh+q*q):1,pf=P.auto?pfR:Math.min(1,Math.max(0.5,+P.pfm||1));
+ const ok=(+P.kw||0)>20,st=Math.max(0,Math.min(20,Math.floor((0.95-pf)*100+1e-6))),pfc=ok?E*0.0075*st:0;
+ return{t1,t2,fl,q,kwh,E,pfR,pf,ok,st,pfc,vat:pfc*S.vat/100,tod}}
+function pfBank(pf){const P=pfS(),md=+P.md||0,need=md*(pfTan(pf)-pfTan(0.98));if(need<=0.3)return{need:0,steps:[],total:0};
+ const tot=need*1.15,n=tot<=30?4:tot<=80?6:8,w=[1,1,2,2,2,2,2,2].slice(0,n),sw=w.reduce((a,b)=>a+b,0),uu=pfNext(PF_STD,tot/sw);
+ const steps=w.map(x=>x*uu);return{need,steps,total:steps.reduce((a,b)=>a+b,0),u:uu}}
+const pfI=q=>q*1000/(Math.sqrt(3)*415);
+const pfCable=i=>i<=18?2.5:i<=25?4:i<=34?6:i<=46?10:i<=61?16:i<=80?25:i<=99?35:50;
+function pfBest(steps,Ql,L){const want=Ql-L*pfTan(0.98);let best=0,bq=-1,bd=1e9;const n=steps.length;
+ for(let m=0;m<(1<<n);m++){let q=0;for(let i=0;i<n;i++)if(m>>i&1)q+=steps[i];if(q>Ql+1e-9)continue;const dd=Math.abs(want-q)+(q<want?0.001:0);if(dd<bd-1e-9||(Math.abs(dd-bd)<1e-9&&q>bq)){bd=dd;best=m;bq=q}}
+ return steps.map((_,i)=>!!(best>>i&1))}
+const pfFmt=(n,d=0)=>nf(n,d);
+function pfBuild(){const B=$("#pfBody");if(!B)return;const L_=L;
+ $("#pfH").textContent=L_('পিএফসি চার্জ — পাওয়ার ফ্যাক্টর বাড়িয়ে বিল কমান','PFC charge — raise power factor, cut the bill');
+ $("#pfSub").textContent=L_('বিলের kWh (পিক/অফ-পিক) আর kVArh রিডিং দিন — PF, পিএফসি চার্জ আর কোন ক্যাপাসিটর লাগবে সব দেখাব।','Enter kWh (peak/off-peak) and kVArh from the bill — see PF, the PFC charge and which capacitors you need.');
+ const opts=Object.keys(SM_TAR).filter(k=>k!=='A').map(k=>{const T=SM_TAR[k];return `<li role="option" data-k="${k}"><span>${S.lang==='bn'?T.bn:T.en}</span><small>${T.op?L_(`অফ-পিক ${rt(T.op)} · পিক ${rt(T.pk)}`,`off-peak ${rt(T.op)} · peak ${rt(T.pk)}`):L_(`ফ্ল্যাট ${rt(T.r)}`,`flat ${rt(T.r)}`)}</small></li>`}).join('');
+ B.innerHTML=`
+ <div class="pf-grid">
+  <div class="card">
+   <h2 class="pf-h2"><i>১</i>${L_('ট্যারিফ ও মিটার','Tariff & meter')}</h2>
+   <div class="pf-dd"><button type="button" class="pf-ddb" id="pfDdB" aria-haspopup="listbox" aria-expanded="false"><span><b id="pfTarN"></b><small id="pfTarR"></small></span><span class="pf-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+   <ul class="pf-ddm" id="pfDdM" role="listbox" hidden>${opts}</ul></div>
+   <div class="seg" role="group" id="pfMt"><button type="button" data-pfmt="0">${L_('ফ্ল্যাট মিটার','Single-rate meter')}</button><button type="button" data-pfmt="1">${L_('TOD মিটার (পিক/অফ-পিক)','TOD meter (peak/off-peak)')}</button></div>
+   <div class="pf-f" id="pfRates"></div>
+   <div class="pf-f">
+    <div><label for="pfKw">${L_('অনুমোদিত লোড (kW)','Sanctioned load (kW)')}</label><input id="pfKw" type="number" min="1" step="1" data-pfk="kw"></div>
+    <div><label for="pfMd">${L_('সর্বোচ্চ চাহিদা MD (kW)','Max demand MD (kW)')}</label><input id="pfMd" type="number" min="1" step="1" data-pfk="md"></div>
+    <div><label for="pfMf">${L_('গুণক MF (CT অনুপাত)','Multiplying factor MF')}</label><input id="pfMf" type="number" min="1" step="1" data-pfk="mf"></div>
+   </div>
+   <p class="pf-note">${L_('MF বিলের কাগজে লেখা থাকে — CT ১০০/৫ হলে MF ২০। পিএফসি নিয়ম: অনুমোদিত লোড ২০ kW-এর বেশি হলে মাসিক গড় PF অন্তত ০.৯৫ রাখতে হয়।','MF is on the bill — CT 100/5 means MF 20. PFC rule: above 20 kW sanctioned load, monthly average PF must be at least 0.95.')}</p>
+  </div>
+  <div class="card">
+   <h2 class="pf-h2"><i>২</i>${L_('মিটার রিডিং — বিলের কাগজ থেকে','Meter readings — from the bill')}</h2>
+   <div class="pf-meter" aria-hidden="true"><div class="pf-mt"><span>3φ 4W · CT ${pfS().mf*5}/5A</span><span>TOD · kWh/kVArh</span></div>
+    <div class="pf-lcd"><div class="c" id="pfLc"></div><div class="v" id="pfLv"></div><span class="px-tg" id="pfLt"></span><span class="u" id="pfLu"></span></div>
+    <div class="pf-mb"><span style="display:flex;align-items:center;gap:6px;font:700 11px Geist,sans-serif"><span class="pf-led"></span>1600 imp/kWh</span><button type="button" class="pf-sb" id="pfScroll">▶ ${L_('পরের রিডিং','Next register')}</button></div></div>
+   <table class="pf-rt"><thead><tr><th>${L_('রেজিস্টার','Register')}</th><th>${L_('আগের','Previous')}</th><th>${L_('বর্তমান','Present')}</th><th style="text-align:right">× MF</th></tr></thead><tbody id="pfRows"></tbody></table>
+   <div class="seg" role="group" style="margin-top:12px" id="pfMode"><button type="button" data-pfa="1">${L_('PF রিডিং থেকে','PF from readings')}</button><button type="button" data-pfa="0">${L_('PF নিজে লিখুন','Type PF')}</button></div>
+   <span id="pfManW" style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;vertical-align:middle"><input id="pfMan" type="number" min="0.5" max="1" step="0.01" style="width:110px" data-pfk="pfm" aria-label="PF"></span>
+   <div class="pf-fx" id="pfFx"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <h2 class="pf-h2"><i>৩</i>${L_('ফলাফল — পিএফসি চার্জ','Result — PFC charge')}</h2>
+  <div class="pf-res"><svg id="pfG" viewBox="0 0 290 195" role="img"></svg><div><div class="pf-kp" id="pfK"></div><div class="pf-msg" id="pfMsg" aria-live="polite"></div></div></div>
+  <div class="scroll" style="margin-top:14px"><table class="rtab" id="pfTab"></table></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <h2 class="pf-h2"><i>৪</i>${L_('APFC প্যানেল — PF কীভাবে বাড়বে','APFC panel — how PF goes up')}</h2>
+  <p class="pf-note" style="margin-top:0">${L_('CT থেকে লোড দেখে APFC রিলে ধাপে ধাপে ক্যাপাসিটর চালু/বন্ধ করে, যাতে PF ০.৯৫–০.৯৯ থাকে। লোড স্লাইডার নাড়ান — কোন ক্যাপাসিটর ধরে দেখুন। ম্যানুয়ালে কন্টাক্টরে চাপ দিয়ে নিজে চালু/বন্ধ করুন।','The APFC relay reads the load through the CT and switches capacitor steps to hold PF at 0.95–0.99. Move the load slider to see which capacitors engage. In manual, tap a contactor to switch it.')}</p>
+  <div class="pf-ctl"><div class="sl"><label for="pfLoad">${L_('এখনকার লোড','Load now')}</label><input id="pfLoad" type="range" min="0" step="0.5"><b id="pfLoadV" style="min-width:70px"></b></div>
+   <div class="seg" role="group" id="pfRel"><button type="button" data-pfr="1">${L_('অটো (রিলে)','Auto (relay)')}</button><button type="button" data-pfr="0">${L_('ম্যানুয়াল','Manual')}</button></div></div>
+  <div class="px-cab"><div class="px-cab-in" id="pfCab"></div></div>
+  <div class="pf-after" id="pfAft"></div>
+  <div class="scroll"><table class="pf-bom" id="pfBom"></table></div>
+  <p class="pf-note" id="pfBn"></p>
+ </div>
+ <div class="card">
+  <h2 class="pf-h2"><i>৫</i>${L_('পিএফসি চার্জ কমানোর উপায়','How to cut the PFC charge')}</h2>
+  <ul class="pf-tips">
+   <li>${L_('<b>APFC প্যানেল বসান</b> — উপরের হিসাবমতো ক্যাপাসিটর ব্যাংক, টার্গেট PF ০.৯৮।','<b>Install an APFC panel</b> — capacitor bank sized as above, target PF 0.98.')}</li>
+   <li>${L_('<b>পুরনো ক্যাপাসিটর পরীক্ষা করুন</b> — ফুলে যাওয়া বা ফিউজ কাটা ধাপই PF নামার সবচেয়ে বড় কারণ। ক্ল্যাম্প মিটারে প্রতিটি ধাপের কারেন্ট মাপুন।','<b>Check old capacitors</b> — swollen units or blown fuses are the top reason PF drops. Clamp-test each step.')}</li>
+   <li>${L_('<b>অলস মোটর বন্ধ রাখুন</b> — কম লোডে চলা মোটরের PF খুব কম; সঠিক মাপের মোটর ও VFD ব্যবহার করুন।','<b>Switch off idling motors</b> — lightly loaded motors have very poor PF; use right-sized motors and VFDs.')}</li>
+   <li>${L_('<b>হারমোনিক বেশি হলে ডিটিউনড রিঅ্যাক্টর</b> — VFD, UPS, ইনভার্টার এসি বেশি থাকলে ৭% রিঅ্যাক্টরসহ ৪৮০/৫২৫V ক্যাপাসিটর নিন।','<b>Detuned reactors if harmonics are high</b> — with many VFDs, UPS or inverter ACs use 7% reactors with 480/525 V capacitors.')}</li>
+   <li>${L_('<b>লিডিং PF এড়ান</b> — রাতে লোড কমলে বেশি ক্যাপাসিটর চালু থাকলে PF লিডিং হয়; রিলে অটোতে রাখুন।','<b>Avoid leading PF</b> — at night with light load, too many capacitors make PF leading; keep the relay on auto.')}</li>
+  </ul>
+  <p class="pf-note">${L_('নিয়ম: PF ০.৯৫-এর নিচে প্রতি ০.০১ কমার জন্য এনার্জি চার্জের ০.৭৫% (০.৭৫ পর্যন্ত)। ০.৭৫-এর নিচে মাসে মাসে নোটিশ, টানা ৩ মাস থাকলে সংযোগ বিচ্ছিন্ন হতে পারে। ভ্যাট ৫% ধরা।','Rule: 0.75% of the energy charge for each 0.01 PF below 0.95 (down to 0.75). Below 0.75 a monthly notice; 3 months in a row can lead to disconnection. 5% VAT assumed.')}</p>
+ </div>`;
+ pfOn=[];pfQ=[];
+}
+function pfRegs(c){const tod=c.tod;return tod?[['t1','1.8.1',L('kWh অফ-পিক (T1)','kWh off-peak (T1)'),'kWh',c.t1],['t2','1.8.2',L('kWh পিক (T2)','kWh peak (T2)'),'kWh',c.t2],['q','3.8.0',L('kVArh রিঅ্যাকটিভ','kVArh reactive'),'kVArh',c.q]]:[['f','1.8.0',L('kWh মোট','kWh total'),'kWh',c.fl],['q','3.8.0',L('kVArh রিঅ্যাকটিভ','kVArh reactive'),'kVArh',c.q]]}
+function pfGauge(pf){const cx=145,cy=130,R=100,ang=p=>Math.PI*(1-(Math.min(1,Math.max(0.5,p))-0.5)/0.5),pt=(p,r)=>[cx+r*Math.cos(ang(p)),cy-r*Math.sin(ang(p))];
+ const arc=(a,b,col)=>{const [x1,y1]=pt(a,R),[x2,y2]=pt(b,R);return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="18" fill="none"/>`};
+ const [nx,ny]=pt(pf,R-22);let tk='';[0.5,0.6,0.7,0.75,0.8,0.85,0.9,0.95,1].forEach(p=>{const [a,b]=pt(p,R+12),[c,d]=pt(p,R-12);tk+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--mut)" stroke-width="1.5"/>`;if([0.5,0.75,0.95,1].includes(p)){const [tx,ty]=pt(p,R+24);tk+=`<text x="${tx}" y="${ty+4}" font-size="11" text-anchor="middle" fill="var(--mut)" font-weight="700">${p.toFixed(2)}</text>`}});
+ const col=pf>=0.95?'var(--teal)':pf>=0.75?'#e0a100':'var(--red)';
+ return arc(0.5,0.75,'#e0142b')+arc(0.75,0.95,'#f2b400')+arc(0.95,1,'#13a89e')+tk+`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="var(--ink)"/><text x="${cx}" y="${cy+42}" text-anchor="middle" font-size="30" font-weight="800" fill="${col}">${nf(pf,2)}</text><text x="${cx}" y="${cy+60}" text-anchor="middle" font-size="12" fill="var(--mut)" font-weight="700">${L('মাসিক গড় PF','Monthly avg PF')}</text>`}
+function pfRender(){pfS();if(pfLang!==S.lang||!$("#pfDdB")){pfBuild();pfLang=S.lang}pfUpd()}
+function pfUpd(){const P=pfS(),{k,T,r}=pfTar(),c=pfCalc(),bank=pfBank(c.pf);
+ $("#pfTarN").textContent=S.lang==='bn'?T.bn:T.en;$("#pfTarR").textContent=c.tod?L(`অফ-পিক ${rt(r.op)} · পিক ${rt(r.pk)} · ডিমান্ড ${nf(T.dem)} টাকা/kW`,`off-peak ${rt(r.op)} · peak ${rt(r.pk)} · demand ${T.dem} Tk/kW`):L(`ফ্ল্যাট ${rt(r.r)} · ডিমান্ড ${nf(T.dem)} টাকা/kW`,`flat ${rt(r.r)} · demand ${T.dem} Tk/kW`);
+ $$("#pfDdM li").forEach(li=>li.setAttribute('aria-selected',li.dataset.k===k));
+ const mt=$("#pfMt");mt.hidden=!T.op;mt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.pfmt==='1')===c.tod));
+ const rf=c.tod?[['op',L('অফ-পিক রেট','Off-peak rate'),r.op],['pk',L('পিক রেট (সন্ধ্যা ৫–রাত ১১)','Peak rate (5–11 pm)'),r.pk]]:[['r',L('ফ্ল্যাট রেট (টাকা/ইউনিট)','Flat rate (Tk/unit)'),r.r]];
+ const RW=$("#pfRates"),sig=rf.map(x=>x[0]).join()+k;if(RW.dataset.sig!==sig){RW.dataset.sig=sig;RW.innerHTML=rf.map(([kk,lb,v])=>`<div><label for="pfR_${kk}">${lb}</label><input id="pfR_${kk}" type="number" step="0.01" min="0" data-pfrate="${kk}" value="${v}"></div>`).join('')}
+ [['pfKw','kw'],['pfMd','md'],['pfMf','mf'],['pfMan','pfm']].forEach(([id,kk])=>{const e=$("#"+id);if(e&&document.activeElement!==e)e.value=P[kk]});
+ // registers
+ const regs=pfRegs(c);if(pfReg>=regs.length+1)pfReg=0;const rows=$("#pfRows"),rsig=regs.map(x=>x[0]).join()+S.lang;
+ if(rows.dataset.sig!==rsig){rows.dataset.sig=rsig;rows.innerHTML=regs.map(([kk,code,nm],i)=>{const pk=kk==='t1'?['t1p','t1c']:kk==='t2'?['t2p','t2c']:kk==='f'?['fp','fc']:['qp','qc'];return `<tr data-ri="${i}"><td><b style="font-size:13px">${nm}</b><br><small style="color:var(--mut)">${code}</small></td><td><input type="number" min="0" data-pfrd="${pk[0]}" aria-label="${nm} ${L('আগের','previous')}"></td><td><input type="number" min="0" data-pfrd="${pk[1]}" aria-label="${nm} ${L('বর্তমান','present')}"></td><td class="use" id="pfU_${kk}"></td></tr>`}).join('')}
+ rows.querySelectorAll('input[data-pfrd]').forEach(e=>{if(document.activeElement!==e)e.value=P.rd[e.dataset.pfrd]});
+ regs.forEach(([kk,,,un,v])=>{const e=$("#pfU_"+kk);if(e)e.textContent=nf(v,0)+' '+un});
+ rows.querySelectorAll('tr').forEach(tr=>tr.classList.toggle('on',+tr.dataset.ri===pfReg));
+ // LCD
+ const lcdList=[...regs.map(([kk,code,nm,un])=>{const pk=kk==='t1'?'t1c':kk==='t2'?'t2c':kk==='f'?'fc':'qc';return[code,String(Math.round(+P.rd[pk]||0)).padStart(8,'0'),nm,un]}),['13.7.0',c.pfR.toFixed(3),L('গড় পাওয়ার ফ্যাক্টর','Average power factor'),'cos φ']];
+ if(pfReg>=lcdList.length)pfReg=0;const lc=lcdList[pfReg];$("#pfLc").textContent=lc[0];$("#pfLv").textContent=lc[1];$("#pfLt").textContent=lc[2];$("#pfLu").textContent=lc[3];
+ $("#pfMode").querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.pfa==='1')===!!P.auto));$("#pfManW").style.display=P.auto?'none':'inline-flex';
+ $("#pfFx").innerHTML=P.auto?L(`<b>PF = kWh ÷ √(kWh² + kVArh²)</b><br><code>${nf(c.kwh,0)} ÷ √(${nf(c.kwh,0)}² + ${nf(c.q,0)}²) = ${nf(c.kwh,0)} ÷ ${nf(Math.sqrt(c.kwh*c.kwh+c.q*c.q),0)} = ${c.pfR.toFixed(3)}</code><br><small style="color:var(--mut)">প্রতিটি রেজিস্টার: (বর্তমান − আগের) × MF ${nf(P.mf)}</small>`,`<b>PF = kWh ÷ √(kWh² + kVArh²)</b><br><code>${nf(c.kwh,0)} ÷ √(${nf(c.kwh,0)}² + ${nf(c.q,0)}²) = ${c.pfR.toFixed(3)}</code><br><small style="color:var(--mut)">Each register: (present − previous) × MF ${P.mf}</small>`):L(`আপনার লেখা PF <b>${nf(c.pf,2)}</b> ধরা হচ্ছে। রিডিং থেকে হিসাব: ${c.pfR.toFixed(3)}`,`Using your PF <b>${c.pf.toFixed(2)}</b>. From readings: ${c.pfR.toFixed(3)}`);
+ // result
+ const G=$("#pfG");G.innerHTML=pfGauge(c.pf);G.setAttribute('aria-label',L(`মাসিক গড় PF ${c.pf.toFixed(2)}`,`Monthly average PF ${c.pf.toFixed(2)}`));
+ const K=(lb,v,cl)=>`<div class="pf-k ${cl||''}"><span>${lb}</span><b>${v}</b></div>`;
+ $("#pfK").innerHTML=K(L('মোট kWh','Total kWh'),nf(c.kwh,0))+K(L('এনার্জি চার্জ','Energy charge'),tk(c.E))+K(L('ধাপ (০.৯৫ থেকে)','Steps below 0.95'),nf(c.st)+` × ০.৭৫% = ${nf(c.st*0.75,2)}%`)+K(L('পিএফসি চার্জ (ভ্যাটসহ)','PFC charge (with VAT)'),tk(c.pfc+c.vat),c.pfc>0?'bad':'ok')+K(L('বছরে বাড়তি','Extra per year'),tk((c.pfc+c.vat)*12),c.pfc>0?'bad':'ok');
+ const M=$("#pfMsg");if(!c.ok){M.className='pf-msg na';M.textContent=L('অনুমোদিত লোড ২০ kW বা কম — পিএফসি চার্জ প্রযোজ্য নয়। তবু PF ভালো রাখলে তার ও ট্রান্সফরমারে লস কমে।','Sanctioned load is 20 kW or less — PFC charge does not apply. Good PF still cuts cable and transformer losses.')}
+ else if(c.pf<0.75){M.className='pf-msg bad';M.textContent=L(`PF ০.৭৫-এর নিচে! সর্বোচ্চ ১৫% পিএফসি (${tk(c.pfc)}) + মাসিক নোটিশ; টানা ৩ মাস থাকলে সংযোগ বিচ্ছিন্ন হতে পারে। এখনই APFC বসান।`,`PF below 0.75! Maximum 15% PFC (${tk(c.pfc)}) plus a monthly notice; 3 months in a row can lead to disconnection.`)}
+ else if(c.st>0){M.className='pf-msg bad';M.textContent=L(`PF ${nf(c.pf,2)} — ০.৯৫ থেকে ${nf(c.st)} ধাপ কম। এনার্জি চার্জের ${nf(c.st*0.75,2)}% = ${tk(c.pfc)}, ভ্যাটসহ ${tk(c.pfc+c.vat)} বাড়তি। নিচের প্যানেলে ${nf(bank.total,1)} kVAR ক্যাপাসিটর লাগালে এটা শূন্য হবে।`,`PF ${c.pf.toFixed(2)} — ${c.st} steps below 0.95. ${(c.st*0.75).toFixed(2)}% of energy charge = ${tk(c.pfc)}, ${tk(c.pfc+c.vat)} with VAT. A ${bank.total} kVAR bank below brings it to zero.`)}
+ else{M.className='pf-msg ok';M.textContent=L('PF ০.৯৫ বা বেশি — কোনো পিএফসি চার্জ নেই। 👍','PF is 0.95 or more — no PFC charge. 👍')}
+ $("#pfTab").innerHTML=`<thead><tr><th>PF</th><th>${L('ধাপ','Steps')}</th><th>${L('বাড়তি %','Extra %')}</th><th class="n">${L('পিএফসি (টাকা)','PFC (Tk)')}</th></tr></thead><tbody>`+[0.95,0.94,0.92,0.90,0.88,0.85,0.80,0.75].map(x=>{const s=Math.max(0,Math.floor((0.95-x)*100+1e-6));return `<tr${Math.abs(x-c.pf)<0.005?' style="background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700"':''}><td>${nf(x,2)}</td><td>${nf(s)}</td><td>${nf(s*0.75,2)}%</td><td class="n">${c.ok?tk(c.E*0.0075*s):'—'}</td></tr>`}).join('')+'</tbody>';
+ pfPanel(c,bank)}
+function pfPanel(c,bank){const P=pfS(),md=+P.md||0,steps=bank.steps,n=steps.length,Lr=$("#pfLoad");
+ Lr.max=md;if(P.load>md)P.load=md;if(document.activeElement!==Lr)Lr.value=P.load;const L0=+P.load||0;$("#pfLoadV").textContent=nf(L0,1)+' kW';
+ $("#pfRel").querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.pfr==='1')===!!P.relay));
+ if(pfOn.length!==n)pfOn=steps.map(()=>false);
+ const Ql=L0*pfTan(c.pf);
+ if(P.relay&&n){const tgt=pfBest(steps,Ql,L0);pfQueue(tgt)}
+ const Qc=steps.reduce((a,s,i)=>a+(pfOn[i]?s:0),0),Qn=Ql-Qc,pfA=L0>0?L0/Math.sqrt(L0*L0+Qn*Qn):1,lead=Qn<-0.01;
+ const kva0=Math.sqrt(L0*L0+Ql*Ql),kva1=Math.sqrt(L0*L0+Qn*Qn),I0=kva0*1000/(Math.sqrt(3)*415),I1=kva1*1000/(Math.sqrt(3)*415);
+ const Itot=pfI(bank.total),mccb=pfNext(PF_MCCB,Itot*1.6),ct=pfNext(PF_CT,(md*1000/(Math.sqrt(3)*415*Math.max(0.5,c.pf)))*1.25);
+ const cab=$("#pfCab");
+ if(!n){cab.innerHTML=`<div style="padding:30px;text-align:center;font-weight:700">${L('PF আগে থেকেই ০.৯৮-এর কাছে — ক্যাপাসিটর লাগবে না।','PF is already near 0.98 — no capacitors needed.')}</div>`}
+ else{const sig=steps.join()+S.lang;if(cab.dataset.sig!==sig){cab.dataset.sig=sig;
+  cab.innerHTML=`<div class="px-cab-top"><div class="px-mccb">${L('ইনকামিং','Incoming')}<br>MCCB<div class="px-tg"></div>${mccb}A · 3P</div>
+   <div class="px-ct"><div class="px-ring"></div><div style="text-align:center">CT ${ct}/5A<br><small>${L('রিলের জন্য, R ফেজ','to relay, R phase')}</small></div></div>
+   <div class="px-relay">APFC ${L('রিলে','relay')} · ${n} ${L('ধাপ','step')}<div class="px-scr"><small>cos φ ${L('টার্গেট','target')} 0.98</small><span id="pfRs"></span></div><div class="px-leds" id="pfRl">${steps.map((_,i)=>`<i>${i+1}</i>`).join('')}</div></div></div>
+   <div class="px-bus"><i></i><i></i><i></i><small>${L('কপার বাসবার — R · Y · B','Copper busbar — R · Y · B')}</small></div>
+   <div class="px-steps" style="--n:${n}">${steps.map((s,i)=>{const I=pfI(s),fz=pfNext(PF_FUSE,I*1.8);return `<div class="px-st" data-si="${i}"><div class="px-fz" title="HRC ${fz}A"><i></i><i></i><i></i></div><span class="px-lb">HRC ${fz}A</span><button type="button" class="px-ctr" data-pfc="${i}" aria-label="${L('ধাপ','Step')} ${i+1} ${s} kVAR"><span class="px-lamp"></span>K${i+1}<br>${s} kVAR</button><div class="px-cap">${s}<br>kVAR<br><small style="font-size:9px">440V 3φ</small></div><span class="px-lb">${L('ধাপ','Step')} ${i+1}</span></div>`}).join('')}</div>`}
+  cab.querySelectorAll('.px-st').forEach((e,i)=>e.classList.toggle('on',!!pfOn[i]));cab.querySelectorAll('#pfRl i').forEach((e,i)=>e.classList.toggle('on',!!pfOn[i]));
+  const rs=$("#pfRs");if(rs)rs.textContent=(lead?'-':'')+pfA.toFixed(2)+(lead?' C':' L')}
+ const K=(lb,v,cl)=>`<div class="pf-k ${cl||''}"><span>${lb}</span><b>${v}</b></div>`;
+ $("#pfAft").innerHTML=K(L('ক্যাপাসিটর ছাড়া PF','PF without capacitors'),nf(c.pf,2),'bad')+K(L('এখন PF (রিলের পরে)','PF now (with relay)'),nf(pfA,2)+(lead?L(' লিডিং',' leading'):''),pfA>=0.95&&!lead?'ok':'bad')+K(L('চালু ক্যাপাসিটর','Capacitors on'),nf(Qc,1)+' / '+nf(bank.total,1)+' kVAR')+K(L('লাইন কারেন্ট','Line current'),nf(I0,0)+' → '+nf(I1,0)+' A',I1<I0?'ok':'')+K(L('তারে লস কমবে','Cable loss cut'),L0>0?nf((1-(I1*I1)/(I0*I0||1))*100,0)+'%':'—','ok')+K(L('মাসে বাঁচবে','Saved per month'),tk(c.pfc+c.vat),'ok');
+ $("#pfBom").innerHTML=n?`<thead><tr><th>${L('ধাপ','Step')}</th><th>kVAR</th><th>${L('কারেন্ট','Current')}</th><th>${L('HRC ফিউজ','HRC fuse')}</th><th>${L('কন্টাক্টর','Contactor')}</th><th>${L('তার (কপার)','Cable (Cu)')}</th></tr></thead><tbody>`+steps.map((s,i)=>{const I=pfI(s);return `<tr><td>${i+1}</td><td>${nf(s,1)}</td><td>${nf(I,1)} A</td><td>${pfNext(PF_FUSE,I*1.8)} A</td><td>${L('ক্যাপাসিটর ডিউটি','Capacitor duty')} ${nf(s,1)} kVAR</td><td>${nf(pfCable(I*1.5),1)} mm²</td></tr>`}).join('')+`<tr style="font-weight:700"><td>${L('মোট','Total')}</td><td>${nf(bank.total,1)}</td><td>${nf(Itot,1)} A</td><td colspan="3">${L(`ইনকামিং MCCB ${mccb}A · APFC রিলে ${n} ধাপ · CT ${ct}/5A`,`Incoming MCCB ${mccb}A · ${n}-step APFC relay · CT ${ct}/5A`)}</td></tr></tbody>`:'';
+ $("#pfBn").innerHTML=n?L(`হিসাব: Q = P × (tan φ₁ − tan φ₂) = ${nf(md)} kW × (${pfTan(c.pf).toFixed(3)} − ${pfTan(0.98).toFixed(3)}) = <b>${nf(bank.need,1)} kVAR</b>; ১৫% বাড়তি রেখে ${nf(bank.total,1)} kVAR, ধাপ ১:১:২:২ অনুপাতে। ক্যাপাসিটর ৪৪০V রেটিং (৪১৫V লাইনে), প্রতিটিতে ডিসচার্জ রেজিস্টর থাকতে হবে। হারমোনিক বেশি হলে ৭% ডিটিউনড রিঅ্যাক্টর। আনুমানিক ডিজাইন — বসানোর আগে লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে যাচাই করুন।`,`Sizing: Q = P × (tan φ₁ − tan φ₂) = ${md} kW × (${pfTan(c.pf).toFixed(3)} − ${pfTan(0.98).toFixed(3)}) = <b>${nf(bank.need,1)} kVAR</b>; with 15% margin ${bank.total} kVAR in 1:1:2:2 steps. 440 V rated capacitors on a 415 V line, each with discharge resistors. Use 7% detuned reactors if harmonics are high. Indicative design — have a licensed electrician verify.`):''}
+function pfQueue(tgt){const diff=tgt.map((v,i)=>v!==pfOn[i]?i:-1).filter(i=>i>=0);
+ if(!diff.length){pfQ=[];return}const key=tgt.join();if(pfQ.key===key&&pfTimer)return;pfQ=diff;pfQ.key=key;clearTimeout(pfTimer);
+ const step=()=>{if(!pfQ.length||view!=='pfc'){pfTimer=null;return}const i=pfQ.shift();pfOn[i]=tgt[i];pfTimer=pfQ.length?setTimeout(step,RM?0:420):null;pfUpd()};pfTimer=setTimeout(step,RM?0:300)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const dd=t.closest('#pfDdB');if(dd){const m=$("#pfDdM"),o=m.hidden;m.hidden=!o;dd.setAttribute('aria-expanded',o);return}
+ const li=t.closest('#pfDdM li');if(li){const P=pfS();P.tar=li.dataset.k;P.r=null;P.tod=!!SM_TAR[P.tar].op;$("#pfDdM").hidden=true;$("#pfDdB").setAttribute('aria-expanded','false');save();pfUpd();return}
+ if(!t.closest('.pf-dd')&&$("#pfDdM")&&!$("#pfDdM").hidden){$("#pfDdM").hidden=true;$("#pfDdB").setAttribute('aria-expanded','false')}
+ const mt=t.closest('[data-pfmt]');if(mt){pfS().tod=mt.dataset.pfmt==='1';pfReg=0;save();pfUpd();return}
+ const md=t.closest('[data-pfa]');if(md){pfS().auto=md.dataset.pfa==='1';save();pfUpd();return}
+ const rl=t.closest('[data-pfr]');if(rl){pfS().relay=rl.dataset.pfr==='1';clearTimeout(pfTimer);pfTimer=null;pfQ=[];save();pfUpd();return}
+ const ct=t.closest('[data-pfc]');if(ct){const P=pfS();if(P.relay){P.relay=false;clearTimeout(pfTimer);pfTimer=null;pfQ=[]}const i=+ct.dataset.pfc;pfOn[i]=!pfOn[i];save();pfUpd();return}
+ if(t.closest('#pfScroll')){pfReg++;pfUpd();return}
+ const tr=t.closest('#pfRows tr');if(tr&&!t.closest('input')){pfReg=+tr.dataset.ri;pfUpd()}});
+document.addEventListener('focusin',e=>{const tr=e.target.closest&&e.target.closest('#pfRows tr');if(tr&&pfReg!==+tr.dataset.ri){pfReg=+tr.dataset.ri;$$("#pfRows tr").forEach(x=>x.classList.toggle('on',x===tr));pfUpd()}});
+document.addEventListener('input',e=>{const el=e.target,P=S.pf;if(!P||!el.closest||!el.closest('#vPfc'))return;
+ if(el.dataset.pfk){const v=+el.value;if(el.dataset.pfk==='pfm'){if(v>=0.5&&v<=1)P.pfm=v}else if(v>0)P[el.dataset.pfk]=v}
+ else if(el.dataset.pfrd){P.rd[el.dataset.pfrd]=+el.value||0}
+ else if(el.dataset.pfrate){const {k,r}=pfTar();P.r=Object.assign({},r,{k,[el.dataset.pfrate]:+el.value||0})}
+ else if(el.id==='pfLoad'){P.load=+el.value}
+ save();pfUpd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$("#pfDdM")&&!$("#pfDdM").hidden){$("#pfDdM").hidden=true;$("#pfDdB").setAttribute('aria-expanded','false');$("#pfDdB").focus()}});
 
 const asRes=f=>function(...a){if(RES_HOLD)return f.apply(this,a);const sv=S.tar,sd=S.dem;RES_HOLD={tar:sv,dem:sd};if(sv==="E")S.dem=(S.demT&&S.demT.A)||42;S.tar="A";try{return f.apply(this,a)}finally{S.tar=sv;S.dem=sd;RES_HOLD=null}};
 smEngine=asRes(smEngine);smUpdate=asRes(smUpdate);smRender=asRes(smRender);smcCard=asRes(smcCard);smcAnswer=asRes(smcAnswer);smcWelcome=asRes(smcWelcome);smcCalc=asRes(smcCalc);
