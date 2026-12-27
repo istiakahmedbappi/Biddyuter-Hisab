@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /android/
+
+Sitemap: https://istiakahmedbappi.github.io/Biddyuter-Hisab/sitemap.xml
