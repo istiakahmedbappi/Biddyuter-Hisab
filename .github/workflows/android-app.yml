@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'android/**', '.github/workflows/android-app.yml']
+    paths: ['index.html', 'providers.js', 'android/**', '.github/workflows/android-app.yml']
     tags: ['app-v*']
 
 permissions:
@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets
           cp index.html android/app/src/main/assets/index.html
+          cp providers.js android/app/src/main/assets/providers.js
           # the app does not send visit-counter hits
           sed -i 's#https://abacus.jasoncameron.dev/#https://counter.invalid/#' android/app/src/main/assets/index.html
 

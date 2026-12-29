@@ -226,6 +226,23 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--acc);bac
 .mis{counter-reset:m;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
 .mis li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
 .mis li::before{counter-increment:m;content:counter(m);width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:14px}
+.pv-tools{margin-bottom:14px}.pv-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.pv-f label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);min-width:0}.pv-f label[hidden]{display:none}
+.pv-f select,.pv-f input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;width:100%}
+.pv-u{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pv-u button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.pv-u button b{font-weight:700;opacity:.75;margin-left:4px}.pv-u button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pv-sum{margin:12px 0 0;font-size:14px;color:var(--mut)}.pv-sum b{color:var(--ink)}
+.pv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pv-c{display:flex;flex-direction:column;gap:6px;padding:16px}.pv-h h3{margin:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.pv-bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pvb{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--mut) 14%,transparent)}
+.pvb-ph{font-weight:500}.pvu-BREB{color:#0f8a3c}.pvu-BPDB{color:#1d63d8}.pvu-NESCO{color:#8a4bd6}.pvu-WZPDCL{color:#c26a00}.pvu-DESCO{color:#0b8a9c}.pvu-DPDC{color:#d2283c}
+.pv-u button.pvu-BREB,.pv-u button.pvu-BPDB,.pv-u button.pvu-NESCO,.pv-u button.pvu-WZPDCL,.pv-u button.pvu-DESCO,.pv-u button.pvu-DPDC{color:var(--ink)}.pv-u button[aria-pressed="true"]{color:#fff}
+.pv-ad,.pv-em{margin:0;overflow-wrap:anywhere;line-height:1.55}.pv-ar{margin:0;color:var(--teal)}.pv-fl{margin:0;color:#b4560b}
+.pv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.pv-act a,.pv-act button{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.pv-act .ghost,.pv-more .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.pv-act .pri{font-weight:700;background:var(--acc);border:1px solid var(--acc);color:#fff}
+.pv-more{text-align:center;margin:16px 0}.pv-more .ghost{min-height:44px;padding:0 22px;border-radius:12px;font:inherit;cursor:pointer}
+.pv-tips li{margin:6px 0}.pv-link{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}.pv-link p{margin:0}
+@media(max-width:700px){.pv-f{grid-template-columns:1fr}.pv-list{grid-template-columns:1fr}}
 .me .me-h{display:flex;gap:14px;align-items:center}.me-av{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--acc),#f5a524);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}.me h2{margin:2px 0}.me-p{margin:12px 0 0;line-height:1.75}.me-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.me-g h3{margin:0 0 6px;font-size:15px}.me-l{margin:0;padding-left:18px;line-height:1.7}.me-l li{margin:3px 0}.me-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.me-tags span{padding:6px 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.me-q{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--acc);border-radius:8px;background:color-mix(in srgb,var(--acc) 7%,transparent);font-style:italic}.me-c{margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}.me-c a{color:inherit}@media(max-width:700px){.me-g{grid-template-columns:1fr}}
 .dev{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .dev a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
@@ -578,6 +595,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
       <a href="#equip" data-nav="equip" data-t="navEq"></a>
       <a href="#brk" data-nav="brk" data-t="navBrk"></a>
       <a href="#pfc" data-nav="pfc" data-t="navPfc"></a>
+      <a href="#prov" data-nav="prov" data-t="navPv"></a>
       <a href="#load" data-nav="load" data-t="navLoad"></a>
       <a href="#uses" data-nav="uses" data-t="navUses"></a>
       <a href="#about" data-nav="about" data-t="navAbout"></a>
@@ -696,6 +714,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 <div id="vSol" hidden>
   <section class="phero"><div class="wrap"><h1 data-t="solT"></h1><p data-t="solSub"></p></div></section>
   <div class="wrap pbody">
+    <div class="card pv-link"><p class="sm" data-t="pvLk"></p><a class="pri" href="#prov" data-nav="prov" data-t="pvLkB"></a></div>
     <div class="card sc-box">
       <div class="sc-bar"><span id="scPL"></span><select id="scPW" aria-label="panel watt"></select><input id="scPWc" type="number" min="50" max="1000" step="5" inputmode="numeric" hidden><span class="sc-note" id="scPInfo" style="margin:0"></span></div>
       <div class="sc-msgs" id="scMsgs" aria-live="polite"></div>
@@ -730,6 +749,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 <div id="vEq" hidden>
   <section class="phero"><div class="wrap"><h1 data-t="eqT"></h1><p data-t="eqSub"></p></div></section>
   <div class="wrap pbody">
+    <div class="card pv-link"><p class="sm" data-t="pvLk"></p><a class="pri" href="#prov" data-nav="prov" data-t="pvLkB"></a></div>
     <div class="card sc-box" style="margin-bottom:16px">
       <div class="sc-bar" id="eqcBar"></div>
       <div class="sc-msgs" id="eqcMsgs" aria-live="polite" style="min-height:220px;max-height:min(56vh,560px)"></div>
@@ -809,6 +829,10 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 </div>
 
 <!-- ================= EXTRA LOAD ================= -->
+<div id="vPv" hidden>
+  <section class="phero"><div class="wrap"><h1 id="pvH"></h1><p id="pvSub"></p></div></section>
+  <div class="wrap pbody" id="pvBody"></div>
+</div>
 <div id="vPfc" hidden>
   <section class="phero"><div class="wrap"><h1 id="pfH"></h1><p id="pfSub"></p></div></section>
   <div class="wrap pbody" id="pfBody"></div>
@@ -1098,7 +1122,7 @@ why:"In June 2026 BERC adjusted retail electricity prices. For homes, every unit
 pr2:"Your readings and lists stay on your phone or browser and are never sent anywhere.",pr3:"Bangla and English, easy on mobile, chat in plain words.",pr4:"BERC's June 2026 rates and 8 tariffs; edit them yourself if they change."});
 // ===== vision, mission & about me (29 Dec 2026) =====
 Object.assign(T.bn,{
-abT:"ভিশন, মিশন ও আমার কথা",navAbout:"পরিচিতি",abSub:"বাসা থেকে কারখানা — বিদ্যুতের প্রতিটি ইউনিট আর প্রতিটি টাকার হিসাব হোক স্বচ্ছ, আগাম জানা আর আপনার হাতে।",
+abT:"ভিশন, মিশন ও আমার কথা",navAbout:"পরিচিতি",navPv:"সোলার প্রোভাইডার",pvLk:"☀️ সোলার বসাতে চান? আপনার জেলার ৮,৪০০+ তালিকাভুক্ত সোলার সার্ভিস প্রোভাইডারের নাম, মোবাইল ও ইমেইল দেখুন।",pvLkB:"জেলার প্রোভাইডার দেখুন →",abSub:"বাসা থেকে কারখানা — বিদ্যুতের প্রতিটি ইউনিট আর প্রতিটি টাকার হিসাব হোক স্বচ্ছ, আগাম জানা আর আপনার হাতে।",
 vis:"এমন এক বাংলাদেশ, যেখানে কোনো পরিবার, বাড়িওয়ালা, ভাড়াটিয়া, দোকান বা কারখানাকে বিদ্যুৎ বিল দেখে অবাক হতে হবে না। সবাই বিল আসার আগেই জানবেন কত আসবে, কেন আসবে, আর কীভাবে কমানো যায় — তথ্যের ভিত্তিতে নিরাপদে বিদ্যুৎ ব্যবহার করবেন, আর ধীরে ধীরে সৌরশক্তির দিকে এগিয়ে যাবেন।",
 mis1:"BERC-এর সর্বশেষ মূল্যহার — আবাসিক স্ল্যাব, বাণিজ্যিক, শিল্প, MT ও ইভি চার্জিং — সহজ বাংলায়, ধাপে ধাপে হিসাবসহ সবার হাতে পৌঁছে দেওয়া।",
 mis2:"মিটার রিডিং আর যন্ত্রের লোড থেকে বিল আসার আগেই পূর্বাভাস দেওয়া — কবে কোন স্ল্যাব পার হবে, আর কী করলে থামানো যাবে।",
@@ -1114,7 +1138,7 @@ meTg1:"⚡ বিদ্যুৎ বিল ও ট্যারিফ",meTg2:"☀
 meQ:"“বিদ্যুতের হিসাব সবার বোঝার অধিকার আছে — বিল আসার পরে নয়, আগে।”",
 devT:"যোগাযোগ — প্রশ্ন, পরামর্শ বা ভুল চোখে পড়লে জানান"});
 Object.assign(T.en,{
-abT:"Vision, mission & about me",navAbout:"About",abSub:"From homes to factories — every unit and every taka of electricity, clear, known in advance and in your hands.",
+abT:"Vision, mission & about me",navAbout:"About",navPv:"Solar providers",pvLk:"☀️ Planning solar? See names, mobiles and emails of 8,400+ listed solar service providers in your district.",pvLkB:"See providers in my district →",abSub:"From homes to factories — every unit and every taka of electricity, clear, known in advance and in your hands.",
 vis:"A Bangladesh where no family, landlord, tenant, shop or factory is surprised by an electricity bill. Everyone knows before the bill arrives what it will be, why, and how to lower it — using power safely, deciding on facts, and moving step by step towards solar.",
 mis1:"Bring BERC's latest rates — residential slabs, commercial, industry, MT and EV charging — to everyone in plain Bangla, with step-by-step working.",
 mis2:"Forecast the bill from meter readings and appliance load before it arrives — when each slab will be crossed, and what stops it.",
@@ -1283,7 +1307,7 @@ function setBig(x){const el=$("#hBig"),to=Math.round(x),from=bigV==null?0:bigV,t
 
 // ===== render =====
 let view="home",sel=null,F_=null,PL_=null,draft=null,exU=350,VIS=null;
-const VIEWS=["home","rates","calc","sub","solar","equip","brk","pfc","load","uses","about"];
+const VIEWS=["home","rates","calc","sub","solar","equip","prov","brk","pfc","load","uses","about"];
 function render(){
   ["#tarHome","#tarCalc","#tarSet"].forEach(id=>{const el=$(id);if(el)el.innerHTML=tarBar()});
   if(!TGTS().includes(S.target))S.target=300;
@@ -1291,11 +1315,11 @@ function render(){
   $("#lbn").setAttribute("aria-pressed",S.lang==="bn");$("#len").setAttribute("aria-pressed",S.lang==="en");
   $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$$("[data-th]").forEach(el=>el.innerHTML=t(el.dataset.th));
   $$(".nav a").forEach(a=>{if(a.dataset.nav===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});navFocus();
-  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vPfc").hidden=view!=="pfc";$("#vSol").hidden=view!=="solar";$("#vEq").hidden=view!=="equip";$("#vSub").hidden=view!=="sub";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
+  $("#vHome").hidden=view!=="home";$("#vRates").hidden=view!=="rates";$("#vLoad").hidden=view!=="load";$("#vCalc").hidden=view!=="calc";$("#vBrk").hidden=view!=="brk";$("#vPfc").hidden=view!=="pfc";$("#vPv").hidden=view!=="prov";$("#vSol").hidden=view!=="solar";$("#vEq").hidden=view!=="equip";$("#vSub").hidden=view!=="sub";$("#vUses").hidden=view!=="uses";$("#vAbout").hidden=view!=="about";
   if(VIS!=null)$("#visits").textContent=nf(VIS);
   document.title=(S.lang==="bn"?"বিদ্যুতের হিসাব — বিদ্যুৎ বিল ক্যালকুলেটর (BERC স্ল্যাব রেট ২০২৬) | Electricity Bill Calculator Bangladesh":"Bidyuter Hisab — Electricity Bill Calculator Bangladesh (BERC slab rates 2026) | বিদ্যুৎ বিল হিসাব");
   save();
-  if(view==="home"){renderHome();hccSetup()}else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc"){renderCalc();lccSetup()}else if(view==="brk")bkRender();else if(view==="pfc")pfRender();else if(view==="solar")solRender();else if(view==="equip")eqRender();else if(view==="sub")smRender();else if(view==="uses")renderUses();
+  if(view==="home"){renderHome();hccSetup()}else if(view==="rates")renderRates();else if(view==="load")renderLoad();else if(view==="calc"){renderCalc();lccSetup()}else if(view==="brk")bkRender();else if(view==="pfc")pfRender();else if(view==="prov")pvRender();else if(view==="solar")solRender();else if(view==="equip")eqRender();else if(view==="sub")smRender();else if(view==="uses")renderUses();
 }
 function renderHome(){
   $("#mAvg").setAttribute("aria-pressed",S.mode==="avg");$("#mRead").setAttribute("aria-pressed",S.mode==="read");
@@ -2705,6 +2729,83 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   else if(k==='cap'){const [kw,pf]=v.split('|').map(Number);P.md=kw;P.auto=false;P.pfm=pf;P.load=Math.round(kw*0.7*2)/2;save();pfUpd();pzOpen(false);const el=$("#pfCab");if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}});
 document.addEventListener('keydown',e=>{if(e.target.id==='pzText'&&e.key==='Enter'){e.preventDefault();pzAsk(e.target.value)}if(e.key==='Escape'&&$("#pzChat")&&$("#pzChat").classList.contains('open'))pzOpen(false)});
 setTimeout(()=>{try{if(localStorage.getItem('slabwatch.pzseen'))$("#pzFab").classList.add('seen')}catch(e){};if($("#pzSug"))chatSugUI($("#pzSug"),$("#pzText"),pzQ(),q=>pzAsk(q))},0);
+
+// ===== solar service provider directory (64 districts) =====
+const PV_SRC="providers.js?v=20261208",PV_WEB="https://istiakahmedbappi.github.io/Biddyuter-Hisab/providers.js?v=20261208";
+const PV_UB={BREB:['পল্লী বিদ্যুৎ (BREB)','Rural Electrification (BREB)'],BPDB:['বিউবো (BPDB)','Power Development Board (BPDB)'],NESCO:['নেসকো (NESCO)','NESCO'],WZPDCL:['ওজোপাডিকো (WZPDCL)','West Zone (WZPDCL)'],DESCO:['ডেসকো (DESCO)','DESCO'],DPDC:['ডিপিডিসি (DPDC)','DPDC']};
+let PV=null,PVP=null,PVF=0,pvBuilt=false,pvShown=30,pvGroups=[];
+function pvS(){S.pv=S.pv||{d:-1,u:-1,a:'',q:''};if(typeof S.pv.a!=='string')S.pv.a='';return S.pv}
+const pvAT=i=>{PV._at=PV._at||[];return PV._at[i]||(PV._at[i]=PV.a[i].split(/\s*,\s*/).filter(Boolean))};
+function pvLoad(){if(PV)return Promise.resolve(PV);if(window.BH_PROV){PV=window.BH_PROV;return Promise.resolve(PV)}
+ if(!PVP){PVF=0;const add=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=()=>window.BH_PROV?ok(window.BH_PROV):no(new Error('empty'));sc.onerror=()=>{sc.remove();no(new Error('load'))};document.head.appendChild(sc)});
+  PVP=add(PV_SRC).catch(()=>add(PV_WEB)).then(d=>{PV=d;return d}).catch(e=>{PVP=null;PVF=1;throw e})}
+ return PVP}
+const pvEsc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pvDN=i=>L(PV.d[i][1],PV.d[i][0]);
+const pvPh=p=>p.length===11&&p[0]==='0'?p.slice(0,5)+'-'+p.slice(5):p;
+function pvBuild(){const b=$("#pvBody");
+ b.innerHTML=`<div class="card pv-tools">
+  <div class="pv-f"><label class="fl"><span>${L('জেলা','District')}</span><select id="pvD"></select></label>
+  <label class="fl" id="pvAF" hidden><span>${L('এলাকা (DPDC / DESCO অফিস)','Area (DPDC / DESCO office)')}</span><select id="pvA"></select></label>
+  <label class="fl pv-qf"><span>${L('নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন','Search name, mobile or address')}</span><input id="pvQ" type="search" autocomplete="off" placeholder="${L('যেমন: Rahimafrooz বা 01711','e.g. Rahimafrooz or 01711')}"></label></div>
+  <div class="pv-u" id="pvU" role="group" aria-label="utility"></div>
+  <p class="pv-sum" id="pvSum" aria-live="polite">${L('তালিকা লোড হচ্ছে…','Loading the list…')}</p></div>
+ <div class="pv-list" id="pvList"></div>
+ <p class="pv-more"><button type="button" class="ghost" id="pvMore" hidden>${L('আরও দেখুন','Show more')}</button></p>
+ <div class="two sec"><div class="card"><h2>${L('প্রোভাইডার বাছাইয়ের আগে','Before you choose')}</h2><ol class="mis pv-tips">
+  <li>${L('অন্তত ৩টি প্রোভাইডারের কাছ থেকে লিখিত দর নিন — প্যানেল, ইনভার্টার, ব্যাটারির ব্র্যান্ড ও মডেলসহ।','Get written quotes from at least 3 providers, with panel, inverter and battery brand and model.')}</li>
+  <li>${L('প্যানেল ও ইনভার্টার SREDA অনুমোদিত কিনা "SREDA তালিকা" পেজে মিলিয়ে নিন।','Check the panel and inverter are SREDA approved on the "SREDA list" page.')}</li>
+  <li>${L('ট্রেড লাইসেন্স, আগের কাজের ঠিকানা আর ওয়ারেন্টির কাগজ চেয়ে নিন।','Ask for the trade licence, addresses of past work and warranty papers.')}</li>
+  <li>${L('নেট মিটারিং লাগলে বিতরণ সংস্থার আবেদন ও মিটারের কাজ কে করবে, তা চুক্তিতে লিখে নিন।','If you need net metering, put in the contract who handles the utility application and meter.')}</li>
+  <li>${L('পুরো টাকা আগে দেবেন না — কাজের ধাপ অনুযায়ী কিস্তিতে দিন।','Don\'t pay everything in advance — pay in stages as the work is done.')}</li></ol></div>
+ <div class="card"><h2>${L('তালিকার তথ্য','About this list')}</h2><p class="sm" style="line-height:1.75">${L(`ছয় বিতরণ সংস্থার (BREB, BPDB, NESCO, WZPDCL, DESCO, DPDC) প্রকাশিত সোলার সার্ভিস প্রোভাইডার তালিকা থেকে সংকলিত একটি ডিরেক্টরি; তালিকার তারিখ ৮ ডিসেম্বর ২০২৬। নাম, ঠিকানা, ফোন ও ইমেইল ডিরেক্টরিতে যেমন আছে তেমন। <b>"যাচাই হয়নি"</b> চিহ্নিত তথ্য স্ক্যান করা কাগজ থেকে নেওয়া, তাই ভুল থাকতে পারে।<br><br>তালিকায় থাকা মানে এই অ্যাপের সুপারিশ নয়। কাজ দেওয়ার আগে বিতরণ সংস্থার নিজস্ব নোটিশে মিলিয়ে নিন।`,`Compiled from the solar service provider lists published by the six utilities (BREB, BPDB, NESCO, WZPDCL, DESCO, DPDC); list date 8 December 2026. Names, addresses, phones and emails are as shown in the directory. Entries marked <b>"not verified"</b> come from scanned papers and may contain errors.<br><br>Being listed is not a recommendation by this app. Check against the utility's own notice before giving work.`)}</p>
+ <p class="xs mut" style="margin-top:10px">${L('তথ্যসূত্র','Source')}: <a href="https://bcs24admin.org.bd/serviceprovider/" target="_blank" rel="noopener">bcs24admin.org.bd/serviceprovider</a> · ${L('সরকারি তালিকা','Official lists')}: <a href="https://egcb.gov.bd/pages/static-pages/6b178a57a7421ebee9397179" target="_blank" rel="noopener">egcb.gov.bd</a></p></div></div>`;
+ $("#pvD").addEventListener('change',e=>{const P=pvS();P.d=+e.target.value;P.u=-1;P.a='';save();pvPaintU();pvFilter()});
+ $("#pvA").addEventListener('change',e=>{pvS().a=e.target.value;save();pvFilter()});
+ $("#pvQ").addEventListener('input',e=>{pvS().q=e.target.value;save();pvFilter()});
+ $("#pvU").addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(!b)return;const P=pvS();P.u=+b.dataset.u;P.a='';save();pvPaintU();pvFilter()});
+ $("#pvMore").addEventListener('click',()=>{pvShown+=30;pvPaint()});
+ $("#pvList").addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(!c)return;const t=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent=L('✅ কপি হয়েছে','✅ Copied');setTimeout(()=>{c.textContent=L('📋 কপি','📋 Copy')},1500)}).catch(()=>{})});
+ pvBuilt=true}
+function pvReady(){const P=pvS(),sets=PV.d.map(()=>new Set());PV.r.forEach(r=>sets[r[0]].add(r[4]));const cnt=sets.map(x=>x.size);
+ if(P.d===-1||P.d<-2||P.d>=PV.d.length){const dh=PV.d.findIndex(x=>x[0]==='Dhaka');P.d=dh<0?0:dh}
+ const ord=PV.d.map((x,i)=>i).sort((a,b)=>pvDN(a).localeCompare(pvDN(b),S.lang==='en'?'en':'bn'));
+ $("#pvD").innerHTML=`<option value="-2">${L('সব জেলা','All districts')} (${nf(PV.c.length)})</option>`+ord.map(i=>`<option value="${i}">${pvEsc(pvDN(i))} (${nf(cnt[i])})</option>`).join('');
+ $("#pvD").value=String(P.d);$("#pvQ").value=P.q||'';pvPaintU();pvFilter()}
+function pvInD(r){const d=pvS().d;return d===-2||r[0]===d}
+function pvPaintU(){const P=pvS(),us=PV.u.map(()=>new Set()),as=new Set();PV.r.forEach(r=>{if(pvInD(r)){us[r[1]].add(r[4]);as.add(r[4])}});const cnt=us.map(x=>x.size),all=as.size;
+ if(P.u>=0&&!cnt[P.u])P.u=-1;
+ $("#pvU").innerHTML=`<button type="button" data-u="-1" aria-pressed="${P.u<0}">${L('সব সংস্থা','All utilities')} <b>${nf(all)}</b></button>`+PV.u.map((u,i)=>cnt[i]?`<button type="button" data-u="${i}" class="pvu-${u}" aria-pressed="${P.u===i}">${L(PV_UB[u][0],PV_UB[u][1])} <b>${nf(cnt[i])}</b></button>`:'').join('');
+ const un=P.u>=0?PV.u[P.u]:'',f=$("#pvAF");
+ if(un==='DPDC'||un==='DESCO'){const tk=new Map();PV.r.forEach(r=>{if(pvInD(r)&&r[1]===P.u&&r[2]>=0)pvAT(r[2]).forEach(t=>{let x=tk.get(t);if(!x)tk.set(t,x=new Set());x.add(r[4])})});const ids=[...tk.keys()].sort((a,b)=>a.localeCompare(b,'bn'));
+  if(ids.length){$("#pvA").innerHTML=`<option value="">${L('সব এলাকা','All areas')}</option>`+ids.map(t=>`<option value="${pvEsc(t)}">${pvEsc(t)} (${nf(tk.get(t).size)})</option>`).join('');if(!tk.has(P.a))P.a='';$("#pvA").value=P.a;f.hidden=false;return}}
+ f.hidden=true;P.a=''}
+function pvNorm(s){return String(s).toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))}
+function pvFilter(){if(!PV)return;const P=pvS(),q=pvNorm(P.q||'').trim(),qd=q.replace(/\D/g,''),words=q.split(/\s+/).filter(Boolean);
+ const m=new Map();
+ for(const r of PV.r){if(!pvInD(r)||(P.u>=0&&r[1]!==P.u)||(P.a&&(r[2]<0||!pvAT(r[2]).includes(P.a))))continue;const c=PV.c[r[4]];
+  if(q){const hay=pvNorm(c[0]+' '+c[1]+' '+c[3]+' '+(r[2]>=0?PV.a[r[2]]:'')+' '+PV.d[r[0]].join(' '));const okPh=qd.length>=4&&c[2].includes(qd);if(!okPh&&!words.every(w=>hay.includes(w)))continue}
+  let g=m.get(r[4]);if(!g){g={c:r[4],u:new Set(),ph:new Set(),a:new Set(),d:new Set()};m.set(r[4],g)}
+  g.u.add(r[1]);g.ph.add(r[3]);if(r[2]>=0)pvAT(r[2]).forEach(t=>g.a.add(t));g.d.add(r[0])}
+ pvGroups=[...m.values()].sort((a,b)=>(PV.c[a.c][4]-PV.c[b.c][4])||PV.c[a.c][0].localeCompare(PV.c[b.c][0]));pvShown=30;pvPaint()}
+function pvPaint(){const P=pvS(),n=pvGroups.length,where=P.d===-2?L('সব জেলা','All districts'):pvDN(P.d);
+ $("#pvSum").innerHTML=n?L(`<b>${pvEsc(where)}</b> — ${nf(n)}টি প্রোভাইডার${P.u>=0?` · ${PV_UB[PV.u[P.u]][0]}`:''}`,`<b>${pvEsc(where)}</b> — ${n.toLocaleString('en-IN')} providers${P.u>=0?` · ${PV_UB[PV.u[P.u]][1]}`:''}`):L('কিছু পাওয়া যায়নি। বানান বদলে, অন্য জেলা বা "সব সংস্থা" বেছে দেখুন।','Nothing found. Try another spelling, district or "All utilities".');
+ $("#pvList").innerHTML=pvGroups.slice(0,pvShown).map(g=>{const c=PV.c[g.c],ph=c[2],mob=/^01\d{9}$/.test(ph);
+  const ub=[...g.u].map(u=>`<span class="pvb pvu-${PV.u[u]}">${PV.u[u]}</span>`).join('');
+  const pz=[...g.ph].reduce((a,x)=>a|x,0),pzT=pz===3?L('১ম ও ২য় তালিকা','lists 1 & 2'):pz===2?L('২য় তালিকা','list 2'):pz===1?L('১ম তালিকা','list 1'):'';
+  const at=[...g.a],ar=at.slice(0,6).join(' · ')+(at.length>6?L(` +${nf(at.length-6)}টি এলাকা`,` +${at.length-6} areas`):''),ds=P.d===-2?[...g.d].map(pvDN).join(', '):'';
+  return `<article class="card pv-c"><div class="pv-h"><h3>${pvEsc(c[0]||L('নাম অস্পষ্ট','Name unclear'))}</h3><div class="pv-bs">${ub}${pzT?`<span class="pvb pvb-ph">${pzT}</span>`:''}</div></div>
+   ${ds?`<p class="xs mut">📍 ${pvEsc(ds)}</p>`:''}${ar?`<p class="xs pv-ar">🏢 ${pvEsc(ar)}</p>`:''}
+   ${c[1]?`<p class="sm mut pv-ad">${pvEsc(c[1])}</p>`:''}
+   ${c[4]?`<p class="xs pv-fl">⚠️ ${L('স্ক্যান করা তথ্য, যাচাই হয়নি — নম্বর মিলিয়ে নিন','From a scanned paper, not verified — double-check the number')}</p>`:''}
+   <div class="pv-act">${ph?`<a class="pri" href="tel:${ph}">📞 ${pvEsc(pvPh(ph))}</a>`:`<span class="xs mut">${L('ফোন নম্বর নেই','No phone number')}</span>`}${mob?`<a class="ghost" href="https://wa.me/88${ph}" target="_blank" rel="noopener">WhatsApp</a>`:''}${c[3]?`<a class="ghost" href="mailto:${pvEsc(c[3])}">✉️ ${L('ইমেইল','Email')}</a>`:''}${ph?`<button type="button" class="ghost" data-copy="${ph}">${L('📋 কপি','📋 Copy')}</button>`:''}</div>
+   ${c[3]?`<p class="xs mut pv-em">${pvEsc(c[3])}</p>`:''}</article>`}).join('');
+ $("#pvMore").hidden=pvShown>=n;if(!$("#pvMore").hidden)$("#pvMore").textContent=L(`আরও দেখুন (${nf(n-pvShown)}টি বাকি)`,`Show more (${n-pvShown} left)`)}
+let pvLang=null;
+function pvRender(){$("#pvH").textContent=L('সোলার সার্ভিস প্রোভাইডার — ৬৪ জেলা','Solar service providers — 64 districts');
+ $("#pvSub").textContent=L('জেলা আর বিতরণ সংস্থা বেছে নিন — নাম, ঠিকানা, মোবাইল ও ইমেইল। সরাসরি কল বা WhatsApp করুন।','Pick your district and utility — names, addresses, mobiles and emails. Call or WhatsApp directly.');
+ if(!pvBuilt||pvLang!==S.lang){pvBuild();pvLang=S.lang;if(PV){pvReady();return}}
+ pvLoad().then(()=>{if(!$("#pvD").options.length)pvReady()}).catch(()=>{$("#pvSum").textContent=L('তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।','Could not load the list. Check your internet and open the page again.')})}
 
 const asRes=f=>function(...a){if(RES_HOLD)return f.apply(this,a);const sv=S.tar,sd=S.dem;RES_HOLD={tar:sv,dem:sd};if(sv==="E")S.dem=(S.demT&&S.demT.A)||42;S.tar="A";try{return f.apply(this,a)}finally{S.tar=sv;S.dem=sd;RES_HOLD=null}};
 smEngine=asRes(smEngine);smUpdate=asRes(smUpdate);smRender=asRes(smRender);smcCard=asRes(smcCard);smcAnswer=asRes(smcAnswer);smcWelcome=asRes(smcWelcome);smcCalc=asRes(smcCalc);
