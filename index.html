@@ -226,6 +226,7 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--acc);bac
 .mis{counter-reset:m;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
 .mis li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
 .mis li::before{counter-increment:m;content:counter(m);width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:14px}
+.me .me-h{display:flex;gap:14px;align-items:center}.me-av{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--acc),#f5a524);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}.me h2{margin:2px 0}.me-p{margin:12px 0 0;line-height:1.75}.me-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.me-g h3{margin:0 0 6px;font-size:15px}.me-l{margin:0;padding-left:18px;line-height:1.7}.me-l li{margin:3px 0}.me-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.me-tags span{padding:6px 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.me-q{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--acc);border-radius:8px;background:color-mix(in srgb,var(--acc) 7%,transparent);font-style:italic}.me-c{margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}.me-c a{color:inherit}@media(max-width:700px){.me-g{grid-template-columns:1fr}}
 .dev{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .dev a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
 html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis li::before{content:counter(m,bengali)}
@@ -868,7 +869,17 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
     <div class="card sec"><h2 data-t="prT"></h2><div class="cards sec">
       <div><h3 data-t="pr1t"></h3><p class="sm mut" data-t="pr1"></p></div><div><h3 data-t="pr2t"></h3><p class="sm mut" data-t="pr2"></p></div>
       <div><h3 data-t="pr3t"></h3><p class="sm mut" data-t="pr3"></p></div><div><h3 data-t="pr4t"></h3><p class="sm mut" data-t="pr4"></p></div></div></div>
-    <div class="card sec dev"><div><p class="xs mut" data-t="devT"></p><h2>Istiak Ahmed Bappi</h2><p class="sm mut">istiakbappi@gmail.com</p></div><a class="pri" href="mailto:istiakbappi@gmail.com" data-t="mailMe"></a></div>
+    <div class="card sec me">
+      <div class="me-h"><div class="me-av" aria-hidden="true">IB</div><div><p class="xs mut" data-t="meK"></p><h2>Istiak Ahmed Bappi</h2><p class="sm" data-t="meRole"></p></div></div>
+      <p class="me-p" data-t="meBio1"></p><p class="me-p" data-t="meBio2"></p>
+      <div class="me-g">
+        <div><h3 data-t="meExT"></h3><ul class="me-l"><li data-t="meEx1"></li><li data-t="meEx2"></li><li data-t="meEx3"></li><li data-t="meEx4"></li></ul></div>
+        <div><h3 data-t="meEdT"></h3><ul class="me-l"><li data-t="meEd1"></li><li data-t="meEd2"></li><li data-t="meEd3"></li><li data-t="meEd4"></li></ul></div>
+      </div>
+      <div class="me-tags"><span data-t="meTg1"></span><span data-t="meTg2"></span><span data-t="meTg3"></span><span data-t="meTg4"></span><span data-t="meTg5"></span></div>
+      <p class="me-q" data-t="meQ"></p>
+      <div class="dev me-c"><div><p class="xs mut" data-t="devT"></p><p class="sm"><a href="mailto:istiakbappi@gmail.com">istiakbappi@gmail.com</a> · SESBD: <a href="mailto:sustainableenergysolutionbd@gmail.com">sustainableenergysolutionbd@gmail.com</a></p></div><a class="pri" href="mailto:istiakbappi@gmail.com" data-t="mailMe"></a></div>
+    </div>
   </div>
 </div>
 </main>
@@ -1085,6 +1096,39 @@ mis4:"Explain the right size of loads, breakers, cables and solar systems throug
 mis5:"Stay free, ad-free and private, always — your data stays on your phone.",
 why:"In June 2026 BERC adjusted retail electricity prices. For homes, every unit past 400 jumps from 9.62 to 15.01 Tk — about 56% more — and to 17.35 Tk past 600. When several families share one meter, the total climbs into higher slabs and sub-meter splits cause disputes. Most people learn this only when the bill arrives; built from nearly ten years in the power sector, this app aims to close that gap.",
 pr2:"Your readings and lists stay on your phone or browser and are never sent anywhere.",pr3:"Bangla and English, easy on mobile, chat in plain words.",pr4:"BERC's June 2026 rates and 8 tariffs; edit them yourself if they change."});
+// ===== vision, mission & about me (29 Dec 2026) =====
+Object.assign(T.bn,{
+abT:"ভিশন, মিশন ও আমার কথা",navAbout:"পরিচিতি",abSub:"বাসা থেকে কারখানা — বিদ্যুতের প্রতিটি ইউনিট আর প্রতিটি টাকার হিসাব হোক স্বচ্ছ, আগাম জানা আর আপনার হাতে।",
+vis:"এমন এক বাংলাদেশ, যেখানে কোনো পরিবার, বাড়িওয়ালা, ভাড়াটিয়া, দোকান বা কারখানাকে বিদ্যুৎ বিল দেখে অবাক হতে হবে না। সবাই বিল আসার আগেই জানবেন কত আসবে, কেন আসবে, আর কীভাবে কমানো যায় — তথ্যের ভিত্তিতে নিরাপদে বিদ্যুৎ ব্যবহার করবেন, আর ধীরে ধীরে সৌরশক্তির দিকে এগিয়ে যাবেন।",
+mis1:"BERC-এর সর্বশেষ মূল্যহার — আবাসিক স্ল্যাব, বাণিজ্যিক, শিল্প, MT ও ইভি চার্জিং — সহজ বাংলায়, ধাপে ধাপে হিসাবসহ সবার হাতে পৌঁছে দেওয়া।",
+mis2:"মিটার রিডিং আর যন্ত্রের লোড থেকে বিল আসার আগেই পূর্বাভাস দেওয়া — কবে কোন স্ল্যাব পার হবে, আর কী করলে থামানো যাবে।",
+mis3:"বড় গ্রাহকদের পাওয়ার ফ্যাক্টর ও পিএফসি চার্জ বোঝানো, আর সঠিক ক্যাপাসিটর দিয়ে সেই বাড়তি টাকা বাঁচানোর পথ দেখানো।",
+mis4:"সাব মিটারের ন্যায্য ভাগ, ব্রেকার-তারের সঠিক মাপ আর সোলার সিস্টেমের সঠিক আকার — যাতে ঝগড়া না হয়, ওয়্যারিং নিরাপদ হয়, বিনিয়োগ সঠিক হয়।",
+mis5:"সবসময় বিনামূল্যে, বিজ্ঞাপনহীন ও গোপনীয় রাখা — আপনার তথ্য শুধু আপনার ফোনেই থাকবে।",
+meK:"আমার কথা · অ্যাপের নির্মাতা",meRole:"ইলেকট্রিক্যাল ইঞ্জিনিয়ার · বিদ্যুৎ বিতরণ খাতে প্রায় ১০ বছর · প্রতিষ্ঠাতা, Sustainable Energy Solution BD (SESBD)",
+meBio1:"আমি ইশতিয়াক আহমেদ বাপ্পি। প্রায় দশ বছর ধরে বিদ্যুৎ বিতরণ খাতের বাণিজ্যিক ও কারিগরি কাজে আছি — বিলিং, ট্যারিফ, গ্রাহক সেবা আর সিস্টেম লস কমানো আমার প্রতিদিনের কাজ। এই সময়ে দেখেছি, বেশিরভাগ মানুষ স্ল্যাব, ডিমান্ড চার্জ বা পিএফসি চার্জের মানে জানেন বিল হাতে পাওয়ার পরে — তখন আর কিছু করার থাকে না।",
+meBio2:"সেই অভিজ্ঞতা, ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং আর ডেটা সায়েন্সের জ্ঞান মিলিয়ে বানিয়েছি “বিদ্যুতের হিসাব” — যাতে বিলের প্রতিটি লাইন সহজ বাংলায় বোঝা যায়, আর বিল আসার আগেই সিদ্ধান্ত নেওয়া যায়। SESBD-এর মাধ্যমে রুফটপ সোলার নিয়ে সচেতনতা আর ডিজাইনের কাজও করি।",
+meExT:"কাজের অভিজ্ঞতা",meEx1:"বিদ্যুৎ বিতরণে বাণিজ্যিক তত্ত্বাবধান ও সমন্বয় — বিলিং, ট্যারিফ, গ্রাহক যোগাযোগ",meEx2:"বিদ্যুৎ বিতরণে কারিগরি তত্ত্বাবধান",meEx3:"সিস্টেম লস কমানো ও বকেয়া আদায়ে ডেটা বিশ্লেষণ",meEx4:"রুফটপ সোলার ডিজাইন ও পরামর্শ (SESBD)",
+meEdT:"শিক্ষা ও প্রশিক্ষণ",meEd1:"বিএসসি, ইলেকট্রিক্যাল অ্যান্ড ইলেকট্রনিক ইঞ্জিনিয়ারিং — সাউথইস্ট ইউনিভার্সিটি",meEd2:"এক্সিকিউটিভ এমবিএ, সাপ্লাই চেইন ম্যানেজমেন্ট — ইউনিভার্সিটি অব এশিয়া প্যাসিফিক",meEd3:"প্রফেশনাল ডিপ্লোমা, ডেটা সায়েন্স ও বিজনেস অ্যানালিটিক্স",meEd4:"ইলেকট্রিক্যাল সুপারভাইজার লাইসেন্স · সোলার পিভি ডিজাইন · সাবস্টেশন ও SCADA · কর্মক্ষেত্রে বৈদ্যুতিক নিরাপত্তা",
+meTg1:"⚡ বিদ্যুৎ বিল ও ট্যারিফ",meTg2:"☀️ সোলার পিভি",meTg3:"📊 ডেটা সায়েন্স",meTg4:"🤖 জেনারেটিভ এআই",meTg5:"📘 বাংলায় প্রযুক্তি শিক্ষা",
+meQ:"“বিদ্যুতের হিসাব সবার বোঝার অধিকার আছে — বিল আসার পরে নয়, আগে।”",
+devT:"যোগাযোগ — প্রশ্ন, পরামর্শ বা ভুল চোখে পড়লে জানান"});
+Object.assign(T.en,{
+abT:"Vision, mission & about me",navAbout:"About",abSub:"From homes to factories — every unit and every taka of electricity, clear, known in advance and in your hands.",
+vis:"A Bangladesh where no family, landlord, tenant, shop or factory is surprised by an electricity bill. Everyone knows before the bill arrives what it will be, why, and how to lower it — using power safely, deciding on facts, and moving step by step towards solar.",
+mis1:"Bring BERC's latest rates — residential slabs, commercial, industry, MT and EV charging — to everyone in plain Bangla, with step-by-step working.",
+mis2:"Forecast the bill from meter readings and appliance load before it arrives — when each slab will be crossed, and what stops it.",
+mis3:"Explain power factor and the PFC charge to large customers, and show how the right capacitors save that extra money.",
+mis4:"Fair sub-meter splits, the right breaker and cable sizes, and correctly sized solar — fewer disputes, safer wiring, better investments.",
+mis5:"Always free, ad-free and private — your data stays on your phone.",
+meK:"About me · maker of this app",meRole:"Electrical engineer · nearly 10 years in power distribution · Founder, Sustainable Energy Solution BD (SESBD)",
+meBio1:"I'm Istiak Ahmed Bappi. For nearly ten years I have worked on the commercial and technical side of power distribution — billing, tariffs, customer service and reducing system loss. In that time I've seen most people learn what a slab, a demand charge or a PFC charge means only after the bill arrives, when it's too late to act.",
+meBio2:"I built Bidyuter Hisab from that experience, electrical engineering and data science — so every line of the bill is clear in plain language, and you can decide before it comes. Through SESBD I also work on rooftop solar awareness and design.",
+meExT:"Experience",meEx1:"Commercial supervision and coordination in power distribution — billing, tariffs, customer communication",meEx2:"Technical supervision in power distribution",meEx3:"Data analysis for system-loss reduction and arrear recovery",meEx4:"Rooftop solar design and advice (SESBD)",
+meEdT:"Education & training",meEd1:"BSc in Electrical and Electronic Engineering — Southeast University",meEd2:"Executive MBA, Supply Chain Management — University of Asia Pacific",meEd3:"Professional Diploma in Data Science & Business Analytics",meEd4:"Electrical Supervisor Licence · Solar PV design · Substation & SCADA · Electrical safety in the workplace",
+meTg1:"⚡ Bills & tariffs",meTg2:"☀️ Solar PV",meTg3:"📊 Data science",meTg4:"🤖 Generative AI",meTg5:"📘 Tech education in Bangla",
+meQ:"“Everyone has the right to understand their electricity bill — before it arrives, not after.”",
+devT:"Contact — questions, suggestions or a mistake you spotted"});
 const t=(k,v={})=>(T[S.lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const dl=d=>dig(d.getDate())+" "+MON[S.lang][d.getMonth()];
 const sname=i=>COMM()?(S.ctod?L("বাণিজ্যিক (পিক/অফ-পিক গড়)","Commercial (peak/off-peak avg)"):L("বাণিজ্যিক ফ্ল্যাট","Commercial flat")):(i===0?t("lifeline"):t("step")+" "+dig(i))+" ("+dig(RANGE[i])+")";
