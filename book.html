@@ -47,8 +47,8 @@ button.icon{width:38px;height:38px;padding:0;justify-content:center;font-size:18
 .count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);min-width:118px;text-align:center}
 .count b{color:var(--ink);font-weight:600}
 .stagewrap{position:relative;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
-.stage{position:relative;width:min(100%,calc((100dvh - 160px) * 1.408));}
-.stage.single{width:min(100%,calc((100dvh - 160px) * 0.704))}
+.stage{position:relative;width:min(100%,calc((100dvh - var(--chrome,160px)) * 1.408));}
+.stage.single{width:min(100%,calc((100dvh - var(--chrome,160px)) * 0.704))}
 .book{filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
 .page{background:#fbfaf6;overflow:hidden}
 .page img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
@@ -110,15 +110,47 @@ button.icon{width:38px;height:38px;padding:0;justify-content:center;font-size:18
 .stf__item{display:none;position:absolute;transform-style:preserve-3d}
 .stf__outerShadow,.stf__innerShadow,.stf__hardShadow,.stf__hardInnerShadow{position:absolute;left:0;top:0}
 @media print{body *{display:none!important}body::after{content:"এই বইটি প্রিন্ট করা যাবে না — অনলাইনে পড়ুন: istiakahmedbappi.github.io/Biddyuter-Hisab/book.html";display:block;padding:40px;font:18px sans-serif;color:#000}}
+/* phones: slim bars so the page gets the screen */
+@media (max-width:700px){
+ :root{--chrome:104px}
+ body{padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+ .bar{gap:6px;flex-wrap:nowrap}.brand span,.brand .dot{display:none}.brand .bt{font-size:14px}.home{padding:5px 8px;font-size:12.5px}
+ .bar button,.foot button{padding:6px 9px;font-size:12.5px}.count{font-size:12.5px}
+ .nav{display:none}.hint{display:none}
+ .bar em,.home em{display:none}.brand{display:none}.bar{justify-content:space-between}.count{margin-left:auto;margin-right:auto}
+ .bar button,.home{min-width:40px;height:40px;display:inline-grid;place-items:center;padding:0 8px;font-size:16px}
+ .foot button{font-size:12.5px}
+}
+@media (max-height:500px){:root{--chrome:92px}.hint{display:none}}
+/* full-screen reading */
+body.focus .bar,body.focus .foot,body.focus .nav,body.focus .hint{display:none!important}
+body.focus{--chrome:14px;padding-left:2px;padding-right:2px}
+body.focus .app{gap:0;padding-top:6px;padding-bottom:6px}
+.fx{position:fixed;right:10px;top:10px;z-index:40;display:none;gap:8px}
+body.focus .fx{display:flex}
+.fx button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,20,16,.72);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.fx .pg{width:auto;padding:0 12px;border-radius:21px;font-size:13px;white-space:nowrap}.fx button{opacity:.85}
+/* zoom reader */
+.zm{position:fixed;inset:0;z-index:60;background:#0b1511;display:flex;flex-direction:column}
+.zm[hidden]{display:none}
+.zm-bar{display:flex;align-items:center;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-top,0px));background:#0e1d18;border-bottom:1px solid rgba(255,255,255,.1)}
+.zm-bar button{min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#15291f;color:#fff;font-size:16px;cursor:pointer}
+.zm-bar .zl{flex:1;text-align:center;color:#cfe;font-size:13.5px}
+.zm-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.zm-in{margin:0 auto;padding:6px 0 30px}
+.zm-in img{display:block;width:100%;height:auto;margin:0 auto;pointer-events:none;-webkit-user-drag:none;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.zm-tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px;pointer-events:none;transition:opacity .6s}
+#zoomBtn{font-size:13px;padding:6px 11px}.bar em,.home em{font-style:normal}
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head><body>
 <div class="app" id="app">
   <header class="bar">
     <button class="icon" id="tocBtn" aria-label="সূচিপত্র খুলুন" title="সূচিপত্র">☰</button>
-    <a class="home" id="homeA" href="./#book" title="বিদ্যুতের হিসাব">‹ বিদ্যুতের হিসাব</a>
+    <a class="home" id="homeA" href="./#book" title="বিদ্যুতের হিসাব" aria-label="বিদ্যুতের হিসাব">‹<em> বিদ্যুতের হিসাব</em></a>
     <div class="brand"><i class="dot" aria-hidden="true"></i><h1 class="bt">ছাদে সূর্যের ফসল</h1><span>Istiak Ahmed Bappi · SESBD</span></div>
     <span class="count" id="count" aria-live="polite">প্রচ্ছদ</span>
+    <button id="zoomBtn" title="বড় করে পড়ুন" aria-label="বড় করে পড়ুন">🔍<em> বড় করুন</em></button>
     <button id="modeBtn" title="এক পাতা / দুই পাতা"></button>
     <button class="icon" id="fsBtn" aria-label="পূর্ণ পর্দা" title="পূর্ণ পর্দা">⛶</button>
   </header>
@@ -126,8 +158,9 @@ button.icon{width:38px;height:38px;padding:0;justify-content:center;font-size:18
     <button class="nav prev" id="prevBtn" aria-label="আগের পাতা">‹</button>
     <div class="stage" id="stage"><div class="book" id="book"></div><div class="loading" id="loading">বই খুলছে…</div></div>
     <button class="nav next" id="nextBtn" aria-label="পরের পাতা">›</button>
-    <div class="hint" id="hint">পাতার কোণে ক্লিক করুন বা টেনে উল্টান · ফোন আড়াআড়ি ঘোরালে বড় দেখাবে</div>
+    <div class="hint" id="hint">পাতার কোণে ক্লিক করুন বা টেনে উল্টান · ⛶ পুরো পর্দা · 🔍 বড় করে পড়ুন</div>
   </main>
+  <div class="fx" aria-label="পড়ার নিয়ন্ত্রণ"><button class="pg" id="fxCount" aria-live="polite"></button><button id="fxZoom" title="বড় করে পড়ুন" aria-label="বড় করে পড়ুন">🔍</button><button id="fxToc" title="সূচিপত্র" aria-label="সূচিপত্র">☰</button><button id="fxExit" title="পূর্ণ পর্দা বন্ধ" aria-label="পূর্ণ পর্দা বন্ধ">✕</button></div>
   <footer class="foot">
     <button id="firstBtn" title="প্রচ্ছদে যান">প্রচ্ছদ</button>
     <input type="range" id="scrub" min="1" max="120" value="1" aria-label="পাতায় যান">
@@ -135,6 +168,10 @@ button.icon{width:38px;height:38px;padding:0;justify-content:center;font-size:18
     <button id="auBtn">লেখক</button>
     <small>© লেখক · ক্রেতার ব্যক্তিগত ব্যবহারের জন্য</small>
   </footer>
+</div>
+<div class="zm" id="zm" hidden role="dialog" aria-modal="true" aria-label="বড় করে পড়ুন">
+  <div class="zm-bar"><button id="zmPrev" aria-label="আগের পাতা">‹</button><button id="zmOut" aria-label="ছোট করুন">−</button><span class="zl" id="zmLbl"></span><button id="zmIn" aria-label="বড় করুন">+</button><button id="zmNext" aria-label="পরের পাতা">›</button><button id="zmClose" aria-label="বন্ধ করুন">✕</button></div>
+  <div class="zm-sc" id="zmSc"><div class="zm-in" id="zmIn2"></div></div><div class="zm-tip" id="zmTip">দুবার ট্যাপ করে বা + − চেপে বড়-ছোট করুন · আঙুলে টেনে সরান</div>
 </div>
 <div class="au" id="au" hidden role="dialog" aria-modal="true" aria-label="লেখক পরিচিতি"><div class="card" id="auCard"><div class="bg on" data-k="a"></div><div class="bg" data-k="b"></div><div class="bg" data-k="c"></div><div class="bg" data-k="d"></div><div class="shade"></div><img class="me" id="auMe" alt="Istiak Ahmed Bappi" draggable="false" src="book/au-me.webp">
 <div class="txt"><h3>ইসতিয়াক আহমেদ বাপ্পী</h3><p><b>প্রকৌশলী ও উদ্যোক্তা, SESBD</b><br>লেখক, ছাদে সূর্যের ফসল</p><div class="lk"><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61595913704753">ফেসবুক পেজ: SESBD</a><a target="_blank" rel="noopener" href="https://www.facebook.com/istiak.bappi/">লেখকের প্রোফাইল</a><a target="_blank" rel="noopener" href="https://bidyuter-hisab.vercel.app/#solar">সোলার হিসাবের অ্যাপ</a></div></div>
@@ -199,8 +236,11 @@ function loadNear(i) {
 
 // stage size
 const stage = $('stage');
-let ONE = false; try { ONE = localStorage.getItem('csf-one') === '1'; } catch (e) {}
-function fitStage() { stage.classList.toggle('single', ONE && window.innerWidth < 700); }
+let MODE = ''; try { MODE = localStorage.getItem('csf-mode') || ''; } catch (e) {}
+  const uprightPhone = () => window.innerWidth < 700 && window.innerHeight > window.innerWidth;
+  const ONE = MODE === 'one' || (MODE === '' && uprightPhone());
+  const TWO = MODE === 'two';
+function fitStage() { stage.classList.toggle('single', MODE === 'one' || (MODE === '' && uprightPhone())); }
 fitStage();
 
 let start = 0;
@@ -208,8 +248,8 @@ try { const m = location.hash.match(/^#p(\d+)$/); if (m) start = pdfToIdx(+m[1])
 loadNear(start);
 
 const flip = new St.PageFlip(book, {
-  width: 440, height: 625, size: 'stretch', minWidth: 120, maxWidth: 900, minHeight: 170, maxHeight: 1280,
-  showCover: true, usePortrait: ONE, mobileScrollSupport: false, maxShadowOpacity: 0.55,
+  width: 440, height: 625, size: 'stretch', minWidth: ONE ? 250 : 120, maxWidth: 900, minHeight: 170, maxHeight: 1280,
+  showCover: true, usePortrait: !TWO, mobileScrollSupport: false, maxShadowOpacity: 0.55,
   flippingTime: 850, drawShadow: true, startPage: start, autoSize: true, clickEventForward: true, swipeDistance: 25, showPageCorners: true
 });
 flip.loadFromHTML(pages);
@@ -223,7 +263,7 @@ function update(i) {
   else if (i === total - 1) label = 'পেছনের প্রচ্ছদ';
   else if (portrait) label = '<b>' + bn(idxToPdf(i) || N - 1) + '</b> / ' + bn(N);
   else { const l = i % 2 ? i : i - 1; const a = idxToPdf(l), b = idxToPdf(l + 1); label = '<b>' + bn(a) + (b ? '–' + bn(b) : '') + '</b> / ' + bn(N); }
-  $('count').innerHTML = label;
+  if ($('fxCount')) $('fxCount').innerHTML = label; $('count').innerHTML = label;
   $('scrub').value = i + 1;
   const pdf = idxToPdf(i) || N;
   document.querySelectorAll('.toc a').forEach(a => a.classList.remove('cur'));
@@ -263,10 +303,36 @@ toc.querySelectorAll('a[data-p]').forEach(a => { a.onclick = e => { e.preventDef
 function openToc() { $('drawer').classList.add('open'); $('scrim').classList.add('on'); const c = toc.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); }
 function closeToc() { $('drawer').classList.remove('open'); $('scrim').classList.remove('on'); }
 $('tocBtn').onclick = openToc; $('tocBtn2').onclick = openToc; $('tocClose').onclick = closeToc; $('scrim').onclick = closeToc;
-$('modeBtn').textContent = ONE ? '📖 দুই পাতা' : '📄 এক পাতা';
-$('modeBtn').onclick = () => { try { localStorage.setItem('csf-one', ONE ? '0' : '1'); } catch (e) {} location.reload(); };
+$('modeBtn').innerHTML = ONE ? '📖<em> দুই পাতা</em>' : '📄<em> এক পাতা</em>'; $('modeBtn').setAttribute('aria-label', ONE ? 'দুই পাতা' : 'এক পাতা');
+$('modeBtn').onclick = () => { try { localStorage.setItem('csf-mode', ONE ? 'two' : 'one'); } catch (e) {} location.reload(); };
 if (window.self !== window.top) document.body.classList.add('embed');
-$('fsBtn').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(() => {}); };
+const setFocus = on => { document.body.classList.toggle('focus', on); const d = document.documentElement;
+    try { if (on && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 80); };
+  $('fsBtn').onclick = () => setFocus(!document.body.classList.contains('focus'));
+  $('fxExit').onclick = () => setFocus(false);
+  $('fxToc').onclick = () => $('tocBtn').click();
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('focus')) { document.body.classList.remove('focus'); window.dispatchEvent(new Event('resize')); } });
+  // zoom reader: the current page at a readable size
+  const zm = $('zm'), zIn = $('zmIn2'), zSc = $('zmSc'); let zIdx = 0, zLevel = 1;
+  const pageSrc = k => { const im = pages[k] && pages[k].querySelector('img'); return im ? (im.getAttribute('src') || im.dataset.src) : null; };
+  const zLabel = k => k === 0 ? 'প্রচ্ছদ' : k === total - 1 ? 'পেছনের প্রচ্ছদ' : 'পৃষ্ঠা ' + bn(idxToPdf(k) || N) + ' / ' + bn(N);
+  function zDraw(keep) { loadNear(zIdx); const src = pageSrc(zIdx); zIn.innerHTML = src ? '<img alt="" draggable="false" src="' + src + '">' : '';
+    const w = zSc.clientWidth; zIn.style.width = Math.round(Math.min(w - 12, 900) * zLevel) + 'px';
+    $('zmLbl').textContent = zLabel(zIdx) + ' · ' + bn(Math.round(zLevel * 100)) + '%'; if (!keep) zSc.scrollTo(0, 0); }
+  function zOpen() { zIdx = flip.getCurrentPageIndex(); zLevel = 1; zm.hidden = false; zDraw(); $('zmTip').style.opacity = 1; setTimeout(() => { $('zmTip').style.opacity = 0; }, 3500); }
+  function zClose() { zm.hidden = true; go(zIdx); }
+  function zSet(l, cx, cy) { const sc = zSc; cx = cx ?? sc.clientWidth / 2; cy = cy ?? sc.clientHeight / 2;
+    const px = (sc.scrollLeft + cx) / sc.scrollWidth, py = (sc.scrollTop + cy) / sc.scrollHeight;
+    zLevel = Math.max(1, Math.min(3, l)); zDraw(true); sc.scrollLeft = px * sc.scrollWidth - cx; sc.scrollTop = py * sc.scrollHeight - cy; }
+  $('zoomBtn').onclick = zOpen; $('fxZoom').onclick = zOpen; $('zmClose').onclick = zClose;
+  $('zmIn').onclick = () => zSet(zLevel + 0.5); $('zmOut').onclick = () => zSet(zLevel - 0.5);
+  $('zmPrev').onclick = () => { if (zIdx > 0) { zIdx--; zDraw(); } }; $('zmNext').onclick = () => { if (zIdx < total - 1) { zIdx++; zDraw(); } };
+  let lastTap = 0; zSc.addEventListener('click', e => { const t = Date.now(); if (t - lastTap < 320) { const r = zSc.getBoundingClientRect(); zSet(zLevel > 1 ? 1 : 2, e.clientX - r.left, e.clientY - r.top); lastTap = 0; } else lastTap = t; });
+  zSc.addEventListener('dblclick', e => e.preventDefault());
+  document.addEventListener('keydown', e => { if (zm.hidden) return; if (e.key === 'Escape') zClose(); else if (e.key === 'ArrowRight') $('zmNext').click(); else if (e.key === 'ArrowLeft') $('zmPrev').click(); else if (e.key === '+' || e.key === '=') zSet(zLevel + 0.5); else if (e.key === '-') zSet(zLevel - 0.5); else return; e.preventDefault(); e.stopPropagation(); }, true);
+  window.addEventListener('resize', () => { if (!zm.hidden) zDraw(true); });
+
 window.addEventListener('resize', fitStage);
 window.addEventListener('hashchange', () => { const m = location.hash.match(/^#p(\d+)$/); if (m) go(pdfToIdx(+m[1])); });
 setTimeout(() => { $('hint').style.opacity = 0; }, 6000);

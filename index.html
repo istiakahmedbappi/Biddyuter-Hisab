@@ -234,7 +234,7 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--acc);bac
 .bk-wrap{height:min(84vh,820px);min-height:420px;background:#0e1d18}.bk-wrap iframe{width:100%;height:100%;border:0;display:block}
 .bk-facts{margin:12px 0 0;padding-left:18px;line-height:1.8}.bk-links{display:grid;gap:8px;margin-top:10px}.bk-links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.bk-links a:hover{border-color:var(--acc)}
 .bk-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px 22px;margin-top:10px}.bk-part h3{margin:0 0 6px;font-size:15px}.bk-part h3 a{color:var(--acc);text-decoration:none}.bk-part ol{margin:0;padding-left:20px;line-height:1.7;font-size:14px}.bk-part li a{color:var(--ink);text-decoration:none}.bk-part li a:hover{text-decoration:underline}.bk-part em{font-style:normal;color:var(--mut);font-size:12.5px}
-@media(max-width:700px){.bk-wrap{height:78vh;min-height:360px}}
+@media(max-width:700px){.bk-wrap{height:calc(100dvh - 64px);min-height:480px}#vBook .phero{padding-top:14px;padding-bottom:14px}#vBook .phero p{display:none}#vBook .phero h1{font-size:22px}#vBook .pbody{padding-left:4px;padding-right:4px}.bk-bar{padding:10px 12px}.bk-bar b{font-size:13px}}
 .pv-tools{margin-bottom:14px}.pv-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 .pv-f label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);min-width:0}.pv-f label[hidden]{display:none}
 .pv-f select,.pv-f input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;width:100%}
@@ -842,7 +842,7 @@ html[lang=bn] .steps div::before{content:counter(s,bengali)}html[lang=bn] .mis l
 <div id="vBook" class="nocopy" hidden>
   <section class="phero"><div class="wrap"><h1 data-t="bkT"></h1><p data-t="bkSub"></p></div></section>
   <div class="wrap pbody">
-    <div class="card bk-frame"><div class="bk-bar"><b data-t="bkBar"></b><a class="pri" href="book.html" target="_blank" rel="noopener" data-t="bkFull"></a></div>
+    <div class="card bk-frame"><div class="bk-bar"><b data-t="bkBar"></b><a class="pri" href="book.html" data-t="bkFull"></a></div>
       <div class="bk-wrap"><iframe id="bkIf" title="ছাদে সূর্যের ফসল — বই" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>
     <div class="two sec"><div class="card"><h2 data-t="bkAbT"></h2><p class="sm" style="line-height:1.8" data-t="bkAb"></p>
       <ul class="bk-facts"><li data-t="bkF1"></li><li data-t="bkF2"></li><li data-t="bkF3"></li><li data-t="bkF4"></li></ul></div>
@@ -1143,7 +1143,7 @@ why:"In June 2026 BERC adjusted retail electricity prices. For homes, every unit
 pr2:"Your readings and lists stay on your phone or browser and are never sent anywhere.",pr3:"Bangla and English, easy on mobile, chat in plain words.",pr4:"BERC's June 2026 rates and 8 tariffs; edit them yourself if they change."});
 // ===== vision, mission & about me (29 Dec 2026) =====
 Object.assign(T.bn,{
-abT:"ভিশন, মিশন ও আমার কথা",navAbout:"পরিচিতি",navPv:"সোলার সার্ভিস প্রোভাইডার",navBook:"সোলার বই",bkT:"ছাদে সূর্যের ফসল — রুফটপ সোলারের বাংলা বই",bkSub:"বাংলাদেশে ছাদে সোলার বসানোর সহজ ও পূর্ণাঙ্গ গাইড — নীতি থেকে হিসাব, প্রোভাইডার বাছাই থেকে রক্ষণাবেক্ষণ। পাতা উল্টে অনলাইনে পড়ুন।",bkBar:"📘 পাতার কোণে ক্লিক করুন বা টেনে উল্টান",bkFull:"⛶ পূর্ণ পর্দায় পড়ুন",
+abT:"ভিশন, মিশন ও আমার কথা",navAbout:"পরিচিতি",navPv:"সোলার সার্ভিস প্রোভাইডার",navBook:"সোলার বই",bkT:"ছাদে সূর্যের ফসল — রুফটপ সোলারের বাংলা বই",bkSub:"বাংলাদেশে ছাদে সোলার বসানোর সহজ ও পূর্ণাঙ্গ গাইড — নীতি থেকে হিসাব, প্রোভাইডার বাছাই থেকে রক্ষণাবেক্ষণ। পাতা উল্টে অনলাইনে পড়ুন।",bkBar:"📘 পাতা টেনে উল্টান · 🔍 বড় করে পড়ুন",bkFull:"⛶ পুরো পর্দায় পড়ুন",
 bkAbT:"বইটি কী নিয়ে",bkAb:"২৪টি অধ্যায়ে বাংলাদেশের বিদ্যুৎ পরিস্থিতি, সরকারের ২০৩০–২০৪০ লক্ষ্য, নেট মিটারিং ও ১০.৫০ টাকা দর, প্যানেল-ইনভার্টার-ব্যাটারি বাছাই, ছাদের মাপে কত কিলোওয়াট, খরচ ও পেব্যাক, ঋণ-কিস্তি, সার্ভিস প্রোভাইডার বাছাই, নিরাপত্তা, রক্ষণাবেক্ষণ আর CAPEX-OPEX ও ছাদ ভাড়ার হিসাব — সহজ বাংলায়, বাস্তব উদাহরণসহ।",
 bkF1:"📖 ১২০ পাতা · ৫টি পর্ব · ২৪টি অধ্যায়",bkF2:"🧮 তিনটি বাড়ির বাস্তব হিসাব, তিন কোটেশনের তুলনার কাজের পাতা",bkF3:"✅ প্রশ্নোত্তর, শব্দকোষ, দশটি সাধারণ ভুল ও তথ্যসূত্র",bkF4:"✍️ লেখক: ইসতিয়াক আহমেদ বাপ্পী, প্রকৌশলী · SESBD",
 bkUseT:"বই পড়তে পড়তে হিসাব করুন",bkL1:"☀️ কয়টা সোলার প্যানেল লাগবে — হিসাব",bkL2:"🧑‍🔧 জেলার সোলার সার্ভিস প্রোভাইডার",bkL3:"✅ SREDA অনুমোদিত প্যানেল ও ইনভার্টার",bkL4:"⚡ বিদ্যুৎ বিল ও স্ল্যাবের হিসাব",bkAu:"বইয়ের যেকোনো অধ্যায়ে নিচের সূচিপত্র থেকে সরাসরি যেতে পারবেন।",bkTocT:"সূচিপত্র",pvLk:"☀️ সোলার বসাতে চান? আপনার জেলার ৪,৬০০+ তালিকাভুক্ত সোলার সার্ভিস প্রোভাইডারের নাম, মোবাইল ও ইমেইল দেখুন।",pvLkB:"জেলার প্রোভাইডার দেখুন →",abSub:"বাসা থেকে কারখানা — বিদ্যুতের প্রতিটি ইউনিট আর প্রতিটি টাকার হিসাব হোক স্বচ্ছ, আগাম জানা আর আপনার হাতে।",
@@ -1162,7 +1162,7 @@ meTg1:"⚡ বিদ্যুৎ বিল ও ট্যারিফ",meTg2:"☀
 meQ:"“বিদ্যুতের হিসাব সবার বোঝার অধিকার আছে — বিল আসার পরে নয়, আগে।”",
 devT:"যোগাযোগ — প্রশ্ন, পরামর্শ বা ভুল চোখে পড়লে জানান"});
 Object.assign(T.en,{
-abT:"Vision, mission & about me",navAbout:"About",navPv:"Solar service providers",navBook:"Solar book",bkT:"Chhade Surjer Fosol — a Bangla book on rooftop solar",bkSub:"A simple, complete guide to rooftop solar in Bangladesh — from policy to sums, from choosing a provider to maintenance. Flip the pages online.",bkBar:"📘 Click a page corner or drag to turn",bkFull:"⛶ Read full screen",
+abT:"Vision, mission & about me",navAbout:"About",navPv:"Solar service providers",navBook:"Solar book",bkT:"Chhade Surjer Fosol — a Bangla book on rooftop solar",bkSub:"A simple, complete guide to rooftop solar in Bangladesh — from policy to sums, from choosing a provider to maintenance. Flip the pages online.",bkBar:"📘 Drag to turn · 🔍 zoom to read",bkFull:"⛶ Read full screen",
 bkAbT:"What the book covers",bkAb:"In 24 chapters: Bangladesh's power situation, the 2030–2040 targets, net metering and the Tk 10.50 rate, choosing panels, inverters and batteries, how many kW fit your roof, cost and payback, loans, choosing a service provider, safety, maintenance, and CAPEX vs OPEX and roof rental — in plain Bangla with real examples.",
 bkF1:"📖 120 pages · 5 parts · 24 chapters",bkF2:"🧮 Three real household cases and a quote-comparison worksheet",bkF3:"✅ Q&A, glossary, ten common mistakes and sources",bkF4:"✍️ Author: Istiak Ahmed Bappi, engineer · SESBD",
 bkUseT:"Calculate as you read",bkL1:"☀️ How many solar panels — calculator",bkL2:"🧑‍🔧 Solar service providers by district",bkL3:"✅ SREDA approved panels and inverters",bkL4:"⚡ Electricity bill and slab calculator",bkAu:"Jump to any chapter from the contents below.",bkTocT:"Contents",pvLk:"☀️ Planning solar? See names, mobiles and emails of 4,600+ listed solar service providers in your district.",pvLkB:"See providers in my district →",abSub:"From homes to factories — every unit and every taka of electricity, clear, known in advance and in your hands.",
